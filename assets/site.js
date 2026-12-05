@@ -37,8 +37,6 @@
       var d={}; new FormData(f).forEach(function(v,k){d[k]=v});
       var extra=[]; ['state','address'].forEach(function(k){if(d[k]){extra.push(k+': '+d[k]);delete d[k]}});
       if(extra.length) d.msg=(extra.join(' · ')+(d.msg?'\n'+d.msg:''));
-      var sms=f.querySelector('[name=sms_consent]');
-      if(sms){d.sms_consent=sms.checked?'yes':'no';d.msg=(d.msg?d.msg+'\n':'')+'Text consent: '+(sms.checked?'YES, box checked '+new Date().toISOString():'no, do not text');}
       d.source='ASAP Lending — '+f.getAttribute('data-lead')+(ES?' (ES)':'');
       d.page=location.pathname;
       post(f,d,f.querySelector('.fmsg'),f.querySelector('button[type=submit]'));
