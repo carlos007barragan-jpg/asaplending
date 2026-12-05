@@ -9,7 +9,8 @@ import json, os, re, sys
 OUT = sys.argv[1]
 BASE = "https://asaplendinggroup.com/"
 EMAIL = "funding@asaplendinggroup.com"
-SHOW_EMAIL = False   # funding@ sends but has no inbox yet; show it once the alias exists
+SHOW_EMAIL = True    # funding@ is a Google group that delivers to Carlos and Laylani
+GTAG_ID = ""         # Google tag id (AW-... or G-...). Empty = no tag on the pages.
 PHONE_D, PHONE_T = "(913) 513-2656", "+19135132656"
 STREET, CITY = "7017 Oak Street", "Kansas City, MO"
 LANG = "en"
@@ -25,10 +26,9 @@ def strip(s):
 
 
 NAV = [
-    ("fix-and-flip", "[[Fix &amp; Flip||Fix &amp; Flip]]"),
-    ("dscr", "[[DSCR Rentals||Rentas DSCR]]"),
-    ("construction", "[[Construction||Construcción]]"),
     ("hard-money-loans", "[[Hard Money||Dinero Privado]]"),
+    ("fix-and-flip", "[[Fix &amp; Flip||Fix &amp; Flip]]"),
+    ("construction", "[[Construction||Construcción]]"),
     ("calculator", "[[Calculator||Calculadora]]"),
     ("about", "[[About||Nosotros]]"),
     ("contact", "[[Contact||Contacto]]"),
@@ -66,11 +66,11 @@ def footer():
 <footer><div class="wrap">
   <div class="cols">
     <div>%s
-      <p style="margin-top:16px;max-width:34ch">[[Private financing for real estate investors. Underwritten on the deal, from an office you can walk into.||Financiamiento privado para inversionistas de bienes raíces. Evaluamos el proyecto, desde una oficina que usted puede visitar.]]</p>
+      <p style="margin-top:16px;max-width:34ch">[[Hard money and fix and flip loans for real estate investors, arranged from an office you can walk into in Kansas City.||Préstamos de dinero privado y fix &amp; flip para inversionistas, gestionados desde una oficina que usted puede visitar en Kansas City.]]</p>
     </div>
     <div><h4>[[Programs||Programas]]</h4><ul>
+      <li><a href="hard-money-loans.html">[[Hard money loans||Préstamos de dinero privado]]</a></li>
       <li><a href="fix-and-flip.html">[[Fix &amp; flip loans||Préstamos fix &amp; flip]]</a></li>
-      <li><a href="dscr.html">[[DSCR rental loans||Préstamos DSCR para rentas]]</a></li>
       <li><a href="construction.html">[[Construction loans||Préstamos de construcción]]</a></li>
       <li><a href="hard-money-loans.html#transactional">[[Transactional funding||Fondeo transaccional]]</a></li>
     </ul></div>
@@ -80,16 +80,17 @@ def footer():
       <li><a href="about.html">[[About us||Nosotros]]</a></li>
       <li><a href="about.html#partners">[[Referral partners||Socios de referidos]]</a></li>
       <li><a href="privacy.html">[[Privacy||Privacidad]]</a></li>
+      <li><a href="terms.html">[[Terms||Términos]]</a></li>
     </ul></div>
     <div><h4>[[Contact||Contacto]]</h4><ul>
       <li><a href="tel:%s">%s</a></li>
-      <li><a href="mailto:funding@asaplending.com">funding@asaplending.com</a></li>
+      <li><a href="mailto:funding@asaplendinggroup.com">funding@asaplendinggroup.com</a></li>
       <li>%s<br>%s</li>
       <li><a href="apply.html">[[Start an application||Iniciar una solicitud]]</a></li>
     </ul></div>
   </div>
   <div class="legal">
-    <p>[[ASAP Lending provides and arranges business-purpose financing secured by non-owner-occupied investment real estate in Missouri, Kansas, Florida, Texas, Arkansas and Nebraska. We do not make consumer loans or loans on a home you live in. Loans may be funded by ASAP Lending or its capital partners.||ASAP Lending ofrece y gestiona financiamiento con fines comerciales, garantizado con propiedades de inversión no ocupadas por el dueño, en Missouri, Kansas, Florida, Texas, Arkansas y Nebraska. No hacemos préstamos de consumo ni préstamos sobre la casa donde usted vive. Los préstamos pueden ser fondeados por ASAP Lending o por sus socios de capital.]]</p>
+    <p>[[ASAP Lending is an independent broker. We arrange business-purpose financing, secured by non-owner-occupied investment real estate in Missouri, Kansas, Florida, Texas, Arkansas and Nebraska, with lenders and capital partners who make the lending decision and fund the loan. Our broker fee is shown on your term sheet before you commit. We do not arrange consumer loans or loans on a home you live in.||ASAP Lending es un bróker independiente. Gestionamos financiamiento con fines comerciales, garantizado con propiedades de inversión no ocupadas por el dueño en Missouri, Kansas, Florida, Texas, Arkansas y Nebraska, con prestamistas y socios de capital que toman la decisión de crédito y fondean el préstamo. Nuestro honorario aparece en su hoja de términos antes de que usted se comprometa. No gestionamos préstamos de consumo ni préstamos sobre la casa donde usted vive.]]</p>
     <p>[[Nothing on this site is a commitment to lend or a quote. All financing is subject to underwriting, valuation and title review. Calculator results are estimates from the numbers you enter.||Nada en este sitio es un compromiso de préstamo ni una cotización. Todo financiamiento está sujeto a evaluación, avalúo y revisión de título. Los resultados de las calculadoras son estimaciones basadas en los números que usted ingresa.]]</p>
     <p>© <span id="yr">2026</span> ASAP Lending · %s, %s</p>
   </div>
@@ -105,7 +106,6 @@ STATE_OPTS = "".join('<option value="%s">%s</option>' % (a, n) for a, n, _ in ST
 
 def lead_form(src, fid, title, tagtxt, button, interest=None):
     opts = [("Investor lending — Fix & Flip", "[[Fix &amp; flip||Fix &amp; flip]]"),
-            ("Investor lending — DSCR", "[[DSCR rental loan||Préstamo DSCR para renta]]"),
             ("Investor lending — Construction", "[[Construction or heavy rehab||Construcción o remodelación mayor]]"),
             ("Investor lending — Transactional", "[[Transactional funding||Fondeo transaccional]]"),
             ("Investor lending — Other", "[[Something else||Otro]]")]
@@ -148,7 +148,7 @@ def faq(items):
 
 
 def band(h="[[Have a deal under contract? Send it today.||¿Tiene una propiedad bajo contrato? Envíela hoy.]]",
-         p="[[Complete submissions get an answer the same business day, with a free review of your ARV.||Las solicitudes completas reciben respuesta el mismo día hábil, con una revisión gratuita de su ARV.]]"):
+         p="[[Send a complete submission and we return your ARV in 24 to 48 hours, at no charge.||Envíe una solicitud completa y le devolvemos su ARV en 24 a 48 horas, sin costo.]]"):
     return """
 <div class="stripe" aria-hidden="true"></div>
 <section class="band" style="padding:64px 0"><div class="wrap">
@@ -158,13 +158,23 @@ def band(h="[[Have a deal under contract? Send it today.||¿Tiene una propiedad 
 
 
 def subhero(crumb, eyebrow, h1, lead, acts=""):
+    # eyebrow doubles as the hero background key: a photo (and a video, when assets/video/<key>.mp4 exists)
+    key = eyebrow or ""
+    cls = (" hero-photo hp-%s" % key) if key else ""
+    vid = ""
+    sty = ""
+    if key and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "assets", "video", key + ".mp4")):
+        cls += " has-vid"
+        # the still behind the video is the video's own first frame, so nothing else flashes while it loads
+        sty = ' style="background-image:url(@@A@@video/%s.jpg);background-position:center"' % key
+        vid = '<video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="@@A@@video/%s.jpg" aria-hidden="true"><source src="@@A@@video/%s.mp4" type="video/mp4"></video>' % (key, key)
     return """
-<section class="hero sub-hero"><div class="wrap">
+<section class="hero sub-hero%s"%s>%s<div class="wrap">
   <div class="crumbs"><a href="index.html">[[Home||Inicio]]</a><span>/</span><span>%s</span></div>
   <h1>%s</h1>
   <p class="lead">%s</p>
   %s
-</div></section>""" % (crumb, h1, lead, ('<div class="acts">%s</div>' % acts) if acts else "")
+</div></section>""" % (cls, sty, vid, crumb, h1, lead, ('<div class="acts">%s</div>' % acts) if acts else "")
 
 
 APPLY_BTN = '<a class="btn arrow" href="apply.html">[[Apply now||Aplicar ahora]]</a>'
@@ -185,12 +195,14 @@ ICON = {
 # ───────────────────────── pages ─────────────────────────
 
 def p_index():
-    form = lead_form("Homepage quick request", "q", "[[Get my terms||Obtener mis términos]]", "[[Same-day answer||Respuesta el mismo día]]", "[[Send my deal||Enviar mi proyecto]]")
+    form = lead_form("Homepage quick request", "q", "[[Get my terms||Obtener mis términos]]", "[[ARV in 24 to 48 hrs||ARV en 24 a 48 h]]", "[[Send my deal||Enviar mi proyecto]]")
     fq = faq([
         ("[[What kinds of financing do you offer?||¿Qué tipos de financiamiento ofrecen?]]",
-         "[[Fix and flip loans that cover purchase and rehab, DSCR loans for rentals, construction and heavy-rehab loans funded in stages (new builds depend on borrower and state), and transactional funding for double closings. If your deal does not fit one of those, send it anyway and we will tell you what we can structure.||Préstamos fix &amp; flip que cubren compra y remodelación, préstamos DSCR para rentas, préstamos de construcción y remodelación mayor por etapas (la obra nueva depende del prestatario y del estado), y fondeo transaccional para cierres dobles. Si su proyecto no encaja en uno de esos, envíelo de todos modos y le diremos qué podemos estructurar.]]"),
-        ("[[Why don't you post rates?||¿Por qué no publican tasas?]]",
-         "[[Because a posted rate is rarely the rate you get. Each loan is priced on its own numbers: the property, the scope of work, your experience and your exit. Send the deal and you get written terms for that deal.||Porque la tasa publicada casi nunca es la que usted recibe. Cada préstamo se cotiza con sus propios números: la propiedad, el alcance de obra, su experiencia y su salida. Envíe el proyecto y recibirá términos por escrito para ese proyecto.]]"),
+         "[[Hard money fix and flip loans that cover purchase and rehab, construction and heavy-rehab loans funded in stages (new builds depend on borrower and state), and transactional funding for double closings. If your deal does not fit one of those, send it anyway and we will tell you what we can structure.||Préstamos de dinero privado fix &amp; flip que cubren compra y remodelación, préstamos de construcción y remodelación mayor por etapas (la obra nueva depende del prestatario y del estado), y fondeo transaccional para cierres dobles. Si su proyecto no encaja en uno de esos, envíelo de todos modos y le diremos qué podemos estructurar.]]"),
+        ("[[What does a fix and flip loan cost?||¿Cuánto cuesta un préstamo fix &amp; flip?]]",
+         "[[You choose between two options on a 6-month, interest-only loan: 18% with no lender points, or 11% with 4 lender points paid at closing. ASAP's broker fee is 2.5 points of the purchase price on your first loan, 1.5 on your second and 1 point from the third on. The full fee schedule and a calculator are on the fix and flip page.||Usted elige entre dos opciones en un préstamo de 6 meses de solo intereses: 18% sin puntos del prestamista, o 11% con 4 puntos del prestamista pagados al cierre. El honorario de ASAP es de 2.5 puntos del precio de compra en su primer préstamo, 1.5 en el segundo y 1 punto desde el tercero. La lista completa de cargos y una calculadora están en la página de fix &amp; flip.]]"),
+        ("[[How much can I borrow on a flip?||¿Cuánto puedo pedir prestado en un flip?]]",
+         "[[Up to 65% of the after repair value, covering up to 100% of your cost and up to 100% of the rehab budget. If the deal needs more, you bring the difference to closing.||Hasta 65% del valor después de reparar, cubriendo hasta 100% de su costo y hasta 100% del presupuesto de obra. Si el proyecto necesita más, usted aporta la diferencia al cierre.]]"),
         ("[[Do you check credit or income?||¿Revisan crédito o ingresos?]]",
          "[[The deal carries the weight. Our asset-based loans have no credit requirement, and we do not ask for W-2s or tax returns on them. Some other loan types do need a credit check. Applying never pulls your credit: we walk you through the programs first, and credit is only pulled if the program needs it or you choose one that does, before your term sheet is written.||El proyecto es lo que más pesa. Nuestros préstamos basados en el activo no tienen requisito de crédito, y en ellos no pedimos W-2 ni declaraciones de impuestos. Otros tipos de préstamo sí requieren revisar el crédito. Aplicar nunca consulta su crédito: primero le explicamos los programas, y el crédito solo se consulta si el programa lo requiere o si usted elige uno que lo requiera, antes de preparar su hoja de términos.]]"),
         ("[[I have never done a flip. Will you look at my deal?||Nunca he hecho un flip. ¿Revisan mi proyecto?]]",
@@ -203,11 +215,11 @@ def p_index():
          "[[No. We finance investment property for business purposes only.||No. Solo financiamos propiedades de inversión con fines comerciales.]]"),
     ])
     return """
-<section class="hero"><div class="wrap split">
+<section class="hero hero-photo hp-home"><div class="wrap split">
   <div>
-    <span class="eyebrow">[[Hard money · Fix &amp; flip · DSCR · Construction||Dinero privado · Fix &amp; flip · DSCR · Construcción]]</span>
-    <h1>[[Send us the address. We'll tell you what the deal can <span class="hl">borrow</span>.||Mándenos la dirección. Le decimos cuánto puede <span class="hl">financiar</span>.]]</h1>
-    <p class="lead">[[ASAP Lending finances investment property in six states from our office in Kansas City. We underwrite the property and the plan, fund the rehab in draws, and answer complete submissions the same business day.||ASAP Lending financia propiedades de inversión en seis estados desde nuestra oficina en Kansas City. Evaluamos la propiedad y el plan, fondeamos la remodelación por etapas y respondemos las solicitudes completas el mismo día hábil.]]</p>
+    <span class="eyebrow">[[Hard money · Fix &amp; flip · Construction||Dinero privado · Fix &amp; flip · Construcción]]</span>
+    <h1>[[Hard money loans in Kansas City, with the <span class="hl">terms published</span>.||Dinero privado en Kansas City, con los <span class="hl">términos publicados</span>.]]</h1>
+    <p class="lead">[[Fix and flip financing for investors: up to 65%% of the after repair value and up to 100%% of the rehab, on a 6-month loan at 18%% with no lender points or 11%% with 4. Send the address and we return your ARV in 24 to 48 hours.||Financiamiento fix &amp; flip para inversionistas: hasta 65%% del valor después de reparar y hasta 100%% de la obra, en un préstamo de 6 meses al 18%% sin puntos del prestamista o al 11%% con 4. Envíe la dirección y le devolvemos su ARV en 24 a 48 horas.]]</p>
     <ul class="ticks">
       <li>[[No W-2s or tax returns||Sin W-2 ni declaraciones]]</li>
       <li>[[LLC friendly||Aceptamos LLC]]</li>
@@ -215,14 +227,14 @@ def p_index():
     </ul>
     <div class="acts">
       <a class="btn arrow" href="apply.html">[[Start the full application||Iniciar la solicitud completa]]</a>
-      <a class="btn ghost" href="calculator.html">[[Check my deal first||Revisar mi proyecto primero]]</a>
+      <a class="btn ghost" href="fix-and-flip.html#program-calculator">[[Run my numbers||Hacer mis números]]</a>
     </div>
   </div>
   %(form)s
 </div></section>
 
 <div class="facts"><div class="wrap">
-  <div class="fact"><b>[[Same day||Mismo día]]</b><span>[[answers on complete submissions||respuesta a solicitudes completas]]</span></div>
+  <div class="fact"><b>[[24 to 48 hrs||24 a 48 h]]</b><span>[[to get your ARV back on a complete submission||para recibir su ARV con una solicitud completa]]</span></div>
   <div class="fact"><b>[[6 states||6 estados]]</b><span>[[one phone call, one office in Kansas City||una llamada, una oficina en Kansas City]]</span></div>
   <div class="fact"><b>[[1st position||1.ª posición]]</b><span>[[closed at a title company, title insured||cierre en compañía de títulos, con seguro de título]]</span></div>
   <div class="fact"><b>$30M+</b><span>[[in real estate closed by our principals' companies||en bienes raíces cerrados por las empresas de nuestros socios]]</span></div>
@@ -233,19 +245,19 @@ def p_index():
     <h2>[[Four ways we put capital into a deal||Cuatro formas de poner capital en un proyecto]]</h2>
     <p class="lead">[[Pick the one that matches your exit. If you are not sure, apply and we will match it for you.||Elija el que corresponde a su salida. Si no está seguro, aplique y nosotros lo ubicamos.]]</p></div>
   <div class="grid g4">
-    <article class="card feature"><div class="ico">%(i_flip)s</div><h3>[[Fix &amp; flip||Fix &amp; flip]]</h3>
+    <article class="card feature"><div class="ico">%(i_flip)s</div><h3>[[Fix &amp; flip loans||Préstamos fix &amp; flip]]</h3>
       <p>[[Purchase and rehab in one loan.||Compra y remodelación en un solo préstamo.]]</p>
-      <ul><li>[[Underwritten on the asset||Evaluado sobre el activo]]</li><li>[[Rehab funded on draws||Remodelación por desembolsos]]</li><li>[[Interest-only during the project||Solo intereses durante la obra]]</li></ul>
-      <div class="more"><a class="tlink" href="fix-and-flip.html">[[How flip loans work||Cómo funcionan]] →</a></div></article>
-    <article class="card"><div class="ico">%(i_rent)s</div><h3>[[DSCR rental||DSCR para rentas]]</h3>
-      <p>[[The rent qualifies the loan.||La renta califica el préstamo.]]</p>
-      <ul><li>[[No personal income verification||Sin verificación de ingresos personales]]</li><li>[[Lend to your LLC||Préstamo a su LLC]]</li><li>[[Refinance a finished flip and hold it||Refinancie un flip terminado y consérvelo]]</li></ul>
-      <div class="more"><a class="tlink" href="dscr.html">[[How DSCR works||Cómo funciona DSCR]] →</a></div></article>
-    <article class="card"><div class="ico">%(i_build)s</div><h3>[[Construction||Construcción]]</h3>
+      <ul><li>[[Up to 65%% of ARV, 100%% of rehab||Hasta 65%% del ARV, 100%% de la obra]]</li><li>[[18%% with 0 points, or 11%% with 4||18%% con 0 puntos, u 11%% con 4]]</li><li>[[6 months, interest only||6 meses, solo intereses]]</li></ul>
+      <div class="more"><a class="tlink" href="fix-and-flip.html">[[Rates, fees and calculator||Tasas, cargos y calculadora]] →</a></div></article>
+    <article class="card"><div class="ico">%(i_rent)s</div><h3>[[Hard money loans||Préstamos de dinero privado]]</h3>
+      <p>[[Short-term, asset-based capital.||Capital de corto plazo, basado en el activo.]]</p>
+      <ul><li>[[Approved on the property and the plan||Aprobado por la propiedad y el plan]]</li><li>[[Loans made to your LLC||Préstamos a su LLC]]</li><li>[[No W-2s or tax returns||Sin W-2 ni declaraciones]]</li></ul>
+      <div class="more"><a class="tlink" href="hard-money-loans.html">[[How hard money works||Cómo funciona]] →</a></div></article>
+    <article class="card"><div class="ico">%(i_build)s</div><h3>[[Construction loans||Préstamos de construcción]]</h3>
       <p>[[Ground-up builds and heavy rehab.||Obra nueva y remodelación mayor.]]</p>
       <ul><li>[[Funded in stages as work is verified||Fondeado por etapas al verificar avances]]</li><li>[[Reviewed deal by deal||Revisado caso por caso]]</li><li>[[Ground-up depends on borrower and state||Obra nueva depende del prestatario y del estado]]</li></ul>
       <div class="more"><a class="tlink" href="construction.html">[[How draws work||Cómo funcionan los desembolsos]] →</a></div></article>
-    <article class="card"><div class="ico">%(i_swap)s</div><h3>[[Transactional||Transaccional]]</h3>
+    <article class="card"><div class="ico">%(i_swap)s</div><h3>[[Transactional funding||Fondeo transaccional]]</h3>
       <p>[[Short capital for a double close.||Capital corto para un cierre doble.]]</p>
       <ul><li>[[Built for wholesalers||Hecho para mayoristas]]</li><li>[[A-to-B funded, B-to-C repays||A-B se fondea, B-C lo paga]]</li><li>[[Acquisition only, no rehab||Solo adquisición, sin remodelación]]</li></ul>
       <div class="more"><a class="tlink" href="hard-money-loans.html#transactional">[[When to use it||Cuándo usarlo]] →</a></div></article>
@@ -261,7 +273,7 @@ def p_index():
       <li><b>[[Purchase contract||Contrato de compra]]</b><span>[[Signed, or the offer you are about to make.||Firmado, o la oferta que está por hacer.]]</span></li>
       <li><b>[[Scope of work||Alcance de obra]]</b><span>[[Line items with costs. A clear scope supports a stronger ARV.||Partidas con costos. Un alcance claro respalda un mejor ARV.]]</span></li>
       <li><b>[[Your ARV estimate||Su estimado de ARV]]</b><span>[[We check it against renovated comps near the property at no charge.||Lo comparamos sin costo con ventas remodeladas cerca de la propiedad.]]</span></li>
-      <li><b>[[Entity documents and insurance||Documentos de la entidad y seguro]]</b><span>[[We lend to your LLC.||Prestamos a su LLC.]]</span></li>
+      <li><b>[[Entity documents and insurance||Documentos de la entidad y seguro]]</b><span>[[Loans are made to your LLC.||Los préstamos se hacen a su LLC.]]</span></li>
     </ul>
   </div>
   <div class="ticket" aria-label="[[Example deal file||Ejemplo de expediente]]">
@@ -283,8 +295,8 @@ def p_index():
     <h2>[[How a deal moves through ASAP||Cómo avanza un proyecto en ASAP]]</h2></div>
   <div class="steps">
     <div class="step"><span class="num">01</span><h3>[[Submit||Envíe]]</h3><p>[[Address, numbers and exit. Five minutes online.||Dirección, números y salida. Cinco minutos en línea.]]</p></div>
-    <div class="step"><span class="num">02</span><h3>[[Review||Revisión]]</h3><p>[[A decision-maker reads it the same business day.||Una persona que decide lo lee el mismo día hábil.]]</p></div>
-    <div class="step"><span class="num">03</span><h3>[[Written terms||Términos por escrito]]</h3><p>[[A term sheet for this deal, not a rate card.||Una hoja de términos para este proyecto, no una tabla genérica.]]</p></div>
+    <div class="step"><span class="num">02</span><h3>[[Review||Revisión]]</h3><p>[[We order the ARV and you hear back in 24 to 48 hours.||Pedimos el ARV y usted recibe respuesta en 24 a 48 horas.]]</p></div>
+    <div class="step"><span class="num">03</span><h3>[[Written terms||Términos por escrito]]</h3><p>[[A term sheet for this deal: the loan, your cash to close and our fee.||Una hoja de términos para este proyecto: el préstamo, su efectivo al cierre y nuestro honorario.]]</p></div>
     <div class="step"><span class="num">04</span><h3>[[Value and title||Valor y título]]</h3><p>[[We confirm value; the title company clears the file.||Confirmamos el valor; la compañía de títulos limpia el expediente.]]</p></div>
     <div class="step"><span class="num">05</span><h3>[[Close||Cierre]]</h3><p>[[Sign at title. Purchase funds go out.||Firma en títulos. Sale el dinero de la compra.]]</p></div>
     <div class="step"><span class="num">06</span><h3>[[Draws, then payoff||Desembolsos y pago final]]</h3><p>[[Rehab money releases as work is verified. Sell or refinance to pay off.||El dinero de obra se libera al verificar avances. Venda o refinancie para liquidar.]]</p></div>
@@ -295,7 +307,7 @@ def p_index():
   <div>
     <span class="eyebrow">[[Why ASAP||Por qué ASAP]]</span>
     <h2 style="margin:14px 0 18px">[[We flip and build the same kind of houses we finance||Remodelamos y construimos el mismo tipo de casas que financiamos]]</h2>
-    <p class="lead">[[Our principals buy, renovate and sell property across the Kansas City metro. That is why our questions sound like a contractor's and our answers come fast.||Nuestros socios compran, remodelan y venden propiedades en el área de Kansas City. Por eso nuestras preguntas suenan a las de un contratista y nuestras respuestas llegan rápido.]]</p>
+    <p class="lead">[[Our principals buy, renovate and sell property across the Kansas City metro. That is why our questions sound like a contractor's.||Nuestros socios compran, remodelan y venden propiedades en el área de Kansas City. Por eso nuestras preguntas suenan a las de un contratista.]]</p>
     <p style="margin-top:22px"><a class="tlink" href="about.html">[[Meet the company||Conozca la empresa]] →</a></p>
   </div>
   <ul class="check">
@@ -310,23 +322,16 @@ def p_index():
   <div class="shead"><span class="eyebrow">[[Free tools||Herramientas gratis]]</span>
     <h2>[[Run the deal before you send it||Haga los números antes de enviarlo]]</h2></div>
   <div class="grid g3">
-    <a class="card" href="calculator.html#flip" style="text-decoration:none;color:inherit"><span class="num">A</span><h3>[[Flip deal analyzer||Analizador de flip]]</h3><p>[[Cash in, cost of capital and projected profit.||Efectivo necesario, costo del capital y ganancia proyectada.]]</p><div class="more"><span class="tlink">[[Open||Abrir]] →</span></div></a>
+    <a class="card" href="fix-and-flip.html#program-calculator" style="text-decoration:none;color:inherit"><span class="num">A</span><h3>[[Fix and flip loan calculator||Calculadora de préstamo fix &amp; flip]]</h3><p>[[Your loan, monthly interest and cash at closing on both options.||Su préstamo, interés mensual y efectivo al cierre en las dos opciones.]]</p><div class="more"><span class="tlink">[[Open||Abrir]] →</span></div></a>
     <a class="card" href="calculator.html#offer" style="text-decoration:none;color:inherit"><span class="num">B</span><h3>[[Maximum offer||Oferta máxima]]</h3><p>[[Work back from ARV to the most you should pay.||Parta del ARV para saber lo máximo que debe pagar.]]</p><div class="more"><span class="tlink">[[Open||Abrir]] →</span></div></a>
-    <a class="card" href="calculator.html#dscr" style="text-decoration:none;color:inherit"><span class="num">C</span><h3>[[DSCR check||Revisión DSCR]]</h3><p>[[See whether the rent covers the payment.||Vea si la renta cubre el pago.]]</p><div class="more"><span class="tlink">[[Open||Abrir]] →</span></div></a>
+    <a class="card" href="calculator.html#dscr" style="text-decoration:none;color:inherit"><span class="num">C</span><h3>[[Rental check (DSCR)||Revisión de renta (DSCR)]]</h3><p>[[Keeping it? See whether the rent covers the payment.||¿La conserva? Vea si la renta cubre el pago.]]</p><div class="more"><span class="tlink">[[Open||Abrir]] →</span></div></a>
   </div>
 </div></section>
 
-<section data-gallery hidden><div class="wrap">
-  <div class="shead"><span class="eyebrow">[[The work||El trabajo]]</span><h2>[[The kind of projects we fund||El tipo de proyectos que financiamos]]</h2></div>
-  <div class="gallery">
-    <figure class="wide"><img src="@@A@@photos/exterior.jpg" alt="[[Renovated ranch house with new siding, cedar accents and black windows||Casa remodelada con revestimiento nuevo, detalles de cedro y ventanas negras]]" loading="lazy"><figcaption>[[Finished exterior||Exterior terminado]]</figcaption></figure>
-    <figure><img src="@@A@@photos/rehab.jpg" alt="[[Interior taken down to the studs with new floor framing||Interior hasta la estructura con piso nuevo en proceso]]" loading="lazy"><figcaption>[[Mid-rehab||En plena obra]]</figcaption></figure>
-    <figure><img src="@@A@@photos/kitchen.jpg" alt="[[Finished white kitchen with a gas range||Cocina blanca terminada con estufa de gas]]" loading="lazy"><figcaption>[[Finished kitchen||Cocina terminada]]</figcaption></figure>
-  </div>
-</div></section>
+%(projects)s
 
 <section><div class="wrap">
-  <div class="shead"><span class="eyebrow">[[Where we lend||Dónde prestamos]]</span>
+  <div class="shead"><span class="eyebrow">[[Where we work||Dónde trabajamos]]</span>
     <h2>[[Six states, underwritten from Kansas City||Seis estados, evaluados desde Kansas City]]</h2></div>
   %(states)s
 </div></section>
@@ -337,45 +342,39 @@ def p_index():
 </div></section>
 %(band)s
 """ % dict(form=form, i_flip=ICON["flip"], i_rent=ICON["rent"], i_build=ICON["build"], i_swap=ICON["swap"],
-           street=STREET, city=CITY, states=STATES_HTML, faq=fq, band=band())
+           street=STREET, city=CITY, states=STATES_HTML, faq=fq, band=band(),
+           projects=FLIP_PROGRAM[FLIP_PROGRAM.index('<section class="paper" id="projects">'):].replace('<section class="paper" id="projects">', '<section id="projects">'))
+
+
+FLIP_PROGRAM = '\n<section class="statsec"><div class="wrap"><div class="statbar">\n  <div><b>65%</b><span>[[Maximum loan to ARV||Préstamo máximo sobre ARV]]</span></div>\n  <div><b>100%</b><span>[[Potential rehab funding||Posible fondeo de obra]]</span></div>\n  <div><b>[[6 months||6 meses]]</b><span>[[Initial loan term||Plazo inicial]]</span></div>\n  <div><b>[[1 to 4 units||1 a 4 unidades]]</b><span>[[Residential investment property||Propiedad residencial de inversión]]</span></div>\n</div>\n<nav class="jump" aria-label="[[On this page||En esta página]]"><a href="#programs">[[Programs||Programas]]</a><a href="#program-calculator">[[Calculator||Calculadora]]</a><a href="#terms">[[Loan terms||Términos]]</a><a href="#fees">[[Fees||Cargos]]</a><a href="apply.html">[[Apply||Aplicar]]</a></nav>\n</div></section>\n\n<section id="programs"><div class="wrap">\n  <div class="shead"><span class="eyebrow">[[Two ways to structure it||Dos formas de estructurarlo]]</span><h2>[[Less cash at closing, or a lower monthly payment||Menos efectivo al cierre, o un pago mensual más bajo]]</h2>\n  <p class="lead">[[Both options lend the same amount on the same deal. You choose where the cost sits: in the monthly interest, or in points paid at closing.||Las dos opciones prestan lo mismo sobre el mismo proyecto. Usted elige dónde queda el costo: en el interés mensual o en puntos pagados al cierre.]]</p></div>\n  <div class="grid g2"><article class="prog"><img src="@@A@@photos/projects/n37th-2.jpg" alt="[[Renovated house exterior||Exterior de casa remodelada]]" loading="lazy"><div class="prog-b"><span class="num">[[OPTION 1||OPCIÓN 1]]</span><h3>[[Low cash at closing||Poco efectivo al cierre]]</h3><p>[[No lender points up front. A higher monthly interest payment.||Sin puntos del prestamista al inicio. Un pago mensual de interés más alto.]]</p><div class="prog-k"><div><span>[[INTEREST RATE||TASA DE INTERÉS]]</span><b>18%</b></div><div><span>[[LENDER ORIGINATION||ORIGINACIÓN DEL PRESTAMISTA]]</span><b>[[0 points||0 puntos]]</b></div></div><div class="spec"><span>[[Loan structure||Estructura]]</span><b>[[Interest only||Solo intereses]]</b></div><div class="spec"><span>[[Loan term||Plazo]]</span><b>[[6 months||6 meses]]</b></div><div class="spec"><span>[[Maximum loan||Préstamo máximo]]</span><b>[[Up to 65% of ARV||Hasta 65% del ARV]]</b></div><div class="spec"><span>[[Maximum advance||Anticipo máximo]]</span><b>[[Up to 100% of cost and 90% of as-is value||Hasta 100% del costo y 90% del valor actual]]</b></div><div class="spec"><span>[[Rehab funds||Fondos de obra]]</span><b>[[Up to 100% of rehab budget||Hasta 100% del presupuesto de obra]]</b></div><div class="spec"><span>[[Lender admin fee at closing||Cargo administrativo al cierre]]</span><b>[[$750||$750]]</b></div><div class="spec"><span>[[Lender admin fee at payoff||Cargo administrativo al liquidar]]</span><b>[[$750||$750]]</b></div><div class="spec"><span>[[ASAP broker fee||Honorario de ASAP]]</span><b>[[1 to 2.5 points||1 a 2.5 puntos]]</b></div></div></article><article class="prog"><img src="@@A@@photos/projects/hawthorne-2.jpg" alt="[[Finished living room||Sala terminada]]" loading="lazy"><div class="prog-b"><span class="num">[[OPTION 2||OPCIÓN 2]]</span><h3>[[Low monthly payment||Pago mensual bajo]]</h3><p>[[Points paid at closing in exchange for a lower rate while you work.||Puntos pagados al cierre a cambio de una tasa más baja durante la obra.]]</p><div class="prog-k"><div><span>[[INTEREST RATE||TASA DE INTERÉS]]</span><b>11%</b></div><div><span>[[LENDER ORIGINATION||ORIGINACIÓN DEL PRESTAMISTA]]</span><b>[[4 points||4 puntos]]</b></div></div><div class="spec"><span>[[Loan structure||Estructura]]</span><b>[[Interest only||Solo intereses]]</b></div><div class="spec"><span>[[Loan term||Plazo]]</span><b>[[6 months||6 meses]]</b></div><div class="spec"><span>[[Maximum loan||Préstamo máximo]]</span><b>[[Up to 65% of ARV||Hasta 65% del ARV]]</b></div><div class="spec"><span>[[Maximum advance||Anticipo máximo]]</span><b>[[Up to 100% of cost and 90% of as-is value||Hasta 100% del costo y 90% del valor actual]]</b></div><div class="spec"><span>[[Rehab funds||Fondos de obra]]</span><b>[[Up to 100% of rehab budget||Hasta 100% del presupuesto de obra]]</b></div><div class="spec"><span>[[Lender admin fee at closing||Cargo administrativo al cierre]]</span><b>[[$750||$750]]</b></div><div class="spec"><span>[[Lender admin fee at payoff||Cargo administrativo al liquidar]]</span><b>[[$750||$750]]</b></div><div class="spec"><span>[[ASAP broker fee||Honorario de ASAP]]</span><b>[[1 to 2.5 points||1 a 2.5 puntos]]</b></div></div></article></div>\n  <div class="tiers">\n    <div class="tiers-h"><span class="eyebrow">[[ASAP broker fee||Honorario de ASAP]]</span><p>[[ASAP Lending arranges this loan as your broker. Our fee is charged in points on the purchase price, paid at closing, and it drops as you do more loans with us.||ASAP Lending gestiona este préstamo como su bróker. Nuestro honorario se cobra en puntos sobre el precio de compra, se paga al cierre y baja conforme hace más préstamos con nosotros.]]</p></div>\n    <div class="tier"><b>2.5</b><span>[[points on your first loan||puntos en su primer préstamo]]</span></div>\n    <div class="tier"><b>1.5</b><span>[[points on your second loan||puntos en su segundo préstamo]]</span></div>\n    <div class="tier"><b>1</b><span>[[point from your third loan on||punto desde su tercer préstamo]]</span></div>\n  </div>\n</div></section>\n\n<section class="paper" id="program-calculator"><div class="wrap">\n  <div class="pc-head"><span class="eyebrow">ASAP Lending</span><h2>[[Loan program calculator||Calculadora del programa]]</h2><p>[[Enter your deal and compare both options side by side, with our broker fee included.||Ingrese su proyecto y compare las dos opciones lado a lado, con nuestro honorario incluido.]]</p></div>\n  <div class="pc-in">\n    <h3>[[Enter your deal||Ingrese su proyecto]]</h3>\n    <div class="pc-fields">\n      <label for="pc-price">[[Purchase price ($)||Precio de compra ($)]]<input id="pc-price" inputmode="numeric" value="100000"></label>\n      <label for="pc-rehab">[[Rehab budget ($)||Presupuesto de obra ($)]]<input id="pc-rehab" inputmode="numeric" value="50000"></label>\n      <label for="pc-arv">[[After repair value, ARV ($)||Valor después de reparar, ARV ($)]]<input id="pc-arv" inputmode="numeric" value="300000"></label>\n      <label for="pc-asis">[[As-is value ($)||Valor actual ($)]]<input id="pc-asis" inputmode="numeric" value="125000"></label>\n      <label for="pc-tier">[[Your loans with ASAP||Sus préstamos con ASAP]]<select id="pc-tier"><option value="2.5">[[First loan, 2.5 pts||Primero, 2.5 pts]]</option><option value="1.5">[[Second loan, 1.5 pts||Segundo, 1.5 pts]]</option><option value="1">[[Third or later, 1 pt||Tercero o más, 1 pt]]</option></select></label>\n    </div>\n    <div class="pc-ltv"><span>[[Deal loan to ARV (purchase + rehab, divided by ARV)||Préstamo sobre ARV (compra + obra, entre ARV)]]</span><b id="pc-ltarv">-</b></div>\n    <p class="fine">[[Assumes a 6-month term, interest-only payments, a maximum of 65% of ARV, up to 100% of cost, up to 90% of as-is value and up to 100% of the rehab budget. Title and closing costs are separate.||Supone plazo de 6 meses, pagos de solo intereses, máximo de 65% del ARV, hasta 100% del costo, hasta 90% del valor actual y hasta 100% del presupuesto de obra. Los costos de título y cierre son aparte.]]</p>\n  </div>\n  <div class="grid g2" style="margin-top:18px"><div class="prog pc-out"><div class="prog-b"><span class="num">[[OPTION 1||OPCIÓN 1]]</span><h3>[[Low cash at closing||Poco efectivo al cierre]]</h3><span class="pc-lab">[[ESTIMATED MAXIMUM LOAN||PRÉSTAMO MÁXIMO ESTIMADO]]</span><div class="pc-big" id="pc-1-loan">-</div><div class="spec"><span>[[Interest rate||Tasa de interés]]</span><b id="pc-1-rate">-</b></div><div class="spec"><span>[[Estimated monthly interest||Interés mensual estimado]]</span><b id="pc-1-mo">-</b></div><div class="spec"><span>[[Lender origination||Originación del prestamista]]</span><b id="pc-1-orig">-</b></div><div class="spec"><span>[[Lender admin fee at closing||Cargo administrativo al cierre]]</span><b id="pc-1-adm">-</b></div><div class="spec"><span>[[ASAP broker fee||Honorario de ASAP]]</span><b id="pc-1-brk">-</b></div><div class="spec"><span>[[Cash toward purchase and rehab||Efectivo para compra y obra]]</span><b id="pc-1-gap">-</b></div><div class="spec"><span>[[Estimated cash at closing||Efectivo estimado al cierre]]</span><b id="pc-1-cash">-</b></div><div class="spec"><span>[[Estimated interest, 6 months||Interés estimado, 6 meses]]</span><b id="pc-1-int">-</b></div></div></div><div class="prog pc-out"><div class="prog-b"><span class="num">[[OPTION 2||OPCIÓN 2]]</span><h3>[[Low monthly payment||Pago mensual bajo]]</h3><span class="pc-lab">[[ESTIMATED MAXIMUM LOAN||PRÉSTAMO MÁXIMO ESTIMADO]]</span><div class="pc-big" id="pc-2-loan">-</div><div class="spec"><span>[[Interest rate||Tasa de interés]]</span><b id="pc-2-rate">-</b></div><div class="spec"><span>[[Estimated monthly interest||Interés mensual estimado]]</span><b id="pc-2-mo">-</b></div><div class="spec"><span>[[Lender origination||Originación del prestamista]]</span><b id="pc-2-orig">-</b></div><div class="spec"><span>[[Lender admin fee at closing||Cargo administrativo al cierre]]</span><b id="pc-2-adm">-</b></div><div class="spec"><span>[[ASAP broker fee||Honorario de ASAP]]</span><b id="pc-2-brk">-</b></div><div class="spec"><span>[[Cash toward purchase and rehab||Efectivo para compra y obra]]</span><b id="pc-2-gap">-</b></div><div class="spec"><span>[[Estimated cash at closing||Efectivo estimado al cierre]]</span><b id="pc-2-cash">-</b></div><div class="spec"><span>[[Estimated interest, 6 months||Interés estimado, 6 meses]]</span><b id="pc-2-int">-</b></div></div></div></div>\n  <div class="pc-cmp">\n    <h3>[[Quick comparison||Comparación rápida]]</h3>\n    <div class="pc-cmp-g">\n      <div><span>[[Monthly payment difference||Diferencia en pago mensual]]</span><b id="pc-d-mo">-</b></div>\n      <div><span>[[Extra cash at closing for option 2||Efectivo adicional al cierre en la opción 2]]</span><b id="pc-d-up">-</b></div>\n      <div><span>[[Interest saved over 6 months with option 2||Interés ahorrado en 6 meses con la opción 2]]</span><b id="pc-d-int">-</b></div>\n    </div>\n  </div>\n  <div class="pc-cta"><h3>[[Ready to send your deal?||¿Listo para enviar su proyecto?]]</h3><div class="acts"><a class="btn arrow" href="apply.html">[[Start my application||Iniciar mi solicitud]]</a><a class="btn ghost" href="tel:%(pt)s">[[Call||Llamar]] %(pd)s</a></div></div>\n  <p class="fine" style="text-align:center">[[This calculator is an illustration, not a loan approval, term sheet or commitment to lend. Loan amount, pricing, fees and cash required are subject to underwriting, valuation, title review and final lender approval.||Esta calculadora es ilustrativa; no es una aprobación, hoja de términos ni compromiso de préstamo. El monto, precio, cargos y efectivo requerido están sujetos a evaluación, avalúo, revisión de título y aprobación final del prestamista.]]</p>\n</div></section>\n\n<section class="ink" id="terms"><div class="wrap split even">\n  <img class="terms-img" src="@@A@@photos/rehab.jpg" alt="[[Interior framing during a rehab||Estructura interior durante una remodelación]]">\n  <div>\n    <span class="eyebrow">[[Standard loan terms||Términos estándar]]</span>\n    <h2 style="margin:14px 0 22px">[[The rules, before you apply||Las reglas, antes de aplicar]]</h2>\n    <ul class="check">\n      <li><b>[[Automatic monthly payments||Pagos mensuales automáticos]]</b><span>[[Interest is drafted by ACH on the 5th of each month.||El interés se cobra por ACH el día 5 de cada mes.]]</span></li>\n      <li><b>[[Personal guaranty||Garantía personal]]</b><span>[[Every principal of the borrowing entity guarantees the loan.||Cada socio principal de la entidad garantiza el préstamo.]]</span></li>\n      <li><b>[[Prepayment||Pago anticipado]]</b><span>[[The loan earns at least one month of interest. After the first month there is no prepayment penalty.||El préstamo genera al menos un mes de interés. Después del primer mes no hay penalidad por pago anticipado.]]</span></li>\n      <li><b>[[Eligible property||Propiedad elegible]]</b><span>[[Residential, 1 to 4 units, held for investment.||Residencial, de 1 a 4 unidades, para inversión.]]</span></li>\n    </ul>\n  </div>\n</div></section>\n\n<section id="fees"><div class="wrap">\n  <div class="shead"><span class="eyebrow">[[Fee schedule||Lista de cargos]]</span><h2>[[What it costs, and when||Cuánto cuesta, y cuándo]]</h2><p class="lead">[[Every fee by amount and by the stage of the loan where it comes due.||Cada cargo por monto y por la etapa del préstamo en que se paga.]]</p></div>\n  <div class="tablewrap"><table class="fees"><thead><tr><th>[[Fee||Cargo]]</th><th>[[Amount||Monto]]</th><th>[[When due||Cuándo se paga]]</th></tr></thead><tbody><tr><td>[[ASAP broker fee||Honorario de ASAP]]</td><td><b>[[2.5, 1.5 or 1 point of the purchase price||2.5, 1.5 o 1 punto del precio de compra]]</b></td><td>[[Loan closing||Cierre del préstamo]]</td></tr><tr><td>[[Lender origination||Originación del prestamista]]</td><td><b>[[0 points (18%) or 4 points (11%)||0 puntos (18%) o 4 puntos (11%)]]</b></td><td>[[Loan closing||Cierre del préstamo]]</td></tr><tr><td>[[Lender admin fee||Cargo administrativo]]</td><td><b>[[$750||$750]]</b></td><td>[[Loan closing||Cierre del préstamo]]</td></tr><tr><td>[[Draw fee||Cargo por desembolsos]]</td><td><b>[[$250, covers up to 5 draws||$250, cubre hasta 5 desembolsos]]</b></td><td>[[Loan closing||Cierre del préstamo]]</td></tr><tr><td>[[Additional draws||Desembolsos adicionales]]</td><td><b>[[$100 per draw after the 5th||$100 por desembolso después del 5.º]]</b></td><td>[[At draw||Al desembolso]]</td></tr><tr><td>[[Same-day draw||Desembolso el mismo día]]</td><td><b>[[$100||$100]]</b></td><td>[[At draw||Al desembolso]]</td></tr><tr><td>[[3-month extension||Extensión de 3 meses]]</td><td><b>[[$900||$900]]</b></td><td>[[At extension||Al extender]]</td></tr><tr><td>[[6-month extension||Extensión de 6 meses]]</td><td><b>[[$1,500||$1,500]]</b></td><td>[[At extension||Al extender]]</td></tr><tr><td>[[Lender admin fee||Cargo administrativo]]</td><td><b>[[$750||$750]]</b></td><td>[[Loan payoff||Al liquidar]]</td></tr></tbody></table></div>\n  <p class="fine">[[ASAP Lending acts as a broker and arranges this financing with a capital partner that funds and services the loan. Title and closing costs are set by the title company and are not included above.||ASAP Lending actúa como bróker y gestiona este financiamiento con un socio de capital que fondea y administra el préstamo. Los costos de título y cierre los fija la compañía de título y no están incluidos arriba.]]</p>\n</div></section>\n\n<section class="paper" id="projects"><div class="wrap">\n  <div class="shead"><span class="eyebrow">[[Real projects, Kansas City area||Proyectos reales, área de Kansas City]]</span><h2>[[The kind of projects we fund||El tipo de proyectos que financiamos]]</h2>\n  <p class="lead">[[Dated houses bought right, rebuilt inside and out, and finished to sell or rent.||Casas anticuadas bien compradas, renovadas por dentro y por fuera, y terminadas para vender o rentar.]]</p></div>\n  <article class="proj">\n    <div class="proj-g land"><img class="big" src="@@A@@photos/projects/hawthorne-1.jpg" alt="[[Renovated ranch house at sunset||Casa remodelada al atardecer]]" loading="lazy"><img src="@@A@@photos/projects/hawthorne-2.jpg" alt="[[New living room with plank flooring||Sala nueva con piso de tablón]]" loading="lazy"><img src="@@A@@photos/projects/hawthorne-5.jpg" alt="[[Bathroom with marble-look tile and lit mirror||Baño con azulejo tipo mármol y espejo iluminado]]" loading="lazy"><img src="@@A@@photos/projects/hawthorne-3.jpg" alt="[[Bedroom with new carpet and windows||Recámara con alfombra y ventanas nuevas]]" loading="lazy"><img src="@@A@@photos/projects/hawthorne-4.jpg" alt="[[Second bedroom with ceiling fan||Segunda recámara con ventilador]]" loading="lazy"></div>\n    <div class="proj-c"><h3>Independence, MO</h3><span>[[3 bed · 2 bath · 1,025 sq ft · Full renovation||3 recámaras · 2 baños · 1,025 pies² · Renovación completa]]</span></div>\n  </article>\n  <article class="proj">\n    <div class="proj-g port"><img src="@@A@@photos/projects/n37th-2.jpg" alt="[[Renovated house exterior with new siding||Exterior remodelado con revestimiento nuevo]]" loading="lazy"><img src="@@A@@photos/projects/n37th-5.jpg" alt="[[New kitchen with white cabinets and stainless appliances||Cocina nueva con gabinetes blancos y electrodomésticos de acero]]" loading="lazy"><img src="@@A@@photos/projects/n37th-3.jpg" alt="[[Bathroom with marble-look tile||Baño con azulejo tipo mármol]]" loading="lazy"><img src="@@A@@photos/projects/n37th-4.jpg" alt="[[Second bathroom with walk-in shower||Segundo baño con regadera]]" loading="lazy"><img src="@@A@@photos/projects/n37th-1.jpg" alt="[[Front yard view of the finished house||Vista del frente de la casa terminada]]" loading="lazy"></div>\n    <div class="proj-c"><h3>Kansas City, KS</h3><span>[[3 bed · 2 bath · 1,119 sq ft · Full renovation||3 recámaras · 2 baños · 1,119 pies² · Renovación completa]]</span></div>\n  </article>\n</div></section>\n'
 
 
 def p_flip():
     form = lead_form("Fix & flip page", "ff", "[[Send a flip||Envíe un flip]]", "[[Free ARV review||Revisión de ARV gratis]]", "[[Get my terms||Obtener mis términos]]", "Investor lending — Fix & Flip")
     fq = faq([
-        ("[[How much can I borrow?||¿Cuánto puedo pedir prestado?]]", "[[Loan size comes from three numbers: purchase price, rehab budget and ARV. We size it on your deal and put it in writing before you commit to anything.||El monto sale de tres números: precio de compra, presupuesto de remodelación y ARV. Lo calculamos para su proyecto y se lo damos por escrito antes de que se comprometa.]]"),
+        ("[[How much can I borrow?||¿Cuánto puedo pedir prestado?]]", "[[Up to 65% of the after repair value, covering up to 100% of your cost and up to 100% of the rehab budget. If the deal needs more than that, you bring the difference to closing. The calculator above shows it for your numbers.||Hasta 65% del valor después de reparar, cubriendo hasta 100% de su costo y hasta 100% del presupuesto de obra. Si el proyecto necesita más, usted aporta la diferencia al cierre. La calculadora de arriba lo muestra con sus números.]]"),
         ("[[How do rehab draws work?||¿Cómo funcionan los desembolsos de obra?]]", "[[Your rehab budget is set aside at closing. Finish a phase, a quick inspection verifies it, and that phase's money is released. You never front the whole rehab.||Su presupuesto de obra se aparta al cierre. Termine una etapa, una inspección rápida la verifica y se libera el dinero de esa etapa. Usted nunca adelanta toda la remodelación.]]"),
-        ("[[Can I close in my LLC?||¿Puedo cerrar con mi LLC?]]", "[[Yes. We lend to LLCs and other business entities.||Sí. Prestamos a LLC y otras entidades de negocio.]]"),
-        ("[[What if I decide to keep the house?||¿Y si decido quedarme con la casa?]]", "[[Finish the rehab on the flip loan, then refinance into a DSCR rental loan and hold it.||Termine la remodelación con el préstamo de flip y luego refinancie a un préstamo DSCR para rentarla.]]"),
-        ("[[What happens if the rehab runs long?||¿Qué pasa si la obra se alarga?]]", "[[Tell us early. Your written terms spell out the loan term and what your options are if you need more time.||Avísenos pronto. Sus términos por escrito indican el plazo del préstamo y sus opciones si necesita más tiempo.]]"),
+        ("[[Can I close in my LLC?||¿Puedo cerrar con mi LLC?]]", "[[Yes. Loans are made to LLCs and other business entities.||Sí. Los préstamos se hacen a LLC y otras entidades de negocio.]]"),
+        ("[[What if I decide to keep the house?||¿Y si decido quedarme con la casa?]]", "[[Finish the rehab on the flip loan, then pay it off by refinancing into a long-term rental loan. We work with preferred partners for that and can refer you. Tell us early so the timing works.||Termine la remodelación con el préstamo de flip y luego liquídelo refinanciando a un préstamo de renta de largo plazo. Para eso trabajamos con socios preferidos y podemos referirlo. Avísenos pronto para que los tiempos funcionen.]]"),
+        ("[[What happens if the rehab runs long?||¿Qué pasa si la obra se alarga?]]", "[[The loan starts with a 6-month term. If you need more time, a 3-month extension is $900 and a 6-month extension is $1,500. Tell us early.||El préstamo inicia con un plazo de 6 meses. Si necesita más tiempo, una extensión de 3 meses cuesta $900 y una de 6 meses $1,500. Avísenos pronto.]]"),
     ])
-    return subhero("[[Fix &amp; flip loans||Préstamos fix &amp; flip]]", "", "[[Fix and flip loans built around the deal||Préstamos fix &amp; flip hechos alrededor del proyecto]]",
-                   "[[One loan for the purchase and the rehab. We underwrite the property and your plan, fund the work in draws and stay out of your tax returns.||Un préstamo para la compra y la remodelación. Evaluamos la propiedad y su plan, fondeamos la obra por etapas y no le pedimos declaraciones de impuestos.]]",
-                   APPLY_BTN + CALC_BTN) + """
+    return subhero("[[Fix &amp; flip loans||Préstamos fix &amp; flip]]", "flip", "[[Fix and flip loans with the rates and fees in the open||Préstamos fix &amp; flip con tasas y cargos a la vista]]",
+                   "[[One loan for the purchase and the rehab: up to 65% of ARV and up to 100% of the rehab budget, 6 months, interest only. No W-2s or tax returns.||Un préstamo para la compra y la remodelación: hasta 65% del ARV y hasta 100% del presupuesto de obra, 6 meses, solo intereses. Sin W-2 ni declaraciones de impuestos.]]",
+                   APPLY_BTN + '<a class="btn ghost" href="#program-calculator">[[Run the numbers||Haga los números]]</a>') + FLIP_PROGRAM.replace("%(pt)s", PHONE_T).replace("%(pd)s", PHONE_D) + """
 <section><div class="wrap">
   <div class="shead"><span class="eyebrow">[[How it works||Cómo funciona]]</span><h2>[[Four parts to every flip loan||Cuatro partes de cada préstamo de flip]]</h2></div>
   <div class="steps">
     <div class="step"><span class="num">01 · [[THE DEAL||EL PROYECTO]]</span><h3>[[We underwrite the asset||Evaluamos el activo]]</h3><p>[[Purchase price, rehab budget and ARV, set by what renovated homes near yours actually sold for.||Precio de compra, presupuesto de obra y ARV, según lo que realmente se vendieron casas remodeladas cerca de la suya.]]</p></div>
     <div class="step"><span class="num">02 · [[THE SCOPE||EL ALCANCE]]</span><h3>[[Your scope sets your ARV||Su alcance define su ARV]]</h3><p>[[A line-item plan lets us comp your house against homes finished to the same standard.||Un plan por partidas nos permite comparar su casa con otras terminadas al mismo nivel.]]</p></div>
     <div class="step"><span class="num">03 · [[THE DRAWS||LOS DESEMBOLSOS]]</span><h3>[[Rehab funded in stages||Obra fondeada por etapas]]</h3><p>[[Finish a phase, pass a quick inspection, get the next draw. Crews keep moving.||Termine una etapa, pase una inspección rápida y reciba el siguiente desembolso. La cuadrilla no se detiene.]]</p></div>
-    <div class="step"><span class="num">04 · [[THE EXIT||LA SALIDA]]</span><h3>[[Sell it or hold it||Véndala o consérvela]]</h3><p>[[Interest-only during the project. Pay off by selling, or roll into a DSCR rental loan.||Solo intereses durante la obra. Liquide al vender, o pase a un préstamo DSCR para renta.]]</p></div>
-  </div>
-</div></section>
-
-<section class="paper"><div class="wrap">
-  <div class="shead"><span class="eyebrow">[[Three borrower paths||Tres perfiles de prestatario]]</span><h2>[[Where you fit||Dónde encaja usted]]</h2>
-  <p class="lead">[[Every path uses the same structure. What changes is how much weight the property carries.||Todos los perfiles usan la misma estructura. Lo que cambia es cuánto pesa la propiedad.]]</p></div>
-  <div class="grid g3">
-    <article class="card"><span class="num">[[PATH A||PERFIL A]]</span><h3>[[Strong credit, clear exit||Buen crédito, salida clara]]</h3><p>[[Experienced investors with established credit. Our most competitive pricing. This path uses a credit check, which we tell you about before it happens.||Inversionistas con experiencia y crédito establecido. Nuestros mejores precios. Este perfil usa una consulta de crédito, y le avisamos antes de hacerla.]]</p></article>
-    <article class="card"><span class="num">[[PATH B||PERFIL B]]</span><h3>[[Flexible credit||Crédito flexible]]</h3><p>[[You know how to run a flip but your credit is thin or bruised. Same structure, more room on credit.||Usted sabe manejar un flip pero su crédito es corto o tiene golpes. Misma estructura, más flexibilidad.]]</p></article>
-    <article class="card feature"><span class="num" style="color:#fff">[[PATH C||PERFIL C]]</span><h3>[[Asset-based||Basado en el activo]]</h3><p>[[The deal carries the loan. No credit requirement; we look at the property, the numbers and your cash in the project.||El proyecto sostiene el préstamo. Sin requisito de crédito; vemos la propiedad, los números y su efectivo en el proyecto.]]</p></article>
+    <div class="step"><span class="num">04 · [[THE EXIT||LA SALIDA]]</span><h3>[[Sell it or hold it||Véndala o consérvela]]</h3><p>[[Interest-only during the project. Pay off by selling, or by refinancing into long-term financing.||Solo intereses durante la obra. Liquide al vender, o al refinanciar a un financiamiento de largo plazo.]]</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap split">
   <div>
     <span class="eyebrow">[[What to send||Qué enviar]]</span>
-    <h2 style="margin:14px 0 24px">[[A complete file gets a same-day answer||Un expediente completo recibe respuesta el mismo día]]</h2>
+    <h2 style="margin:14px 0 24px">[[Send these and we return your ARV in 24 to 48 hours||Envíe esto y le devolvemos su ARV en 24 a 48 horas]]</h2>
     <ul class="check">
       <li><b>[[Purchase contract||Contrato de compra]]</b><span>[[Or the address and your offer price.||O la dirección y su precio de oferta.]]</span></li>
       <li><b>[[Scope of work with costs||Alcance de obra con costos]]</b><span>[[Line items, not one lump number.||Por partidas, no un solo número.]]</span></li>
@@ -413,18 +412,18 @@ def p_dscr():
     fq = faq([
         ("[[What DSCR do I need?||¿Qué DSCR necesito?]]", "[[At 1.0 the rent covers the full payment. Stronger coverage earns better terms. We look at each property on its own numbers.||En 1.0 la renta cubre el pago completo. Una mejor cobertura obtiene mejores términos. Vemos cada propiedad con sus propios números.]]"),
         ("[[Do you verify my personal income?||¿Verifican mis ingresos personales?]]", "[[No. The property's rent qualifies the loan, which is why DSCR works for self-employed and full-time investors.||No. La renta de la propiedad califica el préstamo, por eso DSCR funciona para inversionistas independientes y de tiempo completo.]]"),
-        ("[[Can my LLC be the borrower?||¿Mi LLC puede ser el prestatario?]]", "[[Yes. We lend directly to your LLC.||Sí. Prestamos directamente a su LLC.]]"),
+        ("[[Can my LLC be the borrower?||¿Mi LLC puede ser el prestatario?]]", "[[Yes. The loan is made directly to your LLC.||Sí. El préstamo se hace directamente a su LLC.]]"),
         ("[[Is this for purchases or refinances?||¿Es para compras o refinanciamientos?]]", "[[Both. Buy a rental, or refinance a flip you finished and want to keep.||Ambos. Compre una renta, o refinancie un flip que terminó y quiere conservar.]]"),
         ("[[The house is vacant. How do you count rent?||La casa está vacía. ¿Cómo cuentan la renta?]]", "[[With market-rent support for the property in place of a lease.||Con un sustento de renta de mercado para la propiedad en lugar de un contrato.]]"),
     ])
-    return subhero("[[DSCR rental loans||Préstamos DSCR para rentas]]", "", "[[DSCR rental loans: the property qualifies, not your W-2||Préstamos DSCR: califica la propiedad, no su W-2]]",
+    return subhero("[[DSCR rental loans||Préstamos DSCR para rentas]]", "rent", "[[DSCR rental loans: the property qualifies, not your W-2||Préstamos DSCR: califica la propiedad, no su W-2]]",
                    "[[Long-term financing for rentals, approved on whether the rent covers the payment. Built for buy-and-hold and BRRRR investors.||Financiamiento a largo plazo para rentas, aprobado según si la renta cubre el pago. Hecho para inversionistas de compra y retención y BRRRR.]]",
                    APPLY_BTN + '<a class="btn ghost" href="#dscr">[[Check my DSCR||Revisar mi DSCR]]</a>') + """
 <section><div class="wrap split even">
   <div>
     <span class="eyebrow">[[The one ratio||La única razón]]</span>
     <h2 style="margin:14px 0 18px">[[Rent divided by payment||Renta dividida entre el pago]]</h2>
-    <p class="lead">[[DSCR stands for debt service coverage ratio. Divide the monthly rent by the full monthly payment. At or above 1.0 the property pays for itself, and that is what we lend on.||DSCR significa razón de cobertura del servicio de deuda. Divida la renta mensual entre el pago mensual completo. En 1.0 o más la propiedad se paga sola, y sobre eso prestamos.]]</p>
+    <p class="lead">[[DSCR stands for debt service coverage ratio. Divide the monthly rent by the full monthly payment. At or above 1.0 the property pays for itself, and that is what the loan is based on.||DSCR significa razón de cobertura del servicio de deuda. Divida la renta mensual entre el pago mensual completo. En 1.0 o más la propiedad se paga sola, y en eso se basa el préstamo.]]</p>
   </div>
   <div class="formula">
     <div class="frac"><span>[[Monthly rent||Renta mensual]]</span><span>[[Principal + interest + taxes + insurance||Capital + interés + impuestos + seguro]]</span></div>
@@ -432,15 +431,24 @@ def p_dscr():
   </div>
 </div></section>
 
+<section style="padding-top:0"><div class="wrap">
+  <div class="tiers">
+    <div class="tiers-h"><span class="eyebrow">[[Leverage||Apalancamiento]]</span><p>[[DSCR loans are available at three leverage levels. Which one fits depends on the property, how well the rent covers the payment, and the borrower.||Los préstamos DSCR están disponibles en tres niveles de apalancamiento. Cuál aplica depende de la propiedad, de qué tan bien la renta cubre el pago y del prestatario.]]</p></div>
+    <div class="tier"><b>65%%</b><span>[[of the property's value||del valor de la propiedad]]</span></div>
+    <div class="tier"><b>75%%</b><span>[[of the property's value||del valor de la propiedad]]</span></div>
+    <div class="tier"><b>80%%</b><span>[[of the property's value||del valor de la propiedad]]</span></div>
+  </div>
+</div></section>
+
 <section class="paper"><div class="wrap">
-  <div class="shead"><span class="eyebrow">[[Try it||Pruébelo]]</span><h2>[[Does your rental cover its payment?||¿Su renta cubre el pago?]]</h2></div>
+  <div class="shead"><span class="eyebrow">[[Try it||Pruébelo]]</span><h2>[[DSCR calculator: does your rental cover its payment?||Calculadora DSCR: ¿su renta cubre el pago?]]</h2></div>
   %(calc)s
 </div></section>
 
 <section><div class="wrap">
   <div class="grid g3">
     <article class="card"><span class="num">[[WHO IT'S FOR||PARA QUIÉN]]</span><h3>[[Portfolio builders||Quien construye portafolio]]</h3><p>[[Buy-and-hold and BRRRR investors, self-employed borrowers and full-time investors whose tax returns do not tell the story.||Inversionistas de compra y retención y BRRRR, independientes e inversionistas de tiempo completo cuyas declaraciones no cuentan la historia.]]</p></article>
-    <article class="card feature"><span class="num" style="color:#fff">[[THE PAIRING||LA COMBINACIÓN]]</span><h3>[[Flip loan in, DSCR loan out||Entra con flip, sale con DSCR]]</h3><p>[[Buy and renovate on our short-term capital, then refinance into a DSCR loan and keep the house. One lender for the whole cycle.||Compre y remodele con nuestro capital de corto plazo, luego refinancie a DSCR y conserve la casa. Un solo prestamista para todo el ciclo.]]</p></article>
+    <article class="card feature"><span class="num" style="color:#fff">[[THE PAIRING||LA COMBINACIÓN]]</span><h3>[[Flip loan in, DSCR loan out||Entra con flip, sale con DSCR]]</h3><p>[[Buy and renovate on a short-term flip loan, then refinance into a DSCR loan and keep the house. One team for the whole cycle.||Compre y remodele con un préstamo de flip de corto plazo, luego refinancie a DSCR y conserve la casa. Un solo equipo para todo el ciclo.]]</p></article>
     <article class="card"><span class="num">[[DOCUMENTS||DOCUMENTOS]]</span><h3>[[A short list||Una lista corta]]</h3><ul><li>[[Lease or market-rent support||Contrato o sustento de renta de mercado]]</li><li>[[Entity documents||Documentos de la entidad]]</li><li>[[Insurance||Seguro]]</li></ul></article>
   </div>
 </div></section>
@@ -451,6 +459,22 @@ def p_dscr():
 </div></section>
 %(band)s""" % dict(calc=DSCR_CALC, faq=fq, form=form, band=band())
 
+
+def TIMELAPSE():
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "assets", "video", "timelapse.mp4")
+    if not os.path.exists(f):
+        return ""
+    return """
+<section id="timelapse"><div class="wrap">
+  <div class="shead"><span class="eyebrow">[[From dirt to done||De la tierra a la casa terminada]]</span><h2>[[A ground-up build, start to finish||Una obra nueva, de principio a fin]]</h2>
+  <p class="lead">[[Lot, foundation, framing, roof, exterior, finishes. Construction money follows the same order: each stage is funded as the work is verified.||Terreno, cimentación, estructura, techo, exterior, acabados. El dinero de construcción sigue el mismo orden: cada etapa se fondea al verificar el trabajo.]]</p></div>
+  <figure class="tl">
+    <video class="tl-vid" autoplay muted loop playsinline preload="metadata" poster="@@A@@video/timelapse.jpg" aria-label="[[Time-lapse of a house being built from an empty lot||Time-lapse de una casa construida desde un terreno vacío]]"><source src="@@A@@video/timelapse.mp4" type="video/mp4"></video>
+    <button class="tl-btn" type="button" aria-pressed="false">[[Pause||Pausar]]</button>
+    <ol class="tl-steps"><li>[[Lot||Terreno]]</li><li>[[Foundation||Cimentación]]</li><li>[[Framing||Estructura]]</li><li>[[Roof||Techo]]</li><li>[[Exterior||Exterior]]</li><li>[[Finished||Terminada]]</li></ol>
+    <figcaption>[[Illustrative time-lapse. It does not show a specific ASAP Lending project.||Time-lapse ilustrativo. No muestra un proyecto específico de ASAP Lending.]]</figcaption>
+  </figure>
+</div></section>"""
 
 def p_construction():
     form = lead_form("Construction page", "cn", "[[Fund a build||Financie una obra]]", "[[Draw-funded||Por etapas]]", "[[Get my terms||Obtener mis términos]]", "Investor lending — Construction")
@@ -465,9 +489,9 @@ def p_construction():
             ("[[Mechanicals||Instalaciones]]", 70, "[[Inspection booked||Inspección agendada]]", ""), ("[[Drywall + finishes||Tablaroca + acabados]]", 0, "[[Next||Siguiente]]", ""),
             ("[[Final + CO||Final + ocupación]]", 0, "[[Pending||Pendiente]]", "")]
     draws = "".join('<div class="draw"><span>%s</span><span class="bar"><i style="width:%d%%"></i></span><span class="st %s">%s</span></div>' % r for r in [(a, b, d, c) for a, b, c, d in rows])
-    return subhero("[[Construction loans||Préstamos de construcción]]", "", "[[Construction and heavy-rehab loans, reviewed deal by deal||Préstamos de construcción y remodelación mayor, revisados caso por caso]]",
+    return subhero("[[Construction loans||Préstamos de construcción]]", "build", "[[Construction and heavy-rehab loans, reviewed deal by deal||Préstamos de construcción y remodelación mayor, revisados caso por caso]]",
                    "[[Heavy rehab and ground-up builds, funded in stages against completed work. Whether we can fund a new build depends on the borrower and the state, so the first step is a short application with the property and borrower information.||Remodelación mayor y obra nueva, fondeadas por etapas contra trabajo terminado. Que podamos financiar una obra nueva depende del prestatario y del estado, así que el primer paso es una solicitud corta con los datos de la propiedad y del prestatario.]]",
-                   APPLY_BTN + CALC_BTN) + """
+                   APPLY_BTN + CALC_BTN) + TIMELAPSE() + """
 <section class="ink"><div class="wrap split even">
   <div>
     <span class="eyebrow">[[How stage funding works||Cómo funciona el fondeo por etapas]]</span>
@@ -502,10 +526,10 @@ def p_hard():
         ("[[Is hard money a last resort?||¿El dinero privado es un último recurso?]]", "[[No. Experienced investors choose it because speed and certainty win deals. A seller will often take a lower price from a buyer who can close in days.||No. Los inversionistas con experiencia lo eligen porque la rapidez y la certeza ganan negocios. Un vendedor muchas veces acepta un precio menor de quien puede cerrar en días.]]"),
         ("[[Why do you always ask about my exit?||¿Por qué siempre preguntan por mi salida?]]", "[[Because the exit is how the loan gets repaid. If you cannot say whether you will sell or refinance, and roughly when, the deal is not ready to fund.||Porque la salida es como se paga el préstamo. Si no puede decir si va a vender o refinanciar, y más o menos cuándo, el proyecto no está listo para fondearse.]]"),
         ("[[How do you decide the ARV?||¿Cómo determinan el ARV?]]", "[[From recent sales of renovated homes near the property, finished to the standard your scope of work describes.||Con ventas recientes de casas remodeladas cerca de la propiedad, terminadas al nivel que describe su alcance de obra.]]"),
-        ("[[What property types do you finance?||¿Qué tipos de propiedad financian?]]", "[[Non-owner-occupied investment property: single-family homes, two-to-four unit buildings and light commercial.||Propiedades de inversión no ocupadas por el dueño: casas unifamiliares, edificios de dos a cuatro unidades y comercial ligero.]]"),
-        ("[[Is hard money more expensive than a bank loan?||¿El dinero privado es más caro que un banco?]]", "[[Per month, yes. You are paying for speed, flexibility and a loan on a house a bank would not touch in its current condition. The question is what the deal earns after the cost of capital, which is what our calculator shows.||Por mes, sí. Usted paga por rapidez, flexibilidad y un préstamo sobre una casa que un banco no tocaría en su condición actual. La pregunta es cuánto gana el proyecto después del costo del capital, y eso muestra nuestra calculadora.]]"),
+        ("[[What property types do you finance?||¿Qué tipos de propiedad financian?]]", "[[Non-owner-occupied investment property. Our fix and flip program covers residential property of 1 to 4 units. Light commercial is reviewed case by case.||Propiedades de inversión no ocupadas por el dueño. Nuestro programa fix &amp; flip cubre propiedad residencial de 1 a 4 unidades. El comercial ligero se revisa caso por caso.]]"),
+        ("[[Is hard money more expensive than a bank loan?||¿El dinero privado es más caro que un banco?]]", "[[Per month, yes. You are paying for speed, flexibility and a loan on a house a bank would not touch in its current condition. The question is what the deal earns after the cost of capital, which is what our calculator shows. Our fix and flip rates and fees are published on the fix and flip page.||Por mes, sí. Usted paga por rapidez, flexibilidad y un préstamo sobre una casa que un banco no tocaría en su condición actual. La pregunta es cuánto gana el proyecto después del costo del capital, y eso muestra nuestra calculadora. Nuestras tasas y cargos de fix &amp; flip están publicados en la página de fix &amp; flip.]]"),
     ])
-    return subhero("[[Hard money loans||Préstamos de dinero privado]]", "", "[[Hard money loans, explained by people who use them||Dinero privado (hard money), explicado por quienes lo usan]]",
+    return subhero("[[Hard money loans||Préstamos de dinero privado]]", "money", "[[Hard money loans, explained by people who use them||Dinero privado (hard money), explicado por quienes lo usan]]",
                    "[[Hard money is a short-term loan secured by real estate and approved on the property and the plan. The name comes from the hard asset behind it. It has nothing to do with being hard to get.||El dinero privado, o hard money, es un préstamo de corto plazo garantizado con bienes raíces y aprobado según la propiedad y el plan. El nombre viene del activo tangible que lo respalda, no de que sea difícil de obtener.]]",
                    APPLY_BTN + CALC_BTN) + """
 <section><div class="wrap">
@@ -514,6 +538,15 @@ def p_hard():
     <article class="card"><span class="num">02</span><h3>[[Short-term||Corto plazo]]</h3><p>[[Months, sized to the project. Not a 30-year mortgage.||Meses, según el proyecto. No es una hipoteca a 30 años.]]</p></article>
     <article class="card"><span class="num">03</span><h3>[[Fast||Rápido]]</h3><p>[[No bank underwriting queue. Clean deals close in days.||Sin fila de evaluación bancaria. Los proyectos limpios cierran en días.]]</p></article>
     <article class="card"><span class="num">04</span><h3>[[Built for investors||Para inversionistas]]</h3><p>[[LLC borrowers, houses that need work, no owner-occupancy rules.||Prestatarios LLC, casas que necesitan obra, sin reglas de ocupación.]]</p></article>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="tiers">
+    <div class="tiers-h"><span class="eyebrow">[[What it costs with ASAP||Cuánto cuesta con ASAP]]</span><p>[[Our fix and flip loan is a hard money loan with the pricing published: 6 months, interest only, up to 65%% of ARV. <a class="tlink" href="fix-and-flip.html#fees">See every fee</a>||Nuestro préstamo fix &amp; flip es un préstamo de dinero privado con el precio publicado: 6 meses, solo intereses, hasta 65%% del ARV. <a class="tlink" href="fix-and-flip.html#fees">Vea cada cargo</a>]]</p></div>
+    <div class="tier"><b>18%%</b><span>[[with 0 lender points||con 0 puntos del prestamista]]</span></div>
+    <div class="tier"><b>11%%</b><span>[[with 4 lender points||con 4 puntos del prestamista]]</span></div>
+    <div class="tier"><b>1 – 2.5</b><span>[[points, ASAP broker fee||puntos, honorario de ASAP]]</span></div>
   </div>
 </div></section>
 
@@ -532,10 +565,10 @@ def p_hard():
 </div></section>
 
 <section><div class="wrap">
-  <div class="shead"><span class="eyebrow">[[Who uses it||Quién lo usa]]</span><h2>[[Five kinds of investors we fund||Cinco tipos de inversionistas que financiamos]]</h2></div>
+  <div class="shead"><span class="eyebrow">[[Who uses it||Quién lo usa]]</span><h2>[[The investors who use hard money loans||Los inversionistas que usan dinero privado]]</h2></div>
   <div class="grid g3">
     <article class="card"><h3>[[Fix-and-flippers||Flippers]]</h3><p>[[Buy below value, renovate, sell.||Compran por debajo del valor, remodelan y venden.]]</p><div class="more"><a class="tlink" href="fix-and-flip.html">[[Fix &amp; flip loans||Préstamos fix &amp; flip]] →</a></div></article>
-    <article class="card"><h3>[[BRRRR and landlords||BRRRR y arrendadores]]</h3><p>[[Buy, rehab, rent, refinance, repeat.||Comprar, remodelar, rentar, refinanciar, repetir.]]</p><div class="more"><a class="tlink" href="dscr.html">[[DSCR loans||Préstamos DSCR]] →</a></div></article>
+    <article class="card"><h3>[[BRRRR and landlords||BRRRR y arrendadores]]</h3><p>[[Buy and rehab on short-term capital, then rent the house and refinance it long term. We can refer you to a preferred partner for that loan.||Compran y remodelan con capital de corto plazo, luego rentan la casa y la refinancian a largo plazo. Podemos referirlo a un socio preferido para ese préstamo.]]</p><div class="more"><a class="tlink" href="calculator.html#dscr">[[Check a rental||Revisar una renta]] →</a></div></article>
     <article class="card"><h3>[[Builders||Constructores]]</h3><p>[[Ground-up and gut renovations.||Obra nueva y renovaciones totales.]]</p><div class="more"><a class="tlink" href="construction.html">[[Construction loans||Préstamos de construcción]] →</a></div></article>
   </div>
 </div></section>
@@ -548,8 +581,8 @@ def p_hard():
     <p style="margin-top:24px"><a class="btn yellow arrow" href="apply.html">[[Submit a double close||Enviar un cierre doble]]</a></p>
   </div>
   <ul class="check">
-    <li><b>[[A to B||A a B]]</b><span>[[We fund your purchase from the seller.||Fondeamos su compra al vendedor.]]</span></li>
-    <li><b>[[B to C||B a C]]</b><span>[[Your end buyer closes and our capital is repaid from those proceeds.||Su comprador final cierra y nuestro capital se paga con esos fondos.]]</span></li>
+    <li><b>[[A to B||A a B]]</b><span>[[The funding covers your purchase from the seller.||El fondeo cubre su compra al vendedor.]]</span></li>
+    <li><b>[[B to C||B a C]]</b><span>[[Your end buyer closes and the funding is repaid from those proceeds.||Su comprador final cierra y el fondeo se paga con esos fondos.]]</span></li>
     <li><b>[[Clean and documented||Limpio y documentado]]</b><span>[[Both closings run through the title company.||Ambos cierres pasan por la compañía de títulos.]]</span></li>
     <li><b>[[Acquisition only||Solo adquisición]]</b><span>[[There is no rehab money in this product.||Este producto no incluye dinero de obra.]]</span></li>
   </ul>
@@ -562,7 +595,7 @@ def p_hard():
     <div><dt>LTV / LTC</dt><dd>[[Loan-to-value and loan-to-cost. The ratios that cap how large the loan can be.||Préstamo a valor y préstamo a costo. Las razones que limitan el tamaño del préstamo.]]</dd></div>
     <div><dt>[[Rehab holdback||Retención de obra]]</dt><dd>[[Renovation money set aside at closing and released as work is completed.||Dinero de remodelación apartado al cierre y liberado conforme se termina el trabajo.]]</dd></div>
     <div><dt>[[Draw||Desembolso]]</dt><dd>[[A release of holdback funds after an inspection confirms the work.||Una liberación de fondos retenidos después de que una inspección confirma el trabajo.]]</dd></div>
-    <div><dt>[[Points||Puntos]]</dt><dd>[[A fee stated as a percentage of the loan. One point is one percent.||Una comisión expresada como porcentaje del préstamo. Un punto es uno por ciento.]]</dd></div>
+    <div><dt>[[Points||Puntos]]</dt><dd>[[A fee stated as a percentage. One point is one percent. Lender points are figured on the loan amount; ASAP's broker fee is figured on the purchase price.||Una comisión expresada como porcentaje. Un punto es uno por ciento. Los puntos del prestamista se calculan sobre el monto del préstamo; el honorario de ASAP se calcula sobre el precio de compra.]]</dd></div>
     <div><dt>[[Interest-only||Solo intereses]]</dt><dd>[[You pay interest during the loan and the principal at payoff.||Usted paga intereses durante el préstamo y el capital al liquidar.]]</dd></div>
     <div><dt>[[Exit strategy||Estrategia de salida]]</dt><dd>[[How the loan gets repaid: sale or refinance.||Cómo se paga el préstamo: venta o refinanciamiento.]]</dd></div>
     <div><dt>BPO</dt><dd>[[Broker price opinion. A value estimate that can stand in for a full appraisal.||Opinión de valor de un corredor. Un estimado que puede sustituir un avalúo completo.]]</dd></div>
@@ -574,14 +607,14 @@ def p_hard():
 
 
 def p_calc():
-    return subhero("[[Calculators||Calculadoras]]", "", "[[Deal calculators for flips and rentals||Calculadoras para flips y rentas]]",
-                   "[[Three quick tools. Put in your own numbers, including the rate and points from any term sheet you are comparing.||Tres herramientas rápidas. Use sus propios números, incluidas la tasa y los puntos de cualquier hoja de términos que esté comparando.]]") + """
+    return subhero("[[Calculators||Calculadoras]]", "", "[[Fix and flip deal calculators||Calculadoras para proyectos fix &amp; flip]]",
+                   "[[Three quick tools for screening a deal. For the exact loan, cash at closing and fees on our fix and flip program, use the <a href='fix-and-flip.html#program-calculator'>program calculator</a>.||Tres herramientas rápidas para filtrar un proyecto. Para el préstamo exacto, el efectivo al cierre y los cargos de nuestro programa fix &amp; flip, use la <a href='fix-and-flip.html#program-calculator'>calculadora del programa</a>.]]") + """
 <section id="flip"><div class="wrap">
-  <div class="shead"><span class="eyebrow">A · [[Flip deal analyzer||Analizador de flip]]</span><h2>[[Is there enough profit in this flip?||¿Hay suficiente ganancia en este flip?]]</h2></div>
+  <div class="shead"><span class="eyebrow">A · [[Flip deal analyzer||Analizador de flip]]</span><h2>[[Fix and flip profit calculator||Calculadora de ganancia de un flip]]</h2></div>
   <div class="calc">
     <div class="in">
       <h3>[[Your deal||Su proyecto]]</h3>
-      <div class="note">[[The rate, points and down payment below are placeholders, not our pricing. Replace them with the numbers on your term sheet.||La tasa, los puntos y el enganche de abajo son valores de ejemplo, no nuestros precios. Cámbielos por los números de su hoja de términos.]]</div>
+      <div class="note">[[The rate and points start at our 11%% option with 4 lender points. Change them to 18 and 0 for the other option, or to the numbers on any term sheet you are comparing. Broker fee and admin fees are not included here.||La tasa y los puntos empiezan en nuestra opción de 11%% con 4 puntos del prestamista. Cámbielos a 18 y 0 para la otra opción, o a los números de cualquier hoja de términos que esté comparando. El honorario del bróker y los cargos administrativos no están incluidos aquí.]]</div>
       <div class="row">
         <label for="fc-buy">[[Purchase price ($)||Precio de compra ($)]]<input id="fc-buy" inputmode="numeric" value="118000"></label>
         <label for="fc-rehab">[[Rehab budget ($)||Presupuesto de obra ($)]]<input id="fc-rehab" inputmode="numeric" value="46500"></label>
@@ -591,8 +624,8 @@ def p_calc():
         <label for="fc-mo">[[Months held||Meses de tenencia]]<input id="fc-mo" inputmode="numeric" value="6"></label>
       </div>
       <div class="row">
-        <label for="fc-rate">[[Annual rate (%%)||Tasa anual (%%)]]<input id="fc-rate" inputmode="decimal" value="12"></label>
-        <label for="fc-pts">[[Points and fees (%% of loan)||Puntos y comisiones (%% del préstamo)]]<input id="fc-pts" inputmode="decimal" value="3"></label>
+        <label for="fc-rate">[[Annual rate (%%)||Tasa anual (%%)]]<input id="fc-rate" inputmode="decimal" value="11"></label>
+        <label for="fc-pts">[[Points and fees (%% of loan)||Puntos y comisiones (%% del préstamo)]]<input id="fc-pts" inputmode="decimal" value="4"></label>
       </div>
       <div class="row">
         <label for="fc-down">[[Your cash in (%% of total cost)||Su efectivo (%% del costo total)]]<input id="fc-down" inputmode="decimal" value="15"></label>
@@ -616,7 +649,7 @@ def p_calc():
 </div></section>
 
 <section class="paper" id="offer"><div class="wrap">
-  <div class="shead"><span class="eyebrow">B · [[Maximum offer||Oferta máxima]]</span><h2>[[What is the most you should pay?||¿Cuánto es lo máximo que debe pagar?]]</h2>
+  <div class="shead"><span class="eyebrow">B · [[Maximum offer||Oferta máxima]]</span><h2>[[Maximum offer calculator (the 70%% rule)||Calculadora de oferta máxima (la regla del 70%%)]]</h2>
   <p class="lead">[[A common investor rule of thumb: a share of ARV, minus repairs. Many flippers start at 70 percent and adjust for the market.||Una regla común entre inversionistas: un porcentaje del ARV, menos reparaciones. Muchos flippers empiezan en 70 por ciento y ajustan según el mercado.]]</p></div>
   <div class="calc">
     <div class="in">
@@ -635,8 +668,9 @@ def p_calc():
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="shead"><span class="eyebrow">C · DSCR</span><h2>[[Does the rent cover the payment?||¿La renta cubre el pago?]]</h2></div>
+<section id="rental-check"><div class="wrap">
+  <div class="shead"><span class="eyebrow">C · [[Keeping it as a rental?||¿La va a conservar como renta?]]</span><h2>[[DSCR calculator: does the rent cover the payment?||Calculadora DSCR: ¿la renta cubre el pago?]]</h2>
+  <p class="lead">[[A quick check that a rental pencils before you buy it. For the long-term loan itself, we work with preferred partners and can refer you.||Una revisión rápida de que una renta da los números antes de comprarla. Para el préstamo de largo plazo, trabajamos con socios preferidos y podemos referirlo.]]</p></div>
   %(calc)s
 </div></section>
 %(band)s""" % dict(calc=DSCR_CALC, band=band("[[Numbers work? Put the deal in front of us.||¿Los números funcionan? Preséntenos el proyecto.]]"))
@@ -647,7 +681,7 @@ def p_about():
     return subhero("[[About||Nosotros]]", "", "[[Operators first. Lenders because investors needed one.||Primero operadores. Prestamistas porque los inversionistas lo necesitaban.]]",
                    "[[ASAP Lending was founded in Kansas City by Carlos Barragan, an investor and builder who buys, renovates and builds homes in the metro. The company finances the kind of projects its own principals take on.||ASAP Lending fue fundada en Kansas City por Carlos Barragan, inversionista y constructor que compra, remodela y construye casas en el área. La empresa financia el tipo de proyectos que sus propios socios realizan.]]") + """
 <section><div class="wrap">
-  <div class="shead"><span class="eyebrow">[[How we lend||Cómo prestamos]]</span><h2>[[Structure. Transparency. Execution.||Estructura. Transparencia. Ejecución.]]</h2></div>
+  <div class="shead"><span class="eyebrow">[[How we work||Cómo trabajamos]]</span><h2>[[Structure. Transparency. Execution.||Estructura. Transparencia. Ejecución.]]</h2></div>
   <div class="grid g3">
     <article class="card"><span class="num">01</span><h3>[[Structure||Estructura]]</h3><p>[[First-position loans on investment property, documented clearly and closed at a title company with title insurance.||Préstamos en primera posición sobre propiedades de inversión, documentados con claridad y cerrados en compañía de títulos con seguro de título.]]</p></article>
     <article class="card"><span class="num">02</span><h3>[[Transparency||Transparencia]]</h3><p>[[You see your costs in writing before you commit. We tell you who we are and what our role is in your loan.||Usted ve sus costos por escrito antes de comprometerse. Le decimos quiénes somos y cuál es nuestro papel en su préstamo.]]</p></article>
@@ -661,7 +695,6 @@ def p_about():
     <h2 style="margin:14px 0 22px">[[Investment property, for business purposes||Propiedades de inversión, con fines comerciales]]</h2>
     <ul class="check">
       <li><b>[[Fix and flip||Fix &amp; flip]]</b><span>[[Purchase plus rehab.||Compra más remodelación.]]</span></li>
-      <li><b>[[Rentals||Rentas]]</b><span>[[DSCR loans for purchase or refinance.||Préstamos DSCR para compra o refinanciamiento.]]</span></li>
       <li><b>[[Construction||Construcción]]</b><span>[[Heavy rehab, and ground-up builds depending on borrower and state.||Remodelación mayor, y obra nueva según el prestatario y el estado.]]</span></li>
       <li><b>[[Double closings||Cierres dobles]]</b><span>[[Transactional funding for wholesalers.||Fondeo transaccional para mayoristas.]]</span></li>
     </ul>
@@ -677,7 +710,7 @@ def p_about():
 </div></section>
 
 <section><div class="wrap">
-  <div class="shead"><span class="eyebrow">[[Where we lend||Dónde prestamos]]</span><h2>[[Six states, one office||Seis estados, una oficina]]</h2>
+  <div class="shead"><span class="eyebrow">[[Where we work||Dónde trabajamos]]</span><h2>[[Six states, one office||Seis estados, una oficina]]</h2>
   <p class="lead">[[Visit or mail us at %(street)s, %(city)s.||Visítenos o escríbanos a %(street)s, %(city)s.]]</p></div>
   %(states)s
 </div></section>
@@ -708,7 +741,6 @@ def p_apply():
         <legend>[[What do you need funded?||¿Qué necesita financiar?]]</legend>
         <div class="choices">
           <label class="choice"><input type="radio" name="loan_type" value="Fix & Flip" data-label="[[Loan type||Tipo de préstamo]]" required checked><span>[[Fix &amp; flip||Fix &amp; flip]]<small>[[Purchase + rehab||Compra + remodelación]]</small></span></label>
-          <label class="choice"><input type="radio" name="loan_type" value="DSCR" data-label="[[Loan type||Tipo de préstamo]]"><span>[[DSCR rental||DSCR para renta]]<small>[[Buy or refinance a rental||Compra o refinanciamiento]]</small></span></label>
           <label class="choice"><input type="radio" name="loan_type" value="Construction" data-label="[[Loan type||Tipo de préstamo]]"><span>[[Construction||Construcción]]<small>[[Ground-up or heavy rehab||Obra nueva o remodelación mayor]]</small></span></label>
           <label class="choice"><input type="radio" name="loan_type" value="Transactional" data-label="[[Loan type||Tipo de préstamo]]"><span>[[Transactional||Transaccional]]<small>[[Double close||Cierre doble]]</small></span></label>
         </div>
@@ -751,7 +783,8 @@ def p_apply():
           <label for="ap-cash">[[Cash available for this deal ($)||Efectivo disponible para este proyecto ($)]] <span class="opt">([[optional||opcional]])</span><input id="ap-cash" name="cash_available" data-label="[[Cash available||Efectivo disponible]]" inputmode="numeric"></label>
           <label for="ap-ref">[[Who referred you?||¿Quién lo refirió?]] <span class="opt">([[optional||opcional]])</span><input id="ap-ref" name="referred_by" data-label="[[Referred by||Referido por]]"></label>
         </div>
-        <label for="ap-notes">[[Anything else we should know?||¿Algo más que debamos saber?]] <span class="opt">([[optional||opcional]])</span><textarea id="ap-notes" name="notes" data-label="[[Notes||Notas]]" rows="3"></textarea></label>
+        <label for="ap-loans">[[Loans you have closed with ASAP||Préstamos que ha cerrado con ASAP]]<select id="ap-loans" name="asap_loans" data-label="[[Loans with ASAP||Préstamos con ASAP]]"><option>[[None yet||Ninguno todavía]]</option><option>[[One||Uno]]</option><option>[[Two or more||Dos o más]]</option></select></label>
+        <label for="ap-notes">[[Describe the property and the situation||Describa la propiedad y la situación]] <span class="opt">([[optional||opcional]])</span><textarea id="ap-notes" name="notes" data-label="[[Notes||Notas]]" rows="3"></textarea></label>
         <div class="wiz-nav"><button class="btn ghost" type="button" data-back>[[Back||Atrás]]</button><button class="btn arrow" type="button" data-next>[[Review||Revisar]]</button></div>
       </fieldset>
       <fieldset>
@@ -767,16 +800,17 @@ def p_apply():
   </div>
   <aside>
     <span class="eyebrow">[[What happens next||Qué sigue]]</span>
-    <h2 style="margin:14px 0 22px;font-size:30px">[[A person reads it today||Una persona lo lee hoy]]</h2>
+    <h2 style="margin:14px 0 22px;font-size:30px">[[Your ARV in 24 to 48 hours||Su ARV en 24 a 48 horas]]</h2>
     <ul class="check">
-      <li><b>[[Same business day||Mismo día hábil]]</b><span>[[A decision-maker reviews complete applications and calls you.||Una persona que decide revisa las solicitudes completas y le llama.]]</span></li>
+      <li><b>[[Confirmation right away||Confirmación de inmediato]]</b><span>[[You get an email that we received it, and we may ask for photos and your closing date.||Recibe un correo confirmando que la recibimos, y podemos pedirle fotos y su fecha de cierre.]]</span></li>
+      <li><b>[[ARV in 24 to 48 hours||ARV en 24 a 48 horas]]</b><span>[[We order the after repair value on your property and review the deal.||Pedimos el valor después de reparar de su propiedad y revisamos el proyecto.]]</span></li>
       <li><b>[[Programs first, then credit if needed||Primero los programas, luego crédito si hace falta]]</b><span>[[We explain which programs fit. Credit is pulled only if that program needs it or you choose it.||Le explicamos qué programas encajan. El crédito se consulta solo si ese programa lo requiere o usted lo elige.]]</span></li>
-      <li><b>[[Written terms||Términos por escrito]]</b><span>[[If the deal works, you get a term sheet for it.||Si el proyecto funciona, recibe una hoja de términos.]]</span></li>
+      <li><b>[[Written terms||Términos por escrito]]</b><span>[[If the deal works, you get a term sheet with the loan, your cash to close and our broker fee.||Si el proyecto funciona, recibe una hoja de términos con el préstamo, su efectivo al cierre y nuestro honorario.]]</span></li>
       <li><b>[[Then documents||Luego documentos]]</b><span>[[Contract, scope of work, entity documents and insurance.||Contrato, alcance de obra, documentos de la entidad y seguro.]]</span></li>
     </ul>
     <div class="ticket" style="margin-top:30px">
       <div class="th"><span>[[Prefer to talk?||¿Prefiere hablar?]]</span><b>[[Call or text||Llame o texto]]</b></div>
-      <dl><div><dt>[[Phone||Teléfono]]</dt><dd><a href="tel:%(pt)s">%(pd)s</a></dd></div><div><dt>Email</dt><dd><a href="mailto:funding@asaplending.com">funding@asaplending.com</a></dd></div><div><dt>[[Office||Oficina]]</dt><dd>%(street)s<br>%(city)s</dd></div></dl>
+      <dl><div><dt>[[Phone||Teléfono]]</dt><dd><a href="tel:%(pt)s">%(pd)s</a></dd></div><div><dt>Email</dt><dd><a href="mailto:funding@asaplendinggroup.com">funding@asaplendinggroup.com</a></dd></div><div><dt>[[Office||Oficina]]</dt><dd>%(street)s<br>%(city)s</dd></div></dl>
     </div>
     <p class="fine" style="margin-top:18px">[[Sending an application does not obligate you to anything and is not a commitment to lend.||Enviar una solicitud no lo obliga a nada y no es un compromiso de préstamo.]]</p>
   </aside>
@@ -793,9 +827,9 @@ def p_contact():
   <div>
     <ul class="contact-list">
       <li><small>[[Call or text||Llame o envíe texto]]</small><a href="tel:%(pt)s">%(pd)s</a></li>
-      <li><small>[[Email||Correo electrónico]]</small><a href="mailto:funding@asaplending.com" style="font-size:22px">funding@asaplending.com</a></li>
+      <li><small>[[Email||Correo electrónico]]</small><a href="mailto:funding@asaplendinggroup.com" style="font-size:22px">funding@asaplendinggroup.com</a></li>
       <li><small>[[Office||Oficina]]</small><b>%(street)s</b><br><b>%(city)s</b><br><a class="tlink" style="font-size:16px" href="%(maps)s" rel="noopener">[[Open in Google Maps||Abrir en Google Maps]] →</a></li>
-      <li><small>[[We lend in||Prestamos en]]</small><b class="mono" style="font-size:20px">MO · KS · FL · TX · AR · NE</b></li>
+      <li><small>[[We arrange loans in||Gestionamos préstamos en]]</small><b class="mono" style="font-size:20px">MO · KS · FL · TX · AR · NE</b></li>
     </ul>
   </div>
   %(form)s
@@ -811,45 +845,85 @@ def p_privacy():
   <h2>[[How we use it||Cómo lo usamos]]</h2>
   <p>[[We use it to review your request, contact you about it and, if you move forward, arrange your financing. We do not sell your personal information.||Lo usamos para revisar su solicitud, contactarlo al respecto y, si usted avanza, gestionar su financiamiento. No vendemos su información personal.]]</p>
   <h2>[[Calls and text messages||Llamadas y mensajes de texto]]</h2>
-  <p>[[By sending a form with your phone number you agree that we may call or text you about your request. Message and data rates may apply. Reply STOP to opt out of texts at any time.||Al enviar un formulario con su teléfono usted acepta que le llamemos o enviemos textos sobre su solicitud. Pueden aplicar cargos de mensajes y datos. Responda STOP para dejar de recibir textos en cualquier momento.]]</p>
+  <p>[[By sending a form with your phone number you agree that we may call or text you about your request. Message and data rates may apply. Reply STOP to opt out of texts at any time. We do not sell or share mobile numbers or text messaging consent with third parties or affiliates for their marketing. Message frequency varies. Reply HELP for help. See our <a href="terms.html">terms of service</a>.||Al enviar un formulario con su teléfono usted acepta que le llamemos o enviemos textos sobre su solicitud. Pueden aplicar cargos de mensajes y datos. Responda STOP para dejar de recibir textos en cualquier momento. No vendemos ni compartimos números de celular ni el consentimiento para mensajes de texto con terceros o afiliados para su mercadeo. La frecuencia de los mensajes varía. Responda HELP para ayuda. Vea nuestros <a href="terms.html">términos de servicio</a>.]]</p>
   <h2>[[Contact||Contacto]]</h2>
-  <p>[[Questions or removal requests: email funding@asaplending.com, call or text %(pd)s, or visit %(street)s, %(city)s.||Preguntas o solicitudes de eliminación: escriba a funding@asaplending.com, llame o envíe un texto al %(pd)s, o visite %(street)s, %(city)s.]]</p>
+  <p>[[Questions or removal requests: email funding@asaplendinggroup.com, call or text %(pd)s, or visit %(street)s, %(city)s.||Preguntas o solicitudes de eliminación: escriba a funding@asaplendinggroup.com, llame o envíe un texto al %(pd)s, o visite %(street)s, %(city)s.]]</p>
 </div></div></section>""" % dict(pd=PHONE_D, street=STREET, city=CITY)
 
 
+TERMS_BODY = {"en": '\n<section class="hero sub-hero"><div class="wrap">\n  <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Terms</span></div>\n  <h1>Terms of service</h1>\n  <p class="lead">The terms for using this website and for receiving text messages from ASAP Lending.</p>\n  \n</div></section>\n<section style="padding-top:8px"><div class="wrap"><div class="prose">\n  <h2>Who we are</h2>\n  <p>This website is operated by ASAP Lending LLC ("ASAP Lending"), 7017 Oak Street, Kansas City, MO. ASAP Lending is an independent broker that arranges business-purpose financing secured by non-owner-occupied investment real estate. The lender makes the lending decision and funds the loan.</p>\n  <h2>Using this website</h2>\n  <p>The information on this site is general information for real estate investors. Nothing here is a commitment to lend or a quote. All financing is subject to underwriting, valuation and title review. Calculator results are estimates from the numbers you enter.</p>\n  <h2>Text messaging terms</h2>\n  <p><strong>Program.</strong> ASAP Lending sends text messages to people who gave us their mobile number in a loan request or application on this website, or directly to our team. Messages are about your request: confirming we received it, questions about the property, the status of your funding request, scheduling calls and closing dates, and follow-up after closing.</p>\n  <p><strong>Consent.</strong> By sending a form with your mobile number you agree to receive these messages. Consent to receive texts is not a condition of getting financing.</p>\n  <p><strong>Frequency and cost.</strong> Message frequency varies with your request. Message and data rates may apply, depending on your mobile plan.</p>\n  <p><strong>Opt out.</strong> Reply STOP to any message to stop receiving texts. You will get one message confirming you are unsubscribed. Reply START to subscribe again.</p>\n  <p><strong>Help.</strong> Reply HELP to any message, or call (913) 513-2656.</p>\n  <p><strong>Carriers.</strong> Mobile carriers are not liable for delayed or undelivered messages.</p>\n  <p><strong>Privacy.</strong> We do not sell or share mobile numbers or text messaging consent with third parties or affiliates for their marketing. See our <a href="privacy.html">privacy policy</a>.</p>\n  <h2>Contact</h2>\n  <p>Questions about these terms: call or text (913) 513-2656, or visit 7017 Oak Street, Kansas City, MO.</p>\n</div></div></section>', "es": '\n<section class="hero sub-hero"><div class="wrap">\n  <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><span>Términos</span></div>\n  <h1>Términos de servicio</h1>\n  <p class="lead">Los términos para usar este sitio y para recibir mensajes de texto de ASAP Lending.</p>\n  \n</div></section>\n<section style="padding-top:8px"><div class="wrap"><div class="prose">\n  <h2>Quiénes somos</h2>\n  <p>Este sitio es operado por ASAP Lending LLC ("ASAP Lending"), 7017 Oak Street, Kansas City, MO. ASAP Lending es un bróker independiente que gestiona financiamiento con fines comerciales garantizado por bienes raíces de inversión no ocupados por el propietario. El prestamista toma la decisión de crédito y fondea el préstamo.</p>\n  <h2>Uso de este sitio</h2>\n  <p>La información de este sitio es información general para inversionistas de bienes raíces. Nada aquí es un compromiso de préstamo ni una cotización. Todo financiamiento está sujeto a evaluación, avalúo y revisión de título. Los resultados de las calculadoras son estimados a partir de los números que usted ingresa.</p>\n  <h2>Términos de mensajes de texto</h2>\n  <p><strong>Programa.</strong> ASAP Lending envía mensajes de texto a las personas que nos dieron su número de celular en una solicitud en este sitio, o directamente a nuestro equipo. Los mensajes tratan sobre su solicitud: confirmar que la recibimos, preguntas sobre la propiedad, el estado de su solicitud de fondos, programar llamadas y fechas de cierre, y seguimiento después del cierre.</p>\n  <p><strong>Consentimiento.</strong> Al enviar un formulario con su número de celular usted acepta recibir estos mensajes. Aceptar recibir textos no es condición para obtener financiamiento.</p>\n  <p><strong>Frecuencia y costo.</strong> La frecuencia de los mensajes varía según su solicitud. Pueden aplicar cargos de mensajes y datos, según su plan de celular.</p>\n  <p><strong>Cancelar.</strong> Responda STOP a cualquier mensaje para dejar de recibir textos. Recibirá un mensaje confirmando la cancelación. Responda START para suscribirse de nuevo.</p>\n  <p><strong>Ayuda.</strong> Responda HELP a cualquier mensaje, o llame al (913) 513-2656.</p>\n  <p><strong>Operadores.</strong> Los operadores de telefonía móvil no son responsables por mensajes demorados o no entregados.</p>\n  <p><strong>Privacidad.</strong> No vendemos ni compartimos números de celular ni el consentimiento para mensajes de texto con terceros o afiliados para su mercadeo. Vea nuestra <a href="privacy.html">política de privacidad</a>.</p>\n  <h2>Contacto</h2>\n  <p>Preguntas sobre estos términos: llame o envíe un texto al (913) 513-2656, o visite 7017 Oak Street, Kansas City, MO.</p>\n</div></div></section>'}
+
+
+def p_terms():
+    return TERMS_BODY[LANG]
+
+
+def p_thanks():
+    return subhero("[[Thank you||Gracias]]", "", "[[We received it. Thank you.||La recibimos. Gracias.]]",
+                   "[[A confirmation is on its way to your email. Here is what happens next.||Le enviamos una confirmación a su correo. Esto es lo que sigue.]]") + """
+<section style="padding-top:8px"><div class="wrap split even">
+  <ul class="check">
+    <li><b>[[ARV in 24 to 48 hours||ARV en 24 a 48 horas]]</b><span>[[We order the after repair value on your property and review the deal.||Pedimos el valor después de reparar de su propiedad y revisamos el proyecto.]]</span></li>
+    <li><b>[[We may ask for a few things||Podemos pedirle algunas cosas]]</b><span>[[Photos of the property, the date you need to close, and anything else that matters on this deal.||Fotos de la propiedad, la fecha en que necesita cerrar y cualquier otra cosa importante del proyecto.]]</span></li>
+    <li><b>[[Then your term sheet||Luego su hoja de términos]]</b><span>[[The loan, your cash to close and our broker fee, in writing.||El préstamo, su efectivo al cierre y nuestro honorario, por escrito.]]</span></li>
+  </ul>
+  <div class="ticket">
+    <div class="th"><span>[[Need it faster?||¿Lo necesita más rápido?]]</span><b>[[Call or text||Llame o texto]]</b></div>
+    <dl><div><dt>[[Phone||Teléfono]]</dt><dd><a href="tel:%(pt)s">%(pd)s</a></dd></div><div><dt>[[Office||Oficina]]</dt><dd>%(street)s<br>%(city)s</dd></div></dl>
+    <div class="tf"><a class="tlink" href="fix-and-flip.html#program-calculator">[[Run your numbers while you wait||Haga sus números mientras espera]] →</a></div>
+  </div>
+</div></section>""" % dict(pt=PHONE_T, pd=PHONE_D, street=STREET, city=CITY)
+
+
 PAGES = [
-    ("index", p_index, "[[ASAP Lending | Hard Money Loans for Real Estate Investors||ASAP Lending | Préstamos de Dinero Privado para Inversionistas]]",
-     "[[Kansas City hard money lender for fix and flip, DSCR rental and construction loans in MO, KS, FL, TX, AR and NE. Same-day answers on complete submissions.||Préstamos de dinero privado desde Kansas City para fix &amp; flip, rentas DSCR y construcción en MO, KS, FL, TX, AR y NE. Respuesta el mismo día en solicitudes completas.]]"),
-    ("fix-and-flip", p_flip, "[[Fix and Flip Loans | ASAP Lending||Préstamos Fix &amp; Flip | ASAP Lending]]",
-     "[[Fix and flip loans that cover purchase and rehab, underwritten on the deal and funded in draws. No W-2s or tax returns.||Préstamos fix &amp; flip que cubren compra y remodelación, evaluados sobre el proyecto y fondeados por etapas. Sin W-2 ni declaraciones.]]"),
-    ("dscr", p_dscr, "[[DSCR Rental Loans | ASAP Lending||Préstamos DSCR para Rentas | ASAP Lending]]",
-     "[[DSCR loans for rental property: qualify on the rent, lend to your LLC, purchase or refinance. Free DSCR calculator.||Préstamos DSCR para propiedades de renta: califique con la renta, a nombre de su LLC, compra o refinanciamiento. Calculadora DSCR gratis.]]"),
-    ("construction", p_construction, "[[Construction Loans for Investors | ASAP Lending||Préstamos de Construcción | ASAP Lending]]",
-     "[[Heavy rehab and ground-up construction loans funded in stages against completed work. New construction depends on borrower and state.||Préstamos para remodelación mayor y obra nueva fondeados por etapas contra trabajo terminado. La obra nueva depende del prestatario y del estado.]]"),
-    ("hard-money-loans", p_hard, "[[Hard Money Loans Explained | ASAP Lending||Qué es el Dinero Privado (Hard Money) | ASAP Lending]]",
-     "[[What hard money is, who uses it, how it compares to a bank loan, and how transactional funding works for wholesalers.||Qué es el dinero privado, quién lo usa, cómo se compara con un banco y cómo funciona el fondeo transaccional.]]"),
-    ("calculator", p_calc, "[[Flip and DSCR Calculators | ASAP Lending||Calculadoras de Flip y DSCR | ASAP Lending]]",
-     "[[Free calculators for real estate investors: flip profit, maximum offer and DSCR.||Calculadoras gratis para inversionistas: ganancia de flip, oferta máxima y DSCR.]]"),
-    ("about", p_about, "[[About ASAP Lending | Kansas City||Sobre ASAP Lending | Kansas City]]",
-     "[[ASAP Lending is a Kansas City company that finances investment real estate in six states, founded by an investor and builder.||ASAP Lending es una empresa de Kansas City que financia bienes raíces de inversión en seis estados, fundada por un inversionista y constructor.]]"),
-    ("contact", p_contact, "[[Contact ASAP Lending||Contacto | ASAP Lending]]",
-     "[[Email funding@asaplending.com, call or text (913) 513-2656, or visit 7017 Oak Street, Kansas City, MO.||Escriba a funding@asaplending.com, llame o envíe un texto al (913) 513-2656, o visite 7017 Oak Street, Kansas City, MO.]]"),
-    ("apply", p_apply, "[[Apply for a Loan | ASAP Lending||Solicitud de Préstamo | ASAP Lending]]",
-     "[[Five-minute online loan application for fix and flip, DSCR, construction and transactional funding. No Social Security number on the form.||Solicitud en línea de cinco minutos para fix &amp; flip, DSCR, construcción y fondeo transaccional. El formulario no pide Seguro Social.]]"),
+    ("index", p_index, "[[Hard Money Loans Kansas City | Fix and Flip Lending | ASAP Lending||Préstamos Fix &amp; Flip y Dinero Privado en Kansas City | ASAP Lending]]",
+     "[[Hard money fix and flip loans in Kansas City and five more states: up to 65% of ARV, 100% of rehab, 18% with 0 points or 11% with 4. ARV back in 24 to 48 hours.||Préstamos fix &amp; flip en Kansas City y cinco estados más: hasta 65% del ARV y 100% de la obra, 18% con 0 puntos u 11% con 4. ARV en 24 a 48 horas.]]"),
+    ("fix-and-flip", p_flip, "[[Fix and Flip Loans | 65% ARV, 100% Rehab | ASAP Lending||Préstamos Fix &amp; Flip | 65% ARV, 100% Obra | ASAP Lending]]",
+     "[[Fix and flip loans with rates and fees published: 18% with 0 points or 11% with 4, up to 65% of ARV and 100% of rehab. Run your deal in the calculator.||Préstamos fix &amp; flip con tasas y cargos publicados: 18% con 0 puntos u 11% con 4, hasta 65% del ARV y 100% de la obra. Calcule su proyecto.]]"),
+    ("construction", p_construction, "[[Construction & Heavy Rehab Loans for Investors | ASAP Lending||Préstamos de Construcción y Remodelación Mayor | ASAP Lending]]",
+     "[[Heavy rehab and ground-up construction loans for investors, funded in stages against completed work and reviewed deal by deal. Start with a short application.||Préstamos para remodelación mayor y obra nueva para inversionistas, fondeados por etapas y revisados caso por caso. Empiece con una solicitud corta.]]"),
+    ("hard-money-loans", p_hard, "[[Hard Money Loans Kansas City: What They Cost | ASAP Lending||Dinero Privado (Hard Money) en Kansas City | ASAP Lending]]",
+     "[[What a hard money loan is, what it costs, who uses it and how it compares to a bank loan. Plus transactional funding for wholesalers closing back to back.||Qué es un préstamo de dinero privado, cuánto cuesta, quién lo usa y cómo se compara con un banco. Además, fondeo transaccional para mayoristas.]]"),
+    ("calculator", p_calc, "[[Fix and Flip, 70% Rule & DSCR Calculators | ASAP Lending||Calculadoras Fix &amp; Flip, Regla del 70% y DSCR | ASAP Lending]]",
+     "[[Free real estate investor calculators: fix and flip profit, maximum offer by the 70% rule, and a DSCR check for rentals.||Calculadoras gratis para inversionistas: ganancia de un flip, oferta máxima con la regla del 70% y una revisión DSCR para rentas.]]"),
+    ("about", p_about, "[[About ASAP Lending | Kansas City Investor Loans||Sobre ASAP Lending | Préstamos para Inversionistas en Kansas City]]",
+     "[[ASAP Lending is a Kansas City company that arranges hard money and fix and flip loans for real estate investors in six states. Founded by an investor and builder.||ASAP Lending es una empresa de Kansas City que gestiona préstamos de dinero privado y fix &amp; flip para inversionistas en seis estados. Fundada por un inversionista y constructor.]]"),
+    ("contact", p_contact, "[[Contact ASAP Lending | Kansas City, MO||Contacto | ASAP Lending, Kansas City, MO]]",
+     "[[Call or text (913) 513-2656, email funding@asaplendinggroup.com, or visit 7017 Oak Street, Kansas City, MO.||Llame o envíe un texto al (913) 513-2656, escriba a funding@asaplendinggroup.com, o visite 7017 Oak Street, Kansas City, MO.]]"),
+    ("apply", p_apply, "[[Apply for a Hard Money Fix and Flip Loan | ASAP Lending||Solicite un Préstamo Fix &amp; Flip | ASAP Lending]]",
+     "[[Five-minute online application for hard money fix and flip, construction and transactional funding. No credit pull to apply and no Social Security number on the form.||Solicitud en línea de cinco minutos para fix &amp; flip, construcción y fondeo transaccional. Aplicar no consulta su crédito y el formulario no pide Seguro Social.]]"),
     ("privacy", p_privacy, "[[Privacy Policy | ASAP Lending||Política de Privacidad | ASAP Lending]]",
      "[[How ASAP Lending collects and uses the information you send.||Cómo ASAP Lending recopila y usa la información que usted envía.]]"),
+    ("terms", p_terms, "[[Terms of Service | ASAP Lending||Términos de Servicio | ASAP Lending]]",
+     "[[Terms for using the ASAP Lending website and for text messages from ASAP Lending.||Términos para usar el sitio de ASAP Lending y para los mensajes de texto de ASAP Lending.]]"),
+    ("thank-you", p_thanks, "[[Thank You | ASAP Lending||Gracias | ASAP Lending]]",
+     "[[We received your request.||Recibimos su solicitud.]]"),
 ]
+NOINDEX = {"thank-you", "404"}
+CRUMB = {"fix-and-flip": "Fix and Flip Loans", "construction": "Construction Loans", "hard-money-loans": "Hard Money Loans",
+         "calculator": "Calculators", "about": "About", "contact": "Contact", "apply": "Apply", "privacy": "Privacy", "terms": "Terms"}
 
 ORG = {"@context": "https://schema.org", "@type": "FinancialService", "name": "ASAP Lending", "url": BASE,
        "telephone": PHONE_T, "email": EMAIL, "logo": BASE + "assets/icon-512.png",
        "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": "Kansas City", "addressRegion": "MO", "addressCountry": "US"},
        "areaServed": [s[1] for s in STATES],
-       "description": "Business-purpose real estate financing for investors: fix and flip, DSCR rental, construction and transactional funding."}
+       "description": "Independent broker arranging business-purpose real estate financing for investors: hard money fix and flip, construction and transactional funding.",
+       "image": BASE + "assets/og.png", "priceRange": "$$",
+       "knowsAbout": ["hard money loans", "fix and flip loans", "construction loans", "transactional funding"]}
 
 
 def render(slug, fn, title, desc):
     global LD
     LD = [ORG]
+    if slug in CRUMB:
+        LD.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": CRUMB[slug], "item": BASE + slug + ".html"}]})
+    if slug == "fix-and-flip":
+        LD.append({"@context": "https://schema.org", "@type": "LoanOrCredit", "name": "Fix and flip loan", "loanType": "Business-purpose bridge loan for residential investment property",
+                   "description": "Six-month interest-only fix and flip loan, up to 65% of after repair value and up to 100% of the rehab budget. Two options: 18% with no lender points, or 11% with 4 lender points.",
+                   "loanTerm": {"@type": "QuantitativeValue", "value": 6, "unitCode": "MON"}, "currency": "USD",
+                   "provider": {"@type": "FinancialService", "name": "ASAP Lending", "url": BASE}, "areaServed": [x[1] for x in STATES]})
     A = "assets/" if LANG == "en" else "../assets/"
     body = fn()
     en_url, es_url = BASE + (slug + ".html" if slug != "index" else ""), BASE + "es/" + slug + ".html"
@@ -862,7 +936,7 @@ def render(slug, fn, title, desc):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
-<link rel="canonical" href="%(me)s">
+%(robots)s<link rel="canonical" href="%(me)s">
 <link rel="alternate" hreflang="en" href="%(en)s">
 <link rel="alternate" hreflang="es" href="%(es)s">
 <link rel="alternate" hreflang="x-default" href="%(en)s">
@@ -872,6 +946,8 @@ def render(slug, fn, title, desc):
 <meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(me)s">
 <meta property="og:image" content="%(base)sassets/og.png">
+<meta property="og:locale" content="%(loc)s">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="%(A)sfavicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -879,7 +955,7 @@ def render(slug, fn, title, desc):
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="%(A)ssite.css">
 %(ld)s
-</head>
+%(gtag)s</head>
 <body>
 %(header)s
 <main>%(body)s</main>
@@ -888,6 +964,8 @@ def render(slug, fn, title, desc):
 </body>
 </html>
 """ % dict(lang=LANG, title=title, desc=desc, me=me, en=en_url, es=es_url, base=BASE, A=A, ld=ld,
+           robots=('<meta name="robots" content="noindex,follow">\n' if slug in NOINDEX else ""), loc=("en_US" if LANG == "en" else "es_US"),
+           gtag=(("<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','%s');</script>\n" % (GTAG_ID, GTAG_ID)) if GTAG_ID else ""),
            header=header(slug), body=body, footer=footer())
     out = tr(page).replace("@@A@@", A)
     if not SHOW_EMAIL:
@@ -918,12 +996,19 @@ def main():
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(nf)
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    import datetime
+    today = datetime.date.today().isoformat()
     for slug, lg in urls:
+        if slug in NOINDEX:
+            continue
         en, es = BASE + (slug + ".html" if slug != "index" else ""), BASE + "es/" + slug + ".html"
-        sm.append('<url><loc>%s</loc><xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="es" href="%s"/></url>' % (en if lg == "en" else es, en, es))
+        sm.append('<url><loc>%s</loc><lastmod>%s</lastmod><xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="es" href="%s"/></url>' % (en if lg == "en" else es, today, en, es))
     sm.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w").write("\n".join(sm))
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
+    for pre, tgt in (("", "calculator.html"), ("es/", "calculator.html")):
+        u = BASE + pre + tgt
+        open(os.path.join(OUT, pre, "dscr.html"), "w", encoding="utf-8").write('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><title>ASAP Lending</title><meta name="robots" content="noindex"><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s#dscr"></head><body><p><a href="%s#dscr">ASAP Lending</a></p></body></html>' % ("es" if pre else "en", u, tgt, tgt))
     print("built", len(urls) + 1, "pages")
 
 

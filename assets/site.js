@@ -28,7 +28,7 @@
     msgEl.className='fmsg';
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){if(!r.ok) throw new Error(r.status);return r.json()})
-      .then(function(){msgEl.textContent=T.ok;msgEl.className='fmsg ok';form.reset();btn.style.display='none'})
+      .then(function(){msgEl.textContent=T.ok;msgEl.className='fmsg ok';form.reset();btn.style.display='none';try{sessionStorage.setItem('asap_lead',form.getAttribute('data-lead')||form.id||'lead')}catch(e){};setTimeout(function(){location.href='thank-you.html'},600)})
       .catch(function(){msgEl.textContent=T.err;msgEl.className='fmsg err';btn.disabled=false;btn.textContent=label});
   }
   document.querySelectorAll('form[data-lead]').forEach(function(f){
@@ -129,4 +129,84 @@
       if(im.complete){im.naturalWidth?ok():bad()} else {im.addEventListener('load',ok); im.addEventListener('error',bad)}
     });
   }
+})();
+
+/* fix-and-flip program calculator */
+(function(){
+  var g=function(i){return document.getElementById(i)};
+  if(!g('pc-price'))return;
+  var num=function(i){return parseFloat(String(g(i).value).replace(/[^0-9.]/g,''))||0};
+  var $$=function(n){n=Math.round(n||0);return (n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US')};
+  var es=(document.documentElement.lang||'').indexOf('es')===0;
+  var OPT=[{n:1,rate:18,pts:0},{n:2,rate:11,pts:4}];
+  function run(){
+    var price=num('pc-price'),rehab=num('pc-rehab'),arv=num('pc-arv'),asis=num('pc-asis'),tier=parseFloat(g('pc-tier').value)||0;
+    var ratio=arv?((price+rehab)/arv*100):0;
+    g('pc-ltarv').textContent=ratio.toFixed(1)+'%';
+    g('pc-ltarv').className=ratio>65?'over':'';
+    var adv=Math.min(price,asis?asis*0.9:price)+rehab;
+    var loan=Math.max(0,Math.min(adv,arv*0.65));
+    var gap=Math.max(0,price+rehab-loan);
+    var brk=price*tier/100, res=[];
+    OPT.forEach(function(o){
+      var mo=loan*o.rate/100/12, orig=loan*o.pts/100, cash=gap+orig+750+brk;
+      var p='pc-'+o.n+'-';
+      g(p+'loan').textContent=$$(loan);
+      g(p+'rate').textContent=o.rate+'% '+(es?'solo intereses':'interest only');
+      g(p+'mo').textContent=$$(mo);
+      g(p+'orig').textContent=$$(orig)+' ('+o.pts+' '+(es?'puntos':'points')+')';
+      g(p+'adm').textContent=$$(750);
+      g(p+'brk').textContent=$$(brk)+' ('+tier+' '+(es?(tier===1?'punto':'puntos'):(tier===1?'point':'points'))+')';
+      g(p+'gap').textContent=$$(gap);
+      g(p+'cash').textContent=$$(cash);
+      g(p+'int').textContent=$$(mo*6);
+      res.push({mo:mo,cash:cash});
+    });
+    g('pc-d-mo').textContent=$$(res[0].mo-res[1].mo);
+    g('pc-d-up').textContent=$$(res[1].cash-res[0].cash);
+    g('pc-d-int').textContent=$$((res[0].mo-res[1].mo)*6);
+  }
+  ['pc-price','pc-rehab','pc-arv','pc-asis'].forEach(function(i){g(i).addEventListener('input',run)});
+  g('pc-tier').addEventListener('change',run); run();
+})();
+
+/* fix-and-flip: scroll reveal and stat count-up */
+(function(){
+  if(!document.querySelector('.statsec'))return;
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.prog,.proj,.tiers,.pc-in,.pc-cmp,.pc-cta,#terms .check,.tablewrap');
+  if(calm||!('IntersectionObserver' in window))return;
+  els.forEach(function(e){e.classList.add('rv')});
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+  document.querySelectorAll('.statbar b').forEach(function(b){
+    var m=/^(\d+)%$/.exec(b.textContent.trim()); if(!m)return;
+    var end=+m[1],t0=null;
+    function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/900);b.textContent=Math.round(end*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(step)}
+    b.textContent='0%';requestAnimationFrame(step);
+  });
+})();
+
+
+/* thank-you page: report the lead once to Google, if a Google tag is installed */
+(function(){
+  if(!/thank-you\.html/.test(location.pathname))return;
+  var src=null; try{src=sessionStorage.getItem('asap_lead');sessionStorage.removeItem('asap_lead')}catch(e){}
+  if(src&&typeof window.gtag==='function'){window.gtag('event','generate_lead',{lead_source:src})}
+})();
+
+/* construction time-lapse: pause button and stage tracker */
+(function(){
+  var v=document.querySelector('.tl-vid'); if(!v)return;
+  var btn=document.querySelector('.tl-btn'), steps=[].slice.call(document.querySelectorAll('.tl-steps li'));
+  var es=(document.documentElement.lang||'').indexOf('es')===0;
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function label(){btn.textContent=v.paused?(es?'Reproducir':'Play'):(es?'Pausar':'Pause');btn.setAttribute('aria-pressed',v.paused?'true':'false')}
+  if(calm){v.removeAttribute('autoplay');v.pause()}
+  btn.addEventListener('click',function(){if(v.paused){v.play()}else{v.pause()}});
+  v.addEventListener('play',label); v.addEventListener('pause',label); label();
+  v.addEventListener('timeupdate',function(){
+    if(!v.duration)return; var i=Math.min(steps.length-1,Math.floor(v.currentTime/v.duration*steps.length));
+    steps.forEach(function(li,n){li.classList.toggle('on',n===i)});
+  });
 })();
