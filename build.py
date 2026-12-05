@@ -550,6 +550,19 @@ def p_hard():
   </div>
 </div></section>
 
+<section style="padding-top:0" id="disclosure"><div class="wrap">
+  <div class="shead"><span class="eyebrow">[[Loan terms and costs||Términos y costos del préstamo]]</span><h2>[[What a loan costs, in plain numbers||Lo que cuesta un préstamo, en números claros]]</h2></div>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>[[Loan type||Tipo de préstamo]]</th><td>[[Business-purpose loan to real estate investors, secured by non-owner-occupied property of 1 to 4 units. Not a personal or consumer loan.||Préstamo con fines comerciales para inversionistas, garantizado con propiedad no ocupada por el dueño de 1 a 4 unidades. No es un préstamo personal ni de consumo.]]</td></tr>
+      <tr><th>[[Interest rate||Tasa de interés]]</th><td>[[11%% a year with 4 lender points, or 18%% a year with 0 lender points. Interest only.||11%% anual con 4 puntos del prestamista, o 18%% anual con 0 puntos del prestamista. Solo intereses.]]</td></tr>
+      <tr><th>[[Repayment period||Plazo de pago]]</th><td>[[6 months. Extensions of 3 months ($900) or 6 months ($1,500) are available. One month of interest is the minimum.||6 meses. Hay extensiones de 3 meses ($900) o 6 meses ($1,500). El mínimo es un mes de intereses.]]</td></tr>
+      <tr><th>[[Fees||Cargos]]</th><td>[[Lender administration fee of $750 at closing and $750 at payoff. Draw fee of $250, which covers 5 draws. ASAP broker fee of 2.5 points of the purchase price on a first loan, 1.5 on the next, then 1 point.||Cargo administrativo del prestamista de $750 al cierre y $750 al liquidar. Cargo por desembolsos de $250, que cubre 5 desembolsos. Honorario de ASAP de 2.5 puntos del precio de compra en el primer préstamo, 1.5 en el siguiente y luego 1 punto.]]</td></tr>
+      <tr><th>[[Example||Ejemplo]]</th><td>[[A first-time borrower buys a house for $100,000 with a $40,000 rehab and an after-repair value of $220,000. The loan is $140,000. At 11%% with 4 points, interest is $1,283 a month, or $7,700 over 6 months. Lender points are $5,600, administration fees are $1,500 and the ASAP broker fee is $2,500. Total cost of the loan over 6 months is $17,300, about 24.7%% of the loan amount on a yearly basis. At 18%% with 0 points the same loan costs $16,600 over 6 months, about 23.7%% on a yearly basis.||Un prestatario nuevo compra una casa en $100,000 con $40,000 de obra y un valor después de reparaciones de $220,000. El préstamo es de $140,000. Al 11%% con 4 puntos, el interés es de $1,283 al mes, o $7,700 en 6 meses. Los puntos del prestamista son $5,600, los cargos administrativos $1,500 y el honorario de ASAP $2,500. El costo total del préstamo en 6 meses es de $17,300, cerca del 24.7%% del monto del préstamo en términos anuales. Al 18%% con 0 puntos el mismo préstamo cuesta $16,600 en 6 meses, cerca del 23.7%% en términos anuales.]]</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:14px;font-size:.92em">[[The example assumes the full loan is outstanding for all 6 months. It leaves out the draw fee, title and closing costs, and insurance. ASAP Lending is a broker; the lender makes the lending decision and funds the loan. Your term sheet shows your exact numbers.||El ejemplo supone que todo el préstamo está vigente los 6 meses. No incluye el cargo por desembolsos, los costos de título y cierre ni el seguro. ASAP Lending es un bróker; el prestamista toma la decisión y fondea el préstamo. Su hoja de términos muestra sus números exactos.]] <a href="fix-and-flip.html#fees">[[Full fee table||Tabla completa de cargos]]</a></p>
+</div></section>
+
 <section class="paper"><div class="wrap">
   <div class="shead"><span class="eyebrow">[[Side by side||Lado a lado]]</span><h2>[[Hard money and a bank loan do different jobs||El dinero privado y el banco hacen trabajos distintos]]</h2></div>
   <div class="tablewrap"><table>
