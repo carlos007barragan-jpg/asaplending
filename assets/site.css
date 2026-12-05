@@ -464,3 +464,5 @@ html{scroll-behavior:smooth}
 .tl-steps li.on{color:#fff;background:var(--cobalt)}
 .tl figcaption{background:var(--paper);color:var(--ink2);font-size:13.5px;padding:10px 16px}
 @media(max-width:700px){.tl-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.tl-steps li{border-bottom:1px solid #2a2a2f;font-size:13.5px}}
+
+.agree.sms{margin:4px 0 14px;font-size:13.5px;color:var(--ink2)}
