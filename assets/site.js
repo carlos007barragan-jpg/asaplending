@@ -167,6 +167,7 @@
     g('pc-d-mo').textContent=$$(res[0].mo-res[1].mo);
     g('pc-d-up').textContent=$$(res[1].cash-res[0].cash);
     g('pc-d-int').textContent=$$((res[0].mo-res[1].mo)*6);
+    if(g('pc-msg')) g('pc-msg').value='CALCULATOR DEAL\nPurchase price: '+$$(price)+'\nRehab budget: '+$$(rehab)+'\nARV: '+$$(arv)+'\nAs-is value: '+$$(asis)+'\nASAP fee tier: '+tier+' pts\nLoan to ARV: '+ratio.toFixed(1)+'%\nEst. max loan: '+$$(loan)+'\nOption 1 (18%, 0 pts): '+$$(res[0].mo)+'/mo, cash at closing '+$$(res[0].cash)+'\nOption 2 (11%, 4 pts): '+$$(res[1].mo)+'/mo, cash at closing '+$$(res[1].cash);
   }
   ['pc-price','pc-rehab','pc-arv','pc-asis'].forEach(function(i){g(i).addEventListener('input',run)});
   g('pc-tier').addEventListener('change',run); run();

@@ -477,3 +477,9 @@ section.has-bgvid .wrap{position:relative;z-index:2}
 @media(max-width:980px){.media-vid{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){section.has-bgvid .bg-vid{display:none}}
 .agree.sms{margin:4px 0 14px;font-size:13.5px;color:var(--ink2)}
+
+/* calculator lead form */
+.pc-cta>p{max-width:52ch;color:var(--ink2);margin:0}
+.pc-form{width:100%;max-width:560px;text-align:left;display:grid;gap:12px}
+.pc-form .fine{margin:0}
+.pc-cta .acts{gap:22px}
