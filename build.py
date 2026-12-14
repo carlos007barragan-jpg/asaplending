@@ -958,6 +958,30 @@ CITIES = [
                  "Lee's Summit está al sureste del área metropolitana de Kansas City, en su mayor parte en el condado de Jackson. Tiene un núcleo antiguo alrededor del centro con casas de principios y mediados del siglo XX, y un amplio anillo de colonias y comunidades de lago construidas desde los años 70."),
          angle=T("Two houses a mile apart can have very different finished values here, so the comps have to come from the same pocket as your house. We verify your ARV free before you commit.",
                  "Aquí dos casas a una milla de distancia pueden tener valores terminados muy distintos, así que los comparables deben venir de la misma zona que su casa. Verificamos su ARV gratis antes de que usted se comprometa.")),
+    dict(slug="hard-money-loans-kansas-city-mo", name="Kansas City, Missouri", short="Kansas City, MO", st="MO", state=("Missouri", "Missouri"), county="Jackson, Clay and Platte counties", key="money",
+         img=("photos/art/walkthrough.jpg", T("Contractor and investor walking a house under renovation", "Contratista e inversionista recorriendo una casa en remodelación")), ex=(120000, 70000, 270000, 135000),
+         about=T("Kansas City, Missouri is the center of the metro and reaches across Jackson, Clay and Platte counties. The urban core has some of the oldest housing in the region: shirtwaists, bungalows and two-story houses from the early 1900s. North of the river and in south Kansas City the houses are mostly postwar ranches and split-levels.",
+                 "Kansas City, Missouri es el centro del área metropolitana y abarca los condados de Jackson, Clay y Platte. El núcleo urbano tiene algunas de las casas más antiguas de la región: casas tipo shirtwaist, bungalows y casas de dos pisos de principios del siglo XX. Al norte del río y en el sur de Kansas City predominan las casas tipo rancho y de niveles divididos de la posguerra."),
+         angle=T("Older houses hide work behind the walls. Put electrical, plumbing, the sewer line and the foundation in your scope before you set the budget, because the loan is sized on the rehab budget you submit.",
+                 "Las casas antiguas esconden trabajo detrás de las paredes. Incluya electricidad, plomería, la línea de drenaje y los cimientos en su alcance antes de fijar el presupuesto, porque el préstamo se calcula sobre el presupuesto de obra que usted envía.")),
+    dict(slug="hard-money-loans-kansas", kind="state", name="Kansas", short="Kansas", st="KS", state=("Kansas", "Kansas"), county="Statewide", eyebrow=T("State of Kansas", "Estado de Kansas"), key="flip",
+         img=("photos/rehab.jpg", T("Interior framing during a rehab", "Estructura interior durante una remodelación")), ex=(110000, 45000, 225000, 120000),
+         about=T("ASAP Lending arranges investor loans across Kansas: the Kansas City suburbs in Johnson and Wyandotte counties, and Lawrence, Topeka and Wichita beyond them. The loan is the same wherever the house is. It is sized on the purchase price, your rehab budget and the after repair value.",
+                 "ASAP Lending gestiona préstamos para inversionistas en todo Kansas: los suburbios de Kansas City en los condados de Johnson y Wyandotte, y más allá Lawrence, Topeka y Wichita. El préstamo es el mismo sin importar dónde esté la casa. Se calcula sobre el precio de compra, su presupuesto de obra y el valor después de reparar."),
+         angle=T("Outside the metro there are usually fewer recent sales of renovated houses, so the comps behind your ARV take more care. Send the ones you are relying on and we verify the ARV free.",
+                 "Fuera del área metropolitana suele haber menos ventas recientes de casas remodeladas, así que los comparables de su ARV requieren más cuidado. Envíe los que está usando y verificamos el ARV gratis.")),
+    dict(slug="hard-money-loans-arkansas", kind="state", name="Arkansas", short="Arkansas", st="AR", state=("Arkansas", "Arkansas"), county="Statewide", eyebrow=T("State of Arkansas", "Estado de Arkansas"), key="money",
+         img=("photos/art/shake.jpg", T("Handshake over closing documents", "Apretón de manos sobre documentos de cierre")), ex=(130000, 50000, 260000, 140000),
+         about=T("ASAP Lending arranges investor loans across Arkansas, including Northwest Arkansas, the Little Rock area, Fort Smith and Jonesboro. Pricing and process are the same as in Kansas City: your scope of work sets the after repair value, and the rehab is funded in draws as the work is finished.",
+                 "ASAP Lending gestiona préstamos para inversionistas en todo Arkansas, incluyendo el noroeste de Arkansas, el área de Little Rock, Fort Smith y Jonesboro. El precio y el proceso son los mismos que en Kansas City: su alcance de obra define el valor después de reparar, y la obra se fondea por desembolsos conforme se termina el trabajo."),
+         angle=T("Every fee is published before you apply, so you can price the money into your offer on an Arkansas house the same way you would at home.",
+                 "Cada cargo está publicado antes de que aplique, para que pueda incluir el costo del dinero en su oferta por una casa en Arkansas igual que lo haría en casa.")),
+    dict(slug="hard-money-loans-northwest-arkansas", kind="region", name="Northwest Arkansas", short="Northwest Arkansas", st="AR", state=("Arkansas", "Arkansas"), county="Benton and Washington counties", key="build",
+         img=("photos/projects/n37th-5.jpg", T("Renovated kitchen", "Cocina remodelada")), ex=(210000, 55000, 370000, 225000),
+         about=T("Northwest Arkansas is the corridor of Bentonville, Rogers, Springdale and Fayetteville, in Benton and Washington counties. It is one of the fastest-growing areas in this part of the country. Investors here work on older houses near the four downtowns and on dated houses in subdivisions from the 1980s and 1990s.",
+                 "El noroeste de Arkansas es el corredor de Bentonville, Rogers, Springdale y Fayetteville, en los condados de Benton y Washington. Es una de las zonas de mayor crecimiento de esta parte del país. Aquí los inversionistas trabajan casas antiguas cerca de los cuatro centros y casas anticuadas en colonias de los años 80 y 90."),
+         angle=T("Where a lot of new houses are being built, a renovated house is compared with new construction. Match the finish level in your scope to the comps you are using for ARV.",
+                 "Donde se construyen muchas casas nuevas, una casa remodelada se compara con construcción nueva. Iguale el nivel de acabados de su alcance con los comparables que usa para el ARV.")),
 ]
 
 
@@ -968,11 +992,11 @@ def _usd(n):
 def areas_block(skip=None):
     cards = "".join(
         '<a class="card" href="%s.html" style="text-decoration:none;color:inherit"><span class="num">%s</span><h3>%s</h3><p>%s</p><div class="more"><span class="tlink">%s →</span></div></a>'
-        % (c["slug"], c["st"], c.get("short", c["name"] + ", " + c["st"]), c["county"], T("Loans here", "Préstamos aquí"))
+        % (c["slug"], c["st"], c.get("short", c["name"] + ", " + c["st"]), c.get("eyebrow", c["county"]), T("Loans here", "Préstamos aquí"))
         for c in CITIES if c["slug"] != skip)
     return ('\n<section class="paper" id="areas"><div class="wrap"><div class="shead"><span class="eyebrow">%s</span><h2>%s</h2><p class="lead">%s</p></div><div class="grid g4 areas">%s</div></div></section>'
-            % (T("Kansas City metro", "Área de Kansas City"), T("Hard money loans by city", "Dinero privado por ciudad"),
-               T("One application for both sides of the state line. Pick your city for local detail and a worked example.", "Una sola solicitud para ambos lados de la línea estatal. Elija su ciudad para ver detalles locales y un ejemplo."), cards))
+            % (T("Where we lend", "Dónde prestamos"), T("Hard money loans by market", "Dinero privado por mercado"),
+               T("One application for both sides of the state line and beyond. Pick your market for local detail and a worked example.", "Una sola solicitud para ambos lados de la línea estatal y más allá. Elija su mercado para ver detalles locales y un ejemplo."), cards))
 
 
 def city_page(c):
@@ -989,8 +1013,11 @@ def city_page(c):
                          T("Free ARV review", "Revisión de ARV gratis"), T("Get my terms", "Obtener mis términos"), "Investor lending — Fix & Flip")
         fq = faq([
             (T("Do you arrange loans on investment property in %s?" % full, "¿Gestionan préstamos sobre propiedades de inversión en %s?" % full),
-             T("Yes. ASAP Lending arranges business-purpose loans on non-owner-occupied residential property of 1 to 4 units in %s and across %s. Our office is at 7017 Oak Street in Kansas City, Missouri." % (full, c["state"][0]),
-               "Sí. ASAP Lending gestiona préstamos con fines comerciales sobre propiedad residencial de 1 a 4 unidades no ocupada por el dueño en %s y en todo %s. Nuestra oficina está en 7017 Oak Street, Kansas City, Missouri." % (full, c["state"][1]))),
+             (T("Yes. ASAP Lending arranges business-purpose loans on non-owner-occupied residential property of 1 to 4 units across %s. Our office is at 7017 Oak Street in Kansas City, Missouri." % full,
+                "Sí. ASAP Lending gestiona préstamos con fines comerciales sobre propiedad residencial de 1 a 4 unidades no ocupada por el dueño en todo %s. Nuestra oficina está en 7017 Oak Street, Kansas City, Missouri." % full)
+              if c.get("kind") == "state" else
+              T("Yes. ASAP Lending arranges business-purpose loans on non-owner-occupied residential property of 1 to 4 units in %s and across %s. Our office is at 7017 Oak Street in Kansas City, Missouri." % (full, c["state"][0]),
+                "Sí. ASAP Lending gestiona préstamos con fines comerciales sobre propiedad residencial de 1 a 4 unidades no ocupada por el dueño en %s y en todo %s. Nuestra oficina está en 7017 Oak Street, Kansas City, Missouri." % (full, c["state"][1])))),
             (T("What does a hard money loan in %s cost?" % full, "¿Cuánto cuesta un préstamo de dinero privado en %s?" % full),
              T('The pricing is the same in every city we serve. You choose 18% a year with 0 lender points, or 11% a year with 4 lender points, interest only for 6 months. The lender admin fee is $750 at closing and $750 at payoff, and ASAP\'s broker fee is 1 to 2.5 points of the purchase price. <a href="fix-and-flip.html#fees">See every fee</a>.',
                'El precio es el mismo en cada ciudad que atendemos. Usted elige 18% anual con 0 puntos del prestamista, u 11% anual con 4 puntos del prestamista, solo intereses por 6 meses. El cargo administrativo del prestamista es de $750 al cierre y $750 al liquidar, y el honorario de ASAP es de 1 a 2.5 puntos del precio de compra. <a href="fix-and-flip.html#fees">Vea cada cargo</a>.')),
@@ -1005,8 +1032,9 @@ def city_page(c):
         ])
         LD.append({"@context": "https://schema.org", "@type": "Service", "serviceType": "Hard money and fix and flip loans",
                    "name": "Hard money loans in " + full, "provider": {"@type": "FinancialService", "name": "ASAP Lending", "url": BASE, "telephone": PHONE_T},
-                   "areaServed": {"@type": "City", "name": name.split(",")[0] if "," not in name else "Kansas City",
-                                  "containedInPlace": {"@type": "State", "name": c["state"][0]}},
+                   "areaServed": ({"@type": "State", "name": c["state"][0]} if c.get("kind") == "state" else
+                                  {"@type": "AdministrativeArea" if c.get("kind") == "region" else "City", "name": name.split(",")[0],
+                                   "containedInPlace": {"@type": "State", "name": c["state"][0]}}),
                    "url": BASE + c["slug"] + ".html"})
         rows = [
             (T("Purchase price", "Precio de compra"), _usd(price)),
@@ -1028,8 +1056,8 @@ def city_page(c):
                        APPLY_BTN + '<a class="btn ghost" href="fix-and-flip.html#program-calculator">' + T("Run the numbers", "Haga los números") + "</a>") + """
 <section><div class="wrap split even">
   <div>
-    <span class="eyebrow">""" + c["county"] + ", " + c["state"][0] + """</span>
-    <h2 style="margin:14px 0 18px">""" + T("Flipping houses in %s" % name.split(",")[0] if "," not in name else "Flipping houses in Kansas City, KS", "Flips en %s" % full) + """</h2>
+    <span class="eyebrow">""" + c.get("eyebrow", c["county"] + ", " + c["state"][0]) + """</span>
+    <h2 style="margin:14px 0 18px">""" + T("Flipping houses in %s" % (name if "," not in name else full), "Flips en %s" % full) + """</h2>
     <p>""" + c["about"] + """</p>
     <p style="margin-top:14px">""" + c["angle"] + """</p>
   </div>
