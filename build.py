@@ -215,7 +215,7 @@ def p_index():
          "[[No. We finance investment property for business purposes only.||No. Solo financiamos propiedades de inversión con fines comerciales.]]"),
     ])
     return """
-<section class="hero hero-photo hp-home"><div class="wrap split">
+<section class="hero hero-photo hp-home"><video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="@@A@@video/home.jpg" aria-hidden="true"><source src="@@A@@video/home.mp4" type="video/mp4"></video><div class="wrap split">
   <div>
     <span class="eyebrow">[[Hard money · Fix &amp; flip · Construction||Dinero privado · Fix &amp; flip · Construcción]]</span>
     <h1>[[Hard money loans in Kansas City, with the <span class="hl">terms published</span>.||Dinero privado en Kansas City, con los <span class="hl">términos publicados</span>.]]</h1>
@@ -245,19 +245,19 @@ def p_index():
     <h2>[[Four ways we put capital into a deal||Cuatro formas de poner capital en un proyecto]]</h2>
     <p class="lead">[[Pick the one that matches your exit. If you are not sure, apply and we will match it for you.||Elija el que corresponde a su salida. Si no está seguro, aplique y nosotros lo ubicamos.]]</p></div>
   <div class="grid g4">
-    <article class="card feature"><div class="ico">%(i_flip)s</div><h3>[[Fix &amp; flip loans||Préstamos fix &amp; flip]]</h3>
+    <article class="card feature"><img class="card-img" src="@@A@@photos/art/flip.jpg" alt="[[House in the middle of a renovation||Casa a media remodelación]]" loading="lazy" width="900" height="560"><div class="ico">%(i_flip)s</div><h3>[[Fix &amp; flip loans||Préstamos fix &amp; flip]]</h3>
       <p>[[Purchase and rehab in one loan.||Compra y remodelación en un solo préstamo.]]</p>
       <ul><li>[[Up to 65%% of ARV, 100%% of rehab||Hasta 65%% del ARV, 100%% de la obra]]</li><li>[[18%% with 0 points, or 11%% with 4||18%% con 0 puntos, u 11%% con 4]]</li><li>[[6 months, interest only||6 meses, solo intereses]]</li></ul>
       <div class="more"><a class="tlink" href="fix-and-flip.html">[[Rates, fees and calculator||Tasas, cargos y calculadora]] →</a></div></article>
-    <article class="card"><div class="ico">%(i_rent)s</div><h3>[[Hard money loans||Préstamos de dinero privado]]</h3>
+    <article class="card"><img class="card-img" src="@@A@@photos/art/keys.jpg" alt="[[House keys on a closing folder||Llaves sobre una carpeta de cierre]]" loading="lazy" width="900" height="560"><div class="ico">%(i_rent)s</div><h3>[[Hard money loans||Préstamos de dinero privado]]</h3>
       <p>[[Short-term, asset-based capital.||Capital de corto plazo, basado en el activo.]]</p>
       <ul><li>[[Approved on the property and the plan||Aprobado por la propiedad y el plan]]</li><li>[[Loans made to your LLC||Préstamos a su LLC]]</li><li>[[No W-2s or tax returns||Sin W-2 ni declaraciones]]</li></ul>
       <div class="more"><a class="tlink" href="hard-money-loans.html">[[How hard money works||Cómo funciona]] →</a></div></article>
-    <article class="card"><div class="ico">%(i_build)s</div><h3>[[Construction loans||Préstamos de construcción]]</h3>
+    <article class="card"><img class="card-img" src="@@A@@photos/art/frame.jpg" alt="[[Wood-framed house under construction||Casa en estructura de madera en construcción]]" loading="lazy" width="900" height="560"><div class="ico">%(i_build)s</div><h3>[[Construction loans||Préstamos de construcción]]</h3>
       <p>[[Ground-up builds and heavy rehab.||Obra nueva y remodelación mayor.]]</p>
       <ul><li>[[Funded in stages as work is verified||Fondeado por etapas al verificar avances]]</li><li>[[Reviewed deal by deal||Revisado caso por caso]]</li><li>[[Ground-up depends on borrower and state||Obra nueva depende del prestatario y del estado]]</li></ul>
       <div class="more"><a class="tlink" href="construction.html">[[How draws work||Cómo funcionan los desembolsos]] →</a></div></article>
-    <article class="card"><div class="ico">%(i_swap)s</div><h3>[[Transactional funding||Fondeo transaccional]]</h3>
+    <article class="card"><img class="card-img" src="@@A@@photos/art/shake.jpg" alt="[[Handshake over a purchase contract||Apretón de manos sobre un contrato de compra]]" loading="lazy" width="900" height="560"><div class="ico">%(i_swap)s</div><h3>[[Transactional funding||Fondeo transaccional]]</h3>
       <p>[[Short capital for a double close.||Capital corto para un cierre doble.]]</p>
       <ul><li>[[Built for wholesalers||Hecho para mayoristas]]</li><li>[[A-to-B funded, B-to-C repays||A-B se fondea, B-C lo paga]]</li><li>[[Acquisition only, no rehab||Solo adquisición, sin remodelación]]</li></ul>
       <div class="more"><a class="tlink" href="hard-money-loans.html#transactional">[[When to use it||Cuándo usarlo]] →</a></div></article>
@@ -290,7 +290,7 @@ def p_index():
   </div>
 </div></section>
 
-<section class="ink"><div class="wrap">
+<section class="ink has-bgvid"><video class="bg-vid" autoplay muted loop playsinline preload="none" poster="@@A@@video/closing.jpg" aria-hidden="true"><source src="@@A@@video/closing.mp4" type="video/mp4"></video><div class="wrap">
   <div class="shead"><span class="eyebrow">[[From submission to payoff||De la solicitud al pago final]]</span>
     <h2>[[How a deal moves through ASAP||Cómo avanza un proyecto en ASAP]]</h2></div>
   <div class="steps">
@@ -309,13 +309,14 @@ def p_index():
     <h2 style="margin:14px 0 18px">[[We flip and build the same kind of houses we finance||Remodelamos y construimos el mismo tipo de casas que financiamos]]</h2>
     <p class="lead">[[Our principals buy, renovate and sell property across the Kansas City metro. That is why our questions sound like a contractor's.||Nuestros socios compran, remodelan y venden propiedades en el área de Kansas City. Por eso nuestras preguntas suenan a las de un contratista.]]</p>
     <p style="margin-top:22px"><a class="tlink" href="about.html">[[Meet the company||Conozca la empresa]] →</a></p>
-  </div>
-  <ul class="check">
+    <ul class="check" style="margin-top:30px">
     <li><b>[[Structure||Estructura]]</b><span>[[First-position loans, clear documents, closings at a title company.||Préstamos en primera posición, documentos claros, cierres en compañía de títulos.]]</span></li>
     <li><b>[[Transparency||Transparencia]]</b><span>[[Your costs are on the term sheet before you commit.||Sus costos están en la hoja de términos antes de comprometerse.]]</span></li>
     <li><b>[[Execution||Ejecución]]</b><span>[[We do what the term sheet says, on the date it says.||Hacemos lo que dice la hoja de términos, en la fecha que dice.]]</span></li>
     <li><b>[[A real office||Una oficina real]]</b><span>%(street)s, %(city)s.</span></li>
-  </ul>
+    </ul>
+  </div>
+  <figure class="media-vid"><video autoplay muted loop playsinline preload="none" poster="@@A@@video/walk.jpg" aria-label="[[Contractor reviewing plans inside a house under renovation||Contratista revisando planos dentro de una casa en remodelación]]"><source src="@@A@@video/walk.mp4" type="video/mp4"></video></figure>
 </div></section>
 
 <section class="paper"><div class="wrap">
