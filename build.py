@@ -344,7 +344,7 @@ def p_index():
 </div></section>
 %(band)s
 """ % dict(form=form, i_flip=ICON["flip"], i_rent=ICON["rent"], i_build=ICON["build"], i_swap=ICON["swap"],
-           street=STREET, city=CITY, states=STATES_HTML, faq=fq, band=band(),
+           street=STREET, city=CITY, states=STATES_HTML, faq=fq, band=areas_block() + band(),
            projects=FLIP_PROGRAM[FLIP_PROGRAM.index('<section class="paper" id="projects">'):].replace('<section class="paper" id="projects">', '<section id="projects">'))
 
 
@@ -618,7 +618,7 @@ def p_hard():
 </div></section>
 
 <section class="paper"><div class="wrap"><div class="shead"><span class="eyebrow">[[Questions||Preguntas]]</span><h2>[[Hard money questions||Preguntas sobre dinero privado]]</h2></div>%(faq)s</div></section>
-%(band)s""" % dict(faq=fq, band=band())
+%(band)s""" % dict(faq=fq, band=areas_block() + band())
 
 
 def p_calc():
@@ -919,6 +919,168 @@ PAGES = [
 NOINDEX = {"thank-you", "404"}
 CRUMB = {"fix-and-flip": "Fix and Flip Loans", "construction": "Construction Loans", "hard-money-loans": "Hard Money Loans",
          "calculator": "Calculators", "about": "About", "contact": "Contact", "apply": "Apply", "privacy": "Privacy", "terms": "Terms"}
+
+# ---------------------------------------------------------------- city pages (Kansas City metro)
+def T(en, es):
+    return "[[%s||%s]]" % (en, es)
+
+
+CITIES = [
+    dict(slug="hard-money-loans-overland-park-ks", name="Overland Park", st="KS", state=("Kansas", "Kansas"), county="Johnson County", key="money",
+         img=("photos/art/flip.jpg", T("Investor reviewing a renovation", "Inversionista revisando una remodelación")), ex=(260000, 60000, 430000, 270000),
+         about=T("Overland Park is the largest city in Johnson County. Most flips here are in the older neighborhoods in the north of the city: ranch and split-level houses from the 1950s through the 1970s that still have their original kitchens, baths and mechanicals. Farther south the houses are newer and the work is usually cosmetic.",
+                 "Overland Park es la ciudad más grande del condado de Johnson. La mayoría de los flips están en los vecindarios más antiguos del norte de la ciudad: casas tipo rancho y de niveles divididos de los años 50 a 70 que conservan cocinas, baños e instalaciones originales. Más al sur las casas son más nuevas y el trabajo suele ser cosmético."),
+         angle=T("On a higher-priced house the rehab is a smaller share of the deal, so the purchase price and the comps behind your ARV carry the approval. Send both and we check them before you close.",
+                 "En una casa de mayor precio la obra es una parte menor del proyecto, así que el precio de compra y los comparables de su ARV sostienen la aprobación. Envíe ambos y los revisamos antes de que cierre.")),
+    dict(slug="hard-money-loans-independence-mo", name="Independence", st="MO", state=("Missouri", "Missouri"), county="Jackson County", key="flip",
+         img=("photos/projects/hawthorne-1.jpg", T("Renovated ranch house in Independence, MO", "Casa remodelada en Independence, MO")), ex=(95000, 55000, 215000, 105000),
+         project=T("A project in Independence: 3 bed, 2 bath, 1,025 sq ft, full renovation.", "Un proyecto en Independence: 3 recámaras, 2 baños, 1,025 pies², renovación completa."),
+         about=T("Independence sits just east of Kansas City in Jackson County. Much of the housing is older: bungalows and two-story houses from before World War II near the historic center, and ranches from the 1950s and 1960s farther out. Many need a full renovation, inside and out.",
+                 "Independence está justo al este de Kansas City, en el condado de Jackson. Gran parte de las casas son antiguas: bungalows y casas de dos pisos de antes de la Segunda Guerra Mundial cerca del centro histórico, y casas tipo rancho de los años 50 y 60 más afuera. Muchas necesitan una renovación completa, por dentro y por fuera."),
+         angle=T("Full renovations are what rehab draws are for. Your budget is set aside at closing and released phase by phase as the work is inspected, so you do not carry the whole rehab in cash.",
+                 "Las renovaciones completas son para lo que existen los desembolsos de obra. Su presupuesto se aparta al cierre y se libera etapa por etapa conforme se inspecciona el trabajo, así usted no carga toda la obra en efectivo.")),
+    dict(slug="hard-money-loans-kansas-city-ks", name="Kansas City, Kansas", short="Kansas City, KS", st="KS", state=("Kansas", "Kansas"), county="Wyandotte County", key="build",
+         img=("photos/projects/n37th-2.jpg", T("Renovated house in Kansas City, KS", "Casa remodelada en Kansas City, KS")), ex=(70000, 60000, 190000, 80000),
+         project=T("A project in Kansas City, KS: 3 bed, 2 bath, 1,119 sq ft, full renovation.", "Un proyecto en Kansas City, KS: 3 recámaras, 2 baños, 1,119 pies², renovación completa."),
+         about=T("Kansas City, Kansas is the seat of Wyandotte County, across the state line from downtown Kansas City, Missouri. Older houses at lower purchase prices are common, and many need systems as well as finishes: electrical, plumbing, roof and heating and cooling.",
+                 "Kansas City, Kansas es la cabecera del condado de Wyandotte, al otro lado de la línea estatal del centro de Kansas City, Missouri. Son comunes las casas antiguas a precios de compra más bajos, y muchas necesitan sistemas además de acabados: electricidad, plomería, techo y climatización."),
+         angle=T("When the rehab is as large as the purchase, a line-item scope of work matters most. It sets your ARV, your draw schedule and how much of the budget the loan can cover.",
+                 "Cuando la obra es tan grande como la compra, lo más importante es un alcance de obra por partidas. Define su ARV, su calendario de desembolsos y cuánto del presupuesto puede cubrir el préstamo.")),
+    dict(slug="hard-money-loans-olathe-ks", name="Olathe", st="KS", state=("Kansas", "Kansas"), county="Johnson County", key="money",
+         img=("photos/art/keys.jpg", T("House keys handed over at closing", "Entrega de llaves en el cierre")), ex=(230000, 50000, 380000, 240000),
+         about=T("Olathe is the county seat of Johnson County, southwest of Kansas City. The original town near downtown has older houses on established streets, and the subdivisions around it were built mostly from the 1970s on. Flips here run from cosmetic updates to full interior renovations.",
+                 "Olathe es la cabecera del condado de Johnson, al suroeste de Kansas City. El pueblo original cerca del centro tiene casas antiguas en calles establecidas, y las colonias a su alrededor se construyeron sobre todo desde los años 70. Aquí los flips van desde mejoras cosméticas hasta renovaciones interiores completas."),
+         angle=T("A lighter rehab usually means a shorter project. The loan is interest only with no prepayment penalty after the first month, so finishing and selling early lowers what the money costs you.",
+                 "Una obra más ligera suele significar un proyecto más corto. El préstamo es de solo intereses y sin penalidad por pago anticipado después del primer mes, así que terminar y vender antes reduce lo que le cuesta el dinero.")),
+    dict(slug="hard-money-loans-lees-summit-mo", name="Lee's Summit", st="MO", state=("Missouri", "Missouri"), county="Jackson County", key="flip",
+         img=("photos/art/frame.jpg", T("House framing during a renovation", "Estructura de una casa en remodelación")), ex=(210000, 65000, 375000, 225000),
+         about=T("Lee's Summit is in the southeast of the Kansas City metro, mostly in Jackson County. There is an older core around downtown with houses from the early and middle 1900s, and a wide ring of subdivisions and lake communities built since the 1970s.",
+                 "Lee's Summit está al sureste del área metropolitana de Kansas City, en su mayor parte en el condado de Jackson. Tiene un núcleo antiguo alrededor del centro con casas de principios y mediados del siglo XX, y un amplio anillo de colonias y comunidades de lago construidas desde los años 70."),
+         angle=T("Two houses a mile apart can have very different finished values here, so the comps have to come from the same pocket as your house. We verify your ARV free before you commit.",
+                 "Aquí dos casas a una milla de distancia pueden tener valores terminados muy distintos, así que los comparables deben venir de la misma zona que su casa. Verificamos su ARV gratis antes de que usted se comprometa.")),
+]
+
+
+def _usd(n):
+    return "$" + format(int(round(n)), ",")
+
+
+def areas_block(skip=None):
+    cards = "".join(
+        '<a class="card" href="%s.html" style="text-decoration:none;color:inherit"><span class="num">%s</span><h3>%s</h3><p>%s</p><div class="more"><span class="tlink">%s →</span></div></a>'
+        % (c["slug"], c["st"], c.get("short", c["name"] + ", " + c["st"]), c["county"], T("Loans here", "Préstamos aquí"))
+        for c in CITIES if c["slug"] != skip)
+    return ('\n<section class="paper" id="areas"><div class="wrap"><div class="shead"><span class="eyebrow">%s</span><h2>%s</h2><p class="lead">%s</p></div><div class="grid g4 areas">%s</div></div></section>'
+            % (T("Kansas City metro", "Área de Kansas City"), T("Hard money loans by city", "Dinero privado por ciudad"),
+               T("One application for both sides of the state line. Pick your city for local detail and a worked example.", "Una sola solicitud para ambos lados de la línea estatal. Elija su ciudad para ver detalles locales y un ejemplo."), cards))
+
+
+def city_page(c):
+    def fn():
+        name, st = c["name"], c["st"]
+        full = c.get("short", name + ", " + st)
+        price, rehab, arv, asis = c["ex"]
+        loan = min(min(price, asis * 0.9) + rehab, arv * 0.65)
+        gap = price + rehab - loan
+        brk = price * 0.025
+        o1, o2 = loan * 0.18 / 12, loan * 0.11 / 12
+        c1, c2 = gap + 750 + brk, gap + loan * 0.04 + 750 + brk
+        form = lead_form("City page — " + full, "cy", T("Send your %s deal" % name.split(",")[0], "Envíe un proyecto en %s" % name.split(",")[0]),
+                         T("Free ARV review", "Revisión de ARV gratis"), T("Get my terms", "Obtener mis términos"), "Investor lending — Fix & Flip")
+        fq = faq([
+            (T("Do you arrange loans on investment property in %s?" % full, "¿Gestionan préstamos sobre propiedades de inversión en %s?" % full),
+             T("Yes. ASAP Lending arranges business-purpose loans on non-owner-occupied residential property of 1 to 4 units in %s and across %s. Our office is at 7017 Oak Street in Kansas City, Missouri." % (full, c["state"][0]),
+               "Sí. ASAP Lending gestiona préstamos con fines comerciales sobre propiedad residencial de 1 a 4 unidades no ocupada por el dueño en %s y en todo %s. Nuestra oficina está en 7017 Oak Street, Kansas City, Missouri." % (full, c["state"][1]))),
+            (T("What does a hard money loan in %s cost?" % full, "¿Cuánto cuesta un préstamo de dinero privado en %s?" % full),
+             T('The pricing is the same in every city we serve. You choose 18% a year with 0 lender points, or 11% a year with 4 lender points, interest only for 6 months. The lender admin fee is $750 at closing and $750 at payoff, and ASAP\'s broker fee is 1 to 2.5 points of the purchase price. <a href="fix-and-flip.html#fees">See every fee</a>.',
+               'El precio es el mismo en cada ciudad que atendemos. Usted elige 18% anual con 0 puntos del prestamista, u 11% anual con 4 puntos del prestamista, solo intereses por 6 meses. El cargo administrativo del prestamista es de $750 al cierre y $750 al liquidar, y el honorario de ASAP es de 1 a 2.5 puntos del precio de compra. <a href="fix-and-flip.html#fees">Vea cada cargo</a>.')),
+            (T("How much can I borrow on a flip in %s?" % name.split(",")[0], "¿Cuánto puedo pedir para un flip en %s?" % name.split(",")[0]),
+             T("Up to 65% of the after repair value, covering up to 100% of your cost and up to 100% of the rehab budget. If the deal needs more than that, you bring the difference to closing.",
+               "Hasta 65% del valor después de reparar, cubriendo hasta 100% de su costo y hasta 100% del presupuesto de obra. Si el proyecto necesita más, usted aporta la diferencia al cierre.")),
+            (T("How do I start?", "¿Cómo empiezo?"),
+             T("Send the address, your purchase price, a scope of work with costs and your ARV. With a complete submission we return your ARV in 24 to 48 hours, at no charge.",
+               "Envíe la dirección, su precio de compra, un alcance de obra con costos y su ARV. Con una solicitud completa le devolvemos su ARV en 24 a 48 horas, sin costo.")),
+            (T("Can I close in my LLC?", "¿Puedo cerrar con mi LLC?"),
+             T("Yes. Loans are made to LLCs and other business entities.", "Sí. Los préstamos se hacen a LLC y otras entidades de negocio.")),
+        ])
+        LD.append({"@context": "https://schema.org", "@type": "Service", "serviceType": "Hard money and fix and flip loans",
+                   "name": "Hard money loans in " + full, "provider": {"@type": "FinancialService", "name": "ASAP Lending", "url": BASE, "telephone": PHONE_T},
+                   "areaServed": {"@type": "City", "name": name.split(",")[0] if "," not in name else "Kansas City",
+                                  "containedInPlace": {"@type": "State", "name": c["state"][0]}},
+                   "url": BASE + c["slug"] + ".html"})
+        rows = [
+            (T("Purchase price", "Precio de compra"), _usd(price)),
+            (T("Rehab budget", "Presupuesto de obra"), _usd(rehab)),
+            (T("After repair value (ARV)", "Valor después de reparar (ARV)"), _usd(arv)),
+            (T("Estimated maximum loan", "Préstamo máximo estimado"), "<b>%s</b>" % _usd(loan)),
+            (T("Your cash toward purchase and rehab", "Su efectivo para compra y obra"), _usd(gap)),
+            (T("Option 1, 18% with 0 points: monthly interest", "Opción 1, 18% con 0 puntos: interés mensual"), _usd(o1)),
+            (T("Option 1: estimated cash at closing", "Opción 1: efectivo estimado al cierre"), _usd(c1)),
+            (T("Option 2, 11% with 4 points: monthly interest", "Opción 2, 11% con 4 puntos: interés mensual"), _usd(o2)),
+            (T("Option 2: estimated cash at closing", "Opción 2: efectivo estimado al cierre"), _usd(c2)),
+        ]
+        table = "".join("<tr><th>%s</th><td>%s</td></tr>" % r for r in rows)
+        proj = ('<figcaption>%s</figcaption>' % c["project"]) if c.get("project") else ""
+        return subhero(T("Hard money loans", "Dinero privado") + " · " + full, c["key"],
+                       T("Hard money loans in %s" % full, "Préstamos de dinero privado en %s" % full),
+                       T("Fix and flip loans for investors buying in %s: up to 65%% of ARV and up to 100%% of the rehab budget, with the rates and fees published." % full,
+                         "Préstamos fix &amp; flip para inversionistas que compran en %s: hasta 65%% del ARV y hasta 100%% del presupuesto de obra, con tasas y cargos publicados." % full).replace("%%", "%"),
+                       APPLY_BTN + '<a class="btn ghost" href="fix-and-flip.html#program-calculator">' + T("Run the numbers", "Haga los números") + "</a>") + """
+<section><div class="wrap split even">
+  <div>
+    <span class="eyebrow">""" + c["county"] + ", " + c["state"][0] + """</span>
+    <h2 style="margin:14px 0 18px">""" + T("Flipping houses in %s" % name.split(",")[0] if "," not in name else "Flipping houses in Kansas City, KS", "Flips en %s" % full) + """</h2>
+    <p>""" + c["about"] + """</p>
+    <p style="margin-top:14px">""" + c["angle"] + """</p>
+  </div>
+  <figure class="city-img"><img src="@@A@@""" + c["img"][0] + '" alt="' + c["img"][1] + '" loading="lazy">' + proj + """</figure>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="tiers">
+    <div class="tiers-h"><span class="eyebrow">""" + T("What it costs", "Cuánto cuesta") + "</span><p>" + T('6 months, interest only, up to 65% of ARV. The same published pricing in every city. <a class="tlink" href="fix-and-flip.html#fees">See every fee</a>', '6 meses, solo intereses, hasta 65% del ARV. El mismo precio publicado en cada ciudad. <a class="tlink" href="fix-and-flip.html#fees">Vea cada cargo</a>') + """</p></div>
+    <div class="tier"><b>18%</b><span>""" + T("with 0 lender points", "con 0 puntos del prestamista") + """</span></div>
+    <div class="tier"><b>11%</b><span>""" + T("with 4 lender points", "con 4 puntos del prestamista") + """</span></div>
+    <div class="tier"><b>1 – 2.5</b><span>""" + T("points, ASAP broker fee", "puntos, honorario de ASAP") + """</span></div>
+  </div>
+</div></section>
+
+<section class="paper"><div class="wrap">
+  <div class="shead"><span class="eyebrow">""" + T("Worked example", "Ejemplo") + "</span><h2>" + T("How the numbers work on one deal", "Cómo funcionan los números en un proyecto") + """</h2>
+  <p class="lead">""" + T("A first loan with ASAP, on a house bought below its as-is value. Put your own deal in the calculator to see yours.", "Un primer préstamo con ASAP, en una casa comprada por debajo de su valor actual. Ponga su proyecto en la calculadora para ver el suyo.") + """</p></div>
+  <div class="tablewrap"><table><tbody>""" + table + """</tbody></table></div>
+  <p class="fine">""" + T("These figures are made up to show the math. They are not a valuation of any house in %s, a quote or a commitment to lend. Cash at closing includes the lender admin fee and a 2.5 point ASAP broker fee; title and closing costs are separate." % full,
+                          "Estas cifras son inventadas para mostrar el cálculo. No son un avalúo de ninguna casa en %s, ni una cotización ni un compromiso de préstamo. El efectivo al cierre incluye el cargo administrativo del prestamista y un honorario de ASAP de 2.5 puntos; los costos de título y cierre son aparte." % full) + """</p>
+  <div class="acts" style="margin-top:18px"><a class="btn arrow" href="fix-and-flip.html#program-calculator">""" + T("Run my own numbers", "Hacer mis números") + """</a></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <span class="eyebrow">""" + T("What to send", "Qué enviar") + """</span>
+    <h2 style="margin:14px 0 24px">""" + T("Send these and we return your ARV in 24 to 48 hours", "Envíe esto y le devolvemos su ARV en 24 a 48 horas") + """</h2>
+    <ul class="check">
+      <li><b>""" + T("Purchase contract", "Contrato de compra") + "</b><span>" + T("Or the address and your offer price.", "O la dirección y su precio de oferta.") + """</span></li>
+      <li><b>""" + T("Scope of work with costs", "Alcance de obra con costos") + "</b><span>" + T("Line items, not one lump number.", "Por partidas, no un solo número.") + """</span></li>
+      <li><b>""" + T("Your ARV and the comps behind it", "Su ARV y los comparables") + "</b><span>" + T("We verify it free.", "Lo verificamos gratis.") + """</span></li>
+      <li><b>""" + T("Your exit", "Su salida") + "</b><span>" + T("Sell or refinance, and roughly when.", "Venta o refinanciamiento, y más o menos cuándo.") + """</span></li>
+    </ul>
+    <p class="muted" style="margin-top:22px">""" + T("No W-2s. No tax returns. Investment property only.", "Sin W-2. Sin declaraciones de impuestos. Solo propiedades de inversión.") + """</p>
+  </div>
+  """ + form + """
+</div></section>
+
+<section class="paper"><div class="wrap"><div class="shead"><span class="eyebrow">""" + T("Questions", "Preguntas") + "</span><h2>" + T("Hard money questions, %s" % full, "Preguntas sobre dinero privado, %s" % full) + "</h2></div>" + fq + "</div></section>" + areas_block(c["slug"]) + band()
+    return fn
+
+
+for _c in CITIES:
+    _full = _c.get("short", _c["name"] + ", " + _c["st"])
+    PAGES.append((_c["slug"], city_page(_c),
+                  T("Hard Money Loans %s | ASAP Lending" % _full.replace(",", ""), "Dinero Privado en %s | ASAP Lending" % _full.replace(",", "")),
+                  T("Hard money fix and flip loans in %s: up to 65%% of ARV and 100%% of rehab, 18%% with 0 points or 11%% with 4. Published fees and a worked example." % _full,
+                    "Préstamos fix &amp; flip de dinero privado en %s: hasta 65%% del ARV y 100%% de la obra, 18%% con 0 puntos u 11%% con 4. Cargos publicados y un ejemplo." % _full).replace("%%", "%")))
+    CRUMB[_c["slug"]] = "Hard Money Loans " + _full
+
 
 ORG = {"@context": "https://schema.org", "@type": "FinancialService", "name": "ASAP Lending", "url": BASE,
        "telephone": PHONE_T, "email": EMAIL, "logo": BASE + "assets/icon-512.png",

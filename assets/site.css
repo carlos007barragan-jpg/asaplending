@@ -483,3 +483,10 @@ section.has-bgvid .wrap{position:relative;z-index:2}
 .pc-form{width:100%;max-width:560px;text-align:left;display:grid;gap:12px}
 .pc-form .fine{margin:0}
 .pc-cta .acts{gap:22px}
+
+/* city pages */
+.city-img{margin:0}
+.city-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);display:block}
+.city-img figcaption{font-size:14px;color:var(--ink2);margin-top:10px}
+.areas{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.areas .card h3{font-size:20px}
