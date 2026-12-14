@@ -11,7 +11,7 @@ BASE = "https://asaplendinggroup.com/"
 EMAIL = "funding@asaplendinggroup.com"
 SHOW_EMAIL = True    # funding@ is a Google group that delivers to Carlos and Laylani
 GTAG_ID = "GTM-KSK744XC"         # Google tag id (AW-... or G-...). Empty = no tag on the pages.
-PHONE_D, PHONE_T = "(913) 513-2656", "+19135132656"
+PHONE_D, PHONE_T = "(844) 753-2727", "+18447532727"   # toll-free, forwards to Carlos; texts stay on the CRM line named in the terms page
 STREET, CITY = "7017 Oak Street", "Kansas City, MO"
 LANG = "en"
 LD = []
@@ -49,7 +49,7 @@ def header(slug):
     return """
 <div class="topbar"><div class="wrap">
   <span class="tb-states">MO · KS · FL · TX · AR · NE</span>
-  <span class="sp">[[Call or text||Llame o envíe texto]] <a href="tel:%s">%s</a></span>
+  <span class="sp">[[Call toll-free||Llame gratis]] <a href="tel:%s">%s</a></span>
   <span class="langpill" aria-label="[[Language||Idioma]]">%s</span>
 </div></div>
 <header class="nav"><div class="wrap">
@@ -824,7 +824,7 @@ def p_apply():
       <li><b>[[Then documents||Luego documentos]]</b><span>[[Contract, scope of work, entity documents and insurance.||Contrato, alcance de obra, documentos de la entidad y seguro.]]</span></li>
     </ul>
     <div class="ticket" style="margin-top:30px">
-      <div class="th"><span>[[Prefer to talk?||¿Prefiere hablar?]]</span><b>[[Call or text||Llame o texto]]</b></div>
+      <div class="th"><span>[[Prefer to talk?||¿Prefiere hablar?]]</span><b>[[Call toll-free||Llame gratis]]</b></div>
       <dl><div><dt>[[Phone||Teléfono]]</dt><dd><a href="tel:%(pt)s">%(pd)s</a></dd></div><div><dt>Email</dt><dd><a href="mailto:funding@asaplendinggroup.com">funding@asaplendinggroup.com</a></dd></div><div><dt>[[Office||Oficina]]</dt><dd>%(street)s<br>%(city)s</dd></div></dl>
     </div>
     <p class="fine" style="margin-top:18px">[[Sending an application does not obligate you to anything and is not a commitment to lend.||Enviar una solicitud no lo obliga a nada y no es un compromiso de préstamo.]]</p>
@@ -836,12 +836,12 @@ def p_contact():
     form = lead_form("Contact page", "ct", "[[Send a message||Envíe un mensaje]]", "[[We reply fast||Respondemos rápido]]", "[[Send||Enviar]]")
     maps = "https://www.google.com/maps/search/?api=1&query=7017+Oak+Street+Kansas+City+MO"
     return subhero("[[Contact||Contacto]]", "", "[[Talk to a decision-maker||Hable con quien decide]]",
-                   "[[Call, text or send the deal. If you already have a property under contract, the application is the fastest route.||Llame, envíe un texto o mande el proyecto. Si ya tiene una propiedad bajo contrato, la solicitud es el camino más rápido.]]",
+                   "[[Call or send the deal. If you already have a property under contract, the application is the fastest route.||Llame o mande el proyecto. Si ya tiene una propiedad bajo contrato, la solicitud es el camino más rápido.]]",
                    APPLY_BTN) + """
 <section style="padding-top:8px"><div class="wrap split even">
   <div>
     <ul class="contact-list">
-      <li><small>[[Call or text||Llame o envíe texto]]</small><a href="tel:%(pt)s">%(pd)s</a></li>
+      <li><small>[[Call toll-free||Llame gratis]]</small><a href="tel:%(pt)s">%(pd)s</a></li>
       <li><small>[[Email||Correo electrónico]]</small><a href="mailto:funding@asaplendinggroup.com" style="font-size:22px">funding@asaplendinggroup.com</a></li>
       <li><small>[[Office||Oficina]]</small><b>%(street)s</b><br><b>%(city)s</b><br><a class="tlink" style="font-size:16px" href="%(maps)s" rel="noopener">[[Open in Google Maps||Abrir en Google Maps]] →</a></li>
       <li><small>[[We arrange loans in||Gestionamos préstamos en]]</small><b class="mono" style="font-size:20px">MO · KS · FL · TX · AR · NE</b></li>
@@ -864,7 +864,7 @@ def p_privacy():
   <h2>[[Website analytics and advertising||Analítica del sitio y publicidad]]</h2>
   <p>[[This site uses Google Analytics and Google Ads tags, which set cookies to measure visits and whether an ad led to a request. We do not send your name, phone number, email or property details to Google through these tags. You can block these cookies in your browser settings.||Este sitio usa etiquetas de Google Analytics y Google Ads, que colocan cookies para medir las visitas y si un anuncio llevó a una solicitud. No enviamos su nombre, teléfono, correo ni los datos de la propiedad a Google por medio de estas etiquetas. Puede bloquear estas cookies en la configuración de su navegador.]]</p>
   <h2>[[Contact||Contacto]]</h2>
-  <p>[[Questions or removal requests: email funding@asaplendinggroup.com, call or text %(pd)s, or visit %(street)s, %(city)s.||Preguntas o solicitudes de eliminación: escriba a funding@asaplendinggroup.com, llame o envíe un texto al %(pd)s, o visite %(street)s, %(city)s.]]</p>
+  <p>[[Questions or removal requests: email funding@asaplendinggroup.com, call %(pd)s, or visit %(street)s, %(city)s.||Preguntas o solicitudes de eliminación: escriba a funding@asaplendinggroup.com, llame al %(pd)s, o visite %(street)s, %(city)s.]]</p>
 </div></div></section>""" % dict(pd=PHONE_D, street=STREET, city=CITY)
 
 
@@ -885,7 +885,7 @@ def p_thanks():
     <li><b>[[Then your term sheet||Luego su hoja de términos]]</b><span>[[The loan, your cash to close and our broker fee, in writing.||El préstamo, su efectivo al cierre y nuestro honorario, por escrito.]]</span></li>
   </ul>
   <div class="ticket">
-    <div class="th"><span>[[Need it faster?||¿Lo necesita más rápido?]]</span><b>[[Call or text||Llame o texto]]</b></div>
+    <div class="th"><span>[[Need it faster?||¿Lo necesita más rápido?]]</span><b>[[Call toll-free||Llame gratis]]</b></div>
     <dl><div><dt>[[Phone||Teléfono]]</dt><dd><a href="tel:%(pt)s">%(pd)s</a></dd></div><div><dt>[[Office||Oficina]]</dt><dd>%(street)s<br>%(city)s</dd></div></dl>
     <div class="tf"><a class="tlink" href="fix-and-flip.html#program-calculator">[[Run your numbers while you wait||Haga sus números mientras espera]] →</a></div>
   </div>
@@ -906,7 +906,7 @@ PAGES = [
     ("about", p_about, "[[About ASAP Lending | Kansas City Investor Loans||Sobre ASAP Lending | Préstamos para Inversionistas en Kansas City]]",
      "[[ASAP Lending is a Kansas City company that arranges hard money and fix and flip loans for real estate investors in six states. Founded by an investor and builder.||ASAP Lending es una empresa de Kansas City que gestiona préstamos de dinero privado y fix &amp; flip para inversionistas en seis estados. Fundada por un inversionista y constructor.]]"),
     ("contact", p_contact, "[[Contact ASAP Lending | Kansas City, MO||Contacto | ASAP Lending, Kansas City, MO]]",
-     "[[Call or text (913) 513-2656, email funding@asaplendinggroup.com, or visit 7017 Oak Street, Kansas City, MO.||Llame o envíe un texto al (913) 513-2656, escriba a funding@asaplendinggroup.com, o visite 7017 Oak Street, Kansas City, MO.]]"),
+     "[[Call (844) 753-2727, email funding@asaplendinggroup.com, or visit 7017 Oak Street, Kansas City, MO.||Llame al (844) 753-2727, escriba a funding@asaplendinggroup.com, o visite 7017 Oak Street, Kansas City, MO.]]"),
     ("apply", p_apply, "[[Apply for a Hard Money Fix and Flip Loan | ASAP Lending||Solicite un Préstamo Fix &amp; Flip | ASAP Lending]]",
      "[[Five-minute online application for hard money fix and flip, construction and transactional funding. No credit pull to apply and no Social Security number on the form.||Solicitud en línea de cinco minutos para fix &amp; flip, construcción y fondeo transaccional. Aplicar no consulta su crédito y el formulario no pide Seguro Social.]]"),
     ("privacy", p_privacy, "[[Privacy Policy | ASAP Lending||Política de Privacidad | ASAP Lending]]",

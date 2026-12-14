@@ -2,14 +2,14 @@
 (function(){
   var ES = document.documentElement.lang === 'es';
   var API = 'https://zfflgvjnkcjnbwydurlp.supabase.co/functions/v1/public';
-  var PHONE = '(913) 513-2656';
+  var PHONE = '(844) 753-2727';
   var T = ES ? {
     sending:'Enviando…', ok:'Recibido. Una persona de nuestro equipo le llamará pronto.',
-    err:'No se pudo enviar desde aquí. Llame o envíe un texto al '+PHONE+'.',
+    err:'No se pudo enviar desde aquí. Llame al '+PHONE+'.',
     strong:'sólido', works:'funciona', thin:'ajustado', next:'Continuar', req:'Complete los campos marcados antes de continuar.'
   } : {
     sending:'Sending…', ok:'Received. A decision-maker on our team will call you shortly.',
-    err:'That did not send from here. Call or text '+PHONE+'.',
+    err:'That did not send from here. Call '+PHONE+'.',
     strong:'strong', works:'works', thin:'thin', next:'Continue', req:'Fill in the marked fields before you continue.'
   };
   function $(id){return document.getElementById(id)}
