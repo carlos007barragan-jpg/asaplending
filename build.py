@@ -76,6 +76,7 @@ def footer():
     </ul></div>
     <div><h4>[[Company||Empresa]]</h4><ul>
       <li><a href="hard-money-loans.html">[[Hard money explained||Qué es el dinero privado]]</a></li>
+      <li><a href="guides.html">[[Investor guides||Guías para inversionistas]]</a></li>
       <li><a href="calculator.html">[[Deal calculators||Calculadoras]]</a></li>
       <li><a href="about.html">[[About us||Nosotros]]</a></li>
       <li><a href="about.html#partners">[[Referral partners||Socios de referidos]]</a></li>
@@ -618,7 +619,7 @@ def p_hard():
 </div></section>
 
 <section class="paper"><div class="wrap"><div class="shead"><span class="eyebrow">[[Questions||Preguntas]]</span><h2>[[Hard money questions||Preguntas sobre dinero privado]]</h2></div>%(faq)s</div></section>
-%(band)s""" % dict(faq=fq, band=areas_block() + band())
+%(band)s""" % dict(faq=fq, band='<section><div class="wrap"><div class="shead"><span class="eyebrow">[[Investor guides||Guías]]</span><h2>[[Answers before you apply||Respuestas antes de aplicar]]</h2></div><div class="grid g4 areas">' + guides_cards() + '</div></div></section>' + areas_block() + band())
 
 
 def p_calc():
@@ -1132,6 +1133,156 @@ for _c in CITIES:
                   T("Hard money fix and flip loans in %s: up to 65%% of ARV and 100%% of rehab, 18%% with 0 points or 11%% with 4. Published fees and a worked example." % _full,
                     "Préstamos fix &amp; flip de dinero privado en %s: hasta 65%% del ARV y 100%% de la obra, 18%% con 0 puntos u 11%% con 4. Cargos publicados y un ejemplo." % _full).replace("%%", "%")))
     CRUMB[_c["slug"]] = "Hard Money Loans " + _full
+
+
+# ---------------------------------------------------------------- investor guides (answer articles)
+GUIDES = [
+    dict(slug="how-rehab-draws-work", card=T("How rehab draws work", "Cómo funcionan los desembolsos de obra"),
+         title=T("How Rehab Draws Work on a Fix and Flip Loan | ASAP Lending", "Cómo Funcionan los Desembolsos de Obra | ASAP Lending"),
+         desc=T("How the rehab budget on a fix and flip loan is held at closing and released in draws as work is finished, what a draw costs, and how to keep crews paid.", "Cómo se aparta el presupuesto de obra al cierre y se libera por desembolsos conforme avanza el trabajo, cuánto cuesta un desembolso y cómo mantener pagada a la cuadrilla."),
+         h1=T("How rehab draws work", "Cómo funcionan los desembolsos de obra"),
+         lead=T("The rehab money in a fix and flip loan is not handed over at closing. It is set aside and released in stages as the work gets done. Here is how that works and what it costs.", "El dinero de obra de un préstamo fix &amp; flip no se entrega al cierre. Se aparta y se libera por etapas conforme se hace el trabajo. Así funciona y esto es lo que cuesta."),
+         secs=[
+             (T("The budget is set aside at closing", "El presupuesto se aparta al cierre"),
+              [T("When the loan closes, the purchase money goes to the seller and your rehab budget is held back. With ASAP the loan can cover up to 100% of the rehab budget you submit, within the limit of 65% of the after repair value.", "Cuando el préstamo cierra, el dinero de la compra va al vendedor y su presupuesto de obra queda retenido. Con ASAP el préstamo puede cubrir hasta 100% del presupuesto de obra que usted envía, dentro del límite de 65% del valor después de reparar."),
+               T("That budget comes from your scope of work. A scope with line items, such as roof, electrical, kitchen and flooring, each with a cost, becomes the schedule the draws follow.", "Ese presupuesto sale de su alcance de obra. Un alcance por partidas, como techo, electricidad, cocina y pisos, cada una con su costo, se convierte en el calendario que siguen los desembolsos.")]),
+             (T("Finish a phase, get the next draw", "Termine una etapa y reciba el siguiente desembolso"),
+              [T("You finish a phase of the work and ask for a draw. A quick inspection confirms the work is done, and the money for that phase is released. Then the crew moves to the next phase.", "Usted termina una etapa de la obra y pide un desembolso. Una inspección rápida confirma que el trabajo está hecho, y se libera el dinero de esa etapa. Luego la cuadrilla pasa a la siguiente."),
+               T("Because draws pay for finished work, you need enough cash to start the first phase. After that, each draw funds the next stretch, so you never carry the whole rehab out of pocket.", "Como los desembolsos pagan trabajo terminado, usted necesita efectivo suficiente para arrancar la primera etapa. Después, cada desembolso financia el siguiente tramo, así que nunca carga toda la obra de su bolsillo.")]),
+             (T("What draws cost", "Cuánto cuestan los desembolsos"),
+              [T("The draw fee is $250, paid at closing, and it covers up to 5 draws. Each additional draw after the fifth is $100. A same-day draw is $100.", "El cargo por desembolsos es de $250, pagado al cierre, y cubre hasta 5 desembolsos. Cada desembolso adicional después del quinto cuesta $100. Un desembolso el mismo día cuesta $100."),
+               T("Interest is charged on the loan every month, so a rehab that moves quickly from draw to draw costs less in interest than one that stalls.", "El interés se cobra sobre el préstamo cada mes, así que una obra que avanza rápido de desembolso en desembolso cuesta menos en intereses que una que se detiene.")]),
+             (T("How to keep draws moving", "Cómo mantener los desembolsos en marcha"),
+              [T("Group the work into phases that end at a clear point an inspector can see: demolition done, rough plumbing and electrical in, drywall hung, kitchen installed. Ask for the draw the day the phase is finished, and send photos with the request.", "Agrupe el trabajo en etapas que terminen en un punto claro que un inspector pueda ver: demolición terminada, plomería y electricidad en bruto instaladas, tablaroca colocada, cocina instalada. Pida el desembolso el día que termine la etapa y envíe fotos con la solicitud.")]),
+         ]),
+    dict(slug="hard-money-vs-bank-loan", card=T("Hard money vs. a bank loan", "Dinero privado o préstamo bancario"),
+         title=T("Hard Money vs. Bank Loan for a Flip: The Real Differences | ASAP Lending", "Dinero Privado o Préstamo Bancario para un Flip | ASAP Lending"),
+         desc=T("Hard money and bank loans compared for a fix and flip: what each is approved on, how long each takes, what each costs and which houses each will lend on.", "Dinero privado y préstamos bancarios comparados para un fix &amp; flip: sobre qué se aprueba cada uno, cuánto tarda, cuánto cuesta y sobre qué casas presta."),
+         h1=T("Hard money vs. a bank loan for a flip", "Dinero privado o préstamo bancario para un flip"),
+         lead=T("Both are loans secured by a house. They are built for different jobs, and for a house that needs work the difference decides whether you can buy it at all.", "Los dos son préstamos garantizados con una casa. Están hechos para trabajos distintos, y para una casa que necesita obra la diferencia decide si usted puede comprarla."),
+         secs=[
+             (T("What each one is approved on", "Sobre qué se aprueba cada uno"),
+              [T("A bank approves the borrower first. It looks at income, tax returns and debts, and it wants a house that is already in good condition. A hard money loan is approved mainly on the property and the plan: the purchase price, the rehab budget, the after repair value and how you will pay the loan off.", "Un banco aprueba primero al prestatario. Revisa ingresos, declaraciones de impuestos y deudas, y quiere una casa que ya esté en buenas condiciones. Un préstamo de dinero privado se aprueba sobre todo por la propiedad y el plan: el precio de compra, el presupuesto de obra, el valor después de reparar y cómo va a liquidar el préstamo."),
+               T("ASAP's fix and flip loan asks for no W-2s and no tax returns. It is for investment property of 1 to 4 units, and it can be made to your LLC.", "El préstamo fix &amp; flip de ASAP no pide W-2 ni declaraciones de impuestos. Es para propiedad de inversión de 1 a 4 unidades, y puede hacerse a nombre de su LLC.")]),
+             (T("Which houses each will lend on", "Sobre qué casas presta cada uno"),
+              [T("A house with no working kitchen, a bad roof or old wiring usually does not qualify for a standard bank mortgage. Those are the houses flippers buy. Hard money exists for them, and it lends on what the house will be worth once the work is done.", "Una casa sin cocina funcional, con mal techo o cableado viejo normalmente no califica para una hipoteca bancaria estándar. Esas son las casas que compran los inversionistas. El dinero privado existe para ellas, y presta sobre lo que valdrá la casa cuando la obra esté terminada.")]),
+             (T("Speed", "Rapidez"),
+              [T("Bank underwriting commonly takes weeks. With ASAP, send a complete submission and your ARV comes back in 24 to 48 hours, and clean deals close in days. A seller will often take a lower price from a buyer who can close quickly and with certainty.", "La evaluación de un banco suele tomar semanas. Con ASAP, envíe una solicitud completa y su ARV regresa en 24 a 48 horas, y los proyectos limpios cierran en días. Un vendedor muchas veces acepta un precio menor de quien puede cerrar rápido y con certeza.")]),
+             (T("Cost", "Costo"),
+              [T("Per month, hard money costs more. ASAP's published pricing is 18% a year with 0 lender points or 11% a year with 4 lender points, interest only, for 6 months, plus a $750 lender admin fee at closing and at payoff and a broker fee of 1 to 2.5 points of the purchase price.", "Por mes, el dinero privado cuesta más. El precio publicado de ASAP es 18% anual con 0 puntos del prestamista u 11% anual con 4 puntos del prestamista, solo intereses, por 6 meses, más un cargo administrativo del prestamista de $750 al cierre y al liquidar y un honorario de bróker de 1 a 2.5 puntos del precio de compra."),
+               T("You hold the loan for months, not decades. The useful question is what the project earns after the cost of the money, which is what the calculator shows.", "Usted tiene el préstamo por meses, no por décadas. La pregunta útil es cuánto gana el proyecto después del costo del dinero, y eso es lo que muestra la calculadora.")]),
+             (T("Which to use", "Cuál usar"),
+              [T("Use hard money to buy and renovate. If you decide to keep the house as a rental, finish the rehab on the flip loan and then refinance into a long-term rental loan. We work with partners for that and can refer you.", "Use dinero privado para comprar y remodelar. Si decide quedarse con la casa como renta, termine la obra con el préstamo de flip y luego refinancie a un préstamo de renta de largo plazo. Para eso trabajamos con socios y podemos referirlo.")]),
+         ]),
+    dict(slug="what-is-arv", card=T("What ARV is and how it is set", "Qué es el ARV y cómo se determina"),
+         title=T("What Is ARV? After Repair Value Explained | ASAP Lending", "¿Qué es el ARV? Valor Después de Reparar | ASAP Lending"),
+         desc=T("After repair value (ARV) explained: what it is, how comparable sales set it, how your scope of work changes it and how it sizes a fix and flip loan.", "El valor después de reparar (ARV) explicado: qué es, cómo lo fijan las ventas comparables, cómo lo cambia su alcance de obra y cómo define el tamaño del préstamo."),
+         h1=T("What ARV is and how it is set", "Qué es el ARV y cómo se determina"),
+         lead=T("ARV stands for after repair value: what the house should sell for once your renovation is finished. On a fix and flip loan it is the most important number in the deal.", "ARV significa valor después de reparar: en cuánto debería venderse la casa cuando termine su remodelación. En un préstamo fix &amp; flip es el número más importante del proyecto."),
+         secs=[
+             (T("Where the number comes from", "De dónde sale el número"),
+              [T("ARV is set by comparable sales, or comps: recent sales of renovated homes near the property, of similar size and type, finished to the standard your scope of work describes.", "El ARV lo fijan las ventas comparables: ventas recientes de casas remodeladas cerca de la propiedad, de tamaño y tipo similar, terminadas al nivel que describe su alcance de obra."),
+               T("The best comps are close by, recent, and alike in bedrooms, bathrooms and square footage. A sale from a different neighborhood or a much larger house tells you little about yours.", "Los mejores comparables están cerca, son recientes y se parecen en recámaras, baños y pies cuadrados. Una venta de otro vecindario o de una casa mucho más grande le dice poco sobre la suya.")]),
+             (T("Your scope of work sets your ARV", "Su alcance de obra define su ARV"),
+              [T("The same house has a different ARV depending on what you do to it. New kitchen, baths, flooring and systems is compared with fully renovated sales. Paint and carpet is compared with lightly updated ones. That is why a lender wants a line-item scope and not one lump number.", "La misma casa tiene un ARV distinto según lo que usted le haga. Cocina, baños, pisos y sistemas nuevos se compara con ventas totalmente remodeladas. Pintura y alfombra se compara con casas ligeramente actualizadas. Por eso un prestamista quiere un alcance por partidas y no un solo número.")]),
+             (T("How ARV sizes the loan", "Cómo el ARV define el préstamo"),
+              [T("ASAP's fix and flip loan goes up to 65% of ARV. On a house with an ARV of $300,000, the most the loan can be is $195,000. Within that limit it can cover up to 100% of your cost and up to 100% of the rehab budget.", "El préstamo fix &amp; flip de ASAP llega hasta 65% del ARV. En una casa con ARV de $300,000, el préstamo máximo es de $195,000. Dentro de ese límite puede cubrir hasta 100% de su costo y hasta 100% del presupuesto de obra."),
+               T("If purchase plus rehab comes to more than 65% of ARV, you bring the difference to closing. An ARV that is too optimistic does not get you a bigger loan. It gets you a deal that falls apart when the value is checked.", "Si la compra más la obra supera 65% del ARV, usted aporta la diferencia al cierre. Un ARV demasiado optimista no le consigue un préstamo más grande. Le consigue un proyecto que se cae cuando se revisa el valor.")]),
+             (T("Get it checked before you commit", "Revíselo antes de comprometerse"),
+              [T("Send the address, your purchase price, your scope of work with costs and the comps you are relying on. With a complete submission we return your ARV in 24 to 48 hours, at no charge.", "Envíe la dirección, su precio de compra, su alcance de obra con costos y los comparables que está usando. Con una solicitud completa le devolvemos su ARV en 24 a 48 horas, sin costo.")]),
+         ]),
+    dict(slug="how-much-cash-to-flip-a-house", card=T("How much cash you need to flip a house", "Cuánto efectivo necesita para un flip"),
+         title=T("How Much Cash Do You Need to Flip a House? | ASAP Lending", "¿Cuánto Efectivo Necesita para un Flip? | ASAP Lending"),
+         desc=T("What you actually bring to a fix and flip with a hard money loan: the gap, points and fees at closing, monthly interest and the first phase of the rehab, with a worked example.", "Lo que realmente aporta a un fix &amp; flip con dinero privado: la diferencia, puntos y cargos al cierre, interés mensual y la primera etapa de la obra, con un ejemplo."),
+         h1=T("How much cash you need to flip a house", "Cuánto efectivo necesita para un flip"),
+         lead=T("A loan can cover most of a flip, but not all of it. These are the four places your own money goes, with the numbers from our published pricing.", "Un préstamo puede cubrir la mayor parte de un flip, pero no todo. Estos son los cuatro lugares donde va su propio dinero, con los números de nuestro precio publicado."),
+         secs=[
+             (T("1. The gap", "1. La diferencia"),
+              [T("The loan goes up to 65% of the after repair value. If the purchase price plus the rehab budget is more than that, you pay the difference at closing. Buy at $140,000 with a $50,000 rehab and a $250,000 ARV: the loan tops out at $162,500, so the gap is $27,500.", "El préstamo llega hasta 65% del valor después de reparar. Si el precio de compra más el presupuesto de obra supera eso, usted paga la diferencia al cierre. Compre en $140,000 con $50,000 de obra y un ARV de $250,000: el préstamo llega a $162,500, así que la diferencia es de $27,500."),
+               T("The loan also advances up to 90% of the as-is value toward the purchase, so a house bought at or above its current value leaves a gap as well.", "El préstamo también adelanta hasta 90% del valor actual para la compra, así que una casa comprada a su valor actual o por encima también deja una diferencia.")]),
+             (T("2. Points and fees at closing", "2. Puntos y cargos al cierre"),
+              [T("ASAP's broker fee is 2.5 points of the purchase price on your first loan, 1.5 on your second and 1 from the third on. The lender admin fee is $750. If you choose the 11% option you also pay 4 lender points on the loan amount; the 18% option has none.", "El honorario de ASAP es de 2.5 puntos del precio de compra en su primer préstamo, 1.5 en el segundo y 1 desde el tercero. El cargo administrativo del prestamista es de $750. Si elige la opción de 11% también paga 4 puntos del prestamista sobre el monto del préstamo; la opción de 18% no tiene."),
+               T("Title, closing and insurance costs are set by the title company and your insurer and are on top of these.", "Los costos de título, cierre y seguro los fijan la compañía de título y su aseguradora, y son adicionales.")]),
+             (T("3. Monthly interest", "3. Interés mensual"),
+              [T("The loan is interest only. On a $150,000 loan that is about $2,250 a month at 18%, or about $1,375 a month at 11%. Plan for every month of the project, plus taxes, insurance and utilities on the house.", "El préstamo es de solo intereses. En un préstamo de $150,000 son unos $2,250 al mes al 18%, o unos $1,375 al mes al 11%. Planee cada mes del proyecto, más impuestos, seguro y servicios de la casa.")]),
+             (T("4. The first phase of the rehab", "4. La primera etapa de la obra"),
+              [T("Rehab money is released in draws after each phase is finished and inspected. You need enough cash to start the first phase and to cover any work that runs over the budget.", "El dinero de obra se libera por desembolsos después de terminar e inspeccionar cada etapa. Usted necesita efectivo suficiente para arrancar la primera etapa y para cubrir cualquier trabajo que exceda el presupuesto.")]),
+             (T("A worked example", "Un ejemplo"),
+              [T("Purchase $100,000, rehab $50,000, ARV $300,000, as-is value $125,000, first loan with ASAP. The loan covers the full $150,000. At closing on the 18% option you bring the $2,500 broker fee and the $750 admin fee, $3,250 before title and insurance. On the 11% option add $6,000 in lender points, for $9,250.", "Compra $100,000, obra $50,000, ARV $300,000, valor actual $125,000, primer préstamo con ASAP. El préstamo cubre los $150,000 completos. Al cierre con la opción de 18% usted aporta el honorario de $2,500 y el cargo administrativo de $750: $3,250 antes de título y seguro. Con la opción de 11% sume $6,000 en puntos del prestamista, para $9,250."),
+               T("These figures are an illustration, not a quote or a commitment to lend. Put your own deal in the calculator to see your numbers.", "Estas cifras son ilustrativas, no una cotización ni un compromiso de préstamo. Ponga su proyecto en la calculadora para ver sus números.")]),
+         ]),
+    dict(slug="70-percent-rule", card=T("The 70% rule for flipping houses", "La regla del 70% para flips"),
+         title=T("The 70% Rule in House Flipping, With Examples | ASAP Lending", "La Regla del 70% para Flips, con Ejemplos | ASAP Lending"),
+         desc=T("The 70% rule explained: how to work back from after repair value to the most you should pay for a flip, where the rule falls short and how it fits a 65% of ARV loan.", "La regla del 70% explicada: cómo partir del valor después de reparar para saber lo máximo que debe pagar por un flip, dónde falla la regla y cómo encaja con un préstamo de 65% del ARV."),
+         h1=T("The 70% rule for flipping houses", "La regla del 70% para flips"),
+         lead=T("The 70% rule is a quick way to find the most you should pay for a house you plan to renovate and sell. It takes ten seconds and keeps you from overpaying.", "La regla del 70% es una forma rápida de saber lo máximo que debe pagar por una casa que piensa remodelar y vender. Toma diez segundos y evita que pague de más."),
+         secs=[
+             (T("The formula", "La fórmula"),
+              [T("Maximum offer = after repair value × 70% − repair costs. If the house will be worth $250,000 fixed up and needs $50,000 of work, the most you should pay is $250,000 × 0.70 − $50,000 = $125,000.", "Oferta máxima = valor después de reparar × 70% − costo de reparaciones. Si la casa valdrá $250,000 arreglada y necesita $50,000 de obra, lo máximo que debe pagar es $250,000 × 0.70 − $50,000 = $125,000.")]),
+             (T("What the other 30% pays for", "Qué paga el otro 30%"),
+              [T("The 30% you leave out is not all profit. It has to cover the cost of the money, closing costs when you buy, taxes, insurance and utilities while you hold the house, the selling costs when you sell, and then your profit.", "El 30% que deja fuera no es todo ganancia. Tiene que cubrir el costo del dinero, los costos de cierre al comprar, impuestos, seguro y servicios mientras tiene la casa, los costos de venta al vender, y después su ganancia.")]),
+             (T("Where the rule falls short", "Dónde falla la regla"),
+              [T("It is a rule of thumb. On a low-priced house the fixed costs take a bigger share, so many investors use a lower percentage. In a competitive area buyers sometimes go above 70% and accept a thinner margin. And the rule is only as good as the two numbers you feed it: an inflated ARV or a light repair estimate makes any offer look safe.", "Es una regla general. En una casa de precio bajo los costos fijos pesan más, así que muchos inversionistas usan un porcentaje menor. En una zona competida los compradores a veces pasan del 70% y aceptan un margen más delgado. Y la regla vale tanto como los dos números que usted le da: un ARV inflado o un presupuesto corto hacen que cualquier oferta parezca segura.")]),
+             (T("How it fits the loan", "Cómo encaja con el préstamo"),
+              [T("ASAP's fix and flip loan goes up to 65% of ARV. A deal bought by the 70% rule has purchase plus repairs equal to 70% of ARV, so the loan can cover most of it and you bring roughly the last 5% of ARV, plus points and fees. Buy below the rule and the loan can cover all of the purchase and the rehab.", "El préstamo fix &amp; flip de ASAP llega hasta 65% del ARV. Un proyecto comprado con la regla del 70% tiene compra más reparaciones igual a 70% del ARV, así que el préstamo puede cubrir la mayor parte y usted aporta más o menos el último 5% del ARV, más puntos y cargos. Compre por debajo de la regla y el préstamo puede cubrir toda la compra y la obra.")]),
+         ]),
+    dict(slug="hard-money-loan-requirements", card=T("What you need to get a hard money loan", "Qué necesita para un préstamo de dinero privado"),
+         title=T("Hard Money Loan Requirements: What to Send | ASAP Lending", "Requisitos de un Préstamo de Dinero Privado | ASAP Lending"),
+         desc=T("What a hard money lender asks for on a fix and flip: the contract, a scope of work with costs, your ARV and comps, entity documents, insurance and your exit.", "Lo que pide un prestamista de dinero privado en un fix &amp; flip: el contrato, un alcance de obra con costos, su ARV y comparables, documentos de la entidad, seguro y su salida."),
+         h1=T("What you need to get a hard money loan", "Qué necesita para un préstamo de dinero privado"),
+         lead=T("A hard money loan is approved on the deal, so the paperwork is about the property and the plan. This is the list, and why each item is on it.", "Un préstamo de dinero privado se aprueba por el proyecto, así que los documentos tratan de la propiedad y el plan. Esta es la lista, y por qué está cada cosa."),
+         secs=[
+             (T("The property and the price", "La propiedad y el precio"),
+              [T("Send the purchase contract, or the address and your offer price if you are not under contract yet. The loan is sized on the purchase price, the as-is value and the after repair value.", "Envíe el contrato de compra, o la dirección y su precio de oferta si aún no tiene contrato. El préstamo se calcula sobre el precio de compra, el valor actual y el valor después de reparar.")]),
+             (T("A scope of work with costs", "Un alcance de obra con costos"),
+              [T("List the work by line item with a cost for each. The scope sets your ARV, because the house is compared with homes finished to the same standard, and it becomes the schedule for your rehab draws.", "Enumere el trabajo por partidas con un costo para cada una. El alcance define su ARV, porque la casa se compara con otras terminadas al mismo nivel, y se convierte en el calendario de sus desembolsos de obra.")]),
+             (T("Your ARV and the comps behind it", "Su ARV y los comparables"),
+              [T("Tell us what you think the house will be worth and show the sales you based it on. We verify the ARV at no charge and return it in 24 to 48 hours after a complete submission.", "Díganos cuánto cree que valdrá la casa y muestre las ventas en que se basó. Verificamos el ARV sin costo y lo devolvemos en 24 a 48 horas después de una solicitud completa.")]),
+             (T("Entity documents and insurance", "Documentos de la entidad y seguro"),
+              [T("Loans are made to LLCs and other business entities, so have your articles, operating agreement and EIN ready. You will also need a builder's risk or hazard insurance policy on the property. Every principal of the borrowing entity personally guarantees the loan.", "Los préstamos se hacen a LLC y otras entidades de negocio, así que tenga listos su acta constitutiva, acuerdo operativo y EIN. También necesitará una póliza de riesgo de obra o de seguro de propiedad. Cada socio principal de la entidad garantiza personalmente el préstamo.")]),
+             (T("Your exit", "Su salida"),
+              [T("Say whether you will sell or refinance, and roughly when. The exit is how the loan gets repaid, so a deal without one is not ready to fund.", "Diga si va a vender o refinanciar, y más o menos cuándo. La salida es como se paga el préstamo, así que un proyecto sin salida no está listo para fondearse.")]),
+             (T("What is not on the list", "Lo que no está en la lista"),
+              [T("No W-2s and no tax returns. Applying does not pull your credit, and the application does not ask for a Social Security number. The loan is for investment property only, not a home you live in.", "Ni W-2 ni declaraciones de impuestos. Aplicar no consulta su crédito, y la solicitud no pide número de Seguro Social. El préstamo es solo para propiedades de inversión, no para la casa donde usted vive.")]),
+         ]),
+]
+
+
+def guides_cards(skip=None):
+    return "".join(
+        '<a class="card" href="%s.html" style="text-decoration:none;color:inherit"><span class="num">%s</span><h3>%s</h3><div class="more"><span class="tlink">%s →</span></div></a>'
+        % (g["slug"], T("GUIDE", "GUÍA"), g["card"], T("Read", "Leer")) for g in GUIDES if g["slug"] != skip)
+
+
+def guide_page(g):
+    def fn():
+        LD.append({"@context": "https://schema.org", "@type": "Article", "headline": strip(tr(g["h1"])), "description": strip(tr(g["desc"])),
+                   "datePublished": "2026-12-14", "inLanguage": LANG,
+                   "author": {"@type": "Organization", "name": "ASAP Lending", "url": BASE},
+                   "publisher": {"@type": "Organization", "name": "ASAP Lending", "logo": {"@type": "ImageObject", "url": BASE + "assets/icon-512.png"}},
+                   "mainEntityOfPage": BASE + ("" if LANG == "en" else "es/") + g["slug"] + ".html"})
+        body = "".join("<h2>%s</h2>%s" % (h, "".join("<p>%s</p>" % p for p in ps)) for h, ps in g["secs"])
+        return subhero('<a href="guides.html">' + T("Investor guides", "Guías") + "</a>", "", g["h1"], g["lead"],
+                       APPLY_BTN + '<a class="btn ghost" href="fix-and-flip.html#program-calculator">' + T("Run the numbers", "Haga los números") + "</a>") + """
+<section style="padding-top:8px"><div class="wrap"><div class="prose guide">""" + body + """
+  <p class="fine">""" + T("General information for real estate investors, not a quote or a commitment to lend. All financing is subject to underwriting, valuation and title review.", "Información general para inversionistas, no una cotización ni un compromiso de préstamo. Todo financiamiento está sujeto a evaluación, avalúo y revisión de título.") + """</p>
+</div></div></section>
+<section class="paper"><div class="wrap"><div class="shead"><span class="eyebrow">""" + T("Keep reading", "Siga leyendo") + "</span><h2>" + T("More investor guides", "Más guías para inversionistas") + '</h2></div><div class="grid g4 areas">' + guides_cards(g["slug"]) + "</div></div></section>" + band()
+    return fn
+
+
+def p_guides():
+    return subhero(T("Investor guides", "Guías"), "", T("Investor guides: how flip loans really work", "Guías para inversionistas: cómo funcionan los préstamos de flip"),
+                   T("Plain answers to the questions investors ask us most, written from our own published terms.", "Respuestas claras a las preguntas que más nos hacen los inversionistas, escritas con nuestros propios términos publicados."),
+                   APPLY_BTN + CALC_BTN) + '\n<section><div class="wrap"><div class="grid g4 areas">' + guides_cards() + "</div></div></section>" + areas_block() + band()
+
+
+PAGES.append(("guides", p_guides, T("Fix and Flip Loan Guides for Investors | ASAP Lending", "Guías de Préstamos Fix &amp; Flip | ASAP Lending"),
+              T("Guides for real estate investors: how rehab draws work, hard money vs. a bank loan, what ARV is, how much cash a flip takes, the 70% rule and what a lender asks for.", "Guías para inversionistas: desembolsos de obra, dinero privado o banco, qué es el ARV, cuánto efectivo requiere un flip, la regla del 70% y qué pide un prestamista.")))
+CRUMB["guides"] = "Investor Guides"
+for _g in GUIDES:
+    PAGES.append((_g["slug"], guide_page(_g), _g["title"], _g["desc"]))
+    CRUMB[_g["slug"]] = strip(_g["h1"].split("||")[0].replace("[[", ""))
 
 
 ORG = {"@context": "https://schema.org", "@type": "FinancialService", "name": "ASAP Lending", "url": BASE,
