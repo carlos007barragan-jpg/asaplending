@@ -748,10 +748,10 @@ def p_about():
 
 def p_apply():
     return subhero("[[Apply||Aplicar]]", "", "[[Loan application||Solicitud de préstamo]]",
-                   "[[About five minutes. Applying does not pull your credit, and this form does not ask for a Social Security number.||Unos cinco minutos. Aplicar no consulta su crédito, y este formulario no pide número de Seguro Social.]]") + """
+                   "[[About ten minutes. It asks everything a lender needs up front, so we can submit your deal without coming back to you. Applying does not pull your credit, and this form does not ask for a Social Security number.||Unos diez minutos. Pide todo lo que el prestamista necesita desde el inicio, para enviar su proyecto sin volver a preguntarle. Aplicar no consulta su crédito, y este formulario no pide número de Seguro Social.]]") + """
 <section style="padding-top:8px"><div class="wrap split">
   <div class="fcard">
-    <div class="wiz-prog" aria-hidden="true"><div>1 · [[Loan||Préstamo]]</div><div>2 · [[Property||Propiedad]]</div><div>3 · [[You||Usted]]</div><div>4 · [[Review||Revisar]]</div></div>
+    <div class="wiz-prog wiz6" aria-hidden="true"><div>1 · [[Loan||Préstamo]]</div><div>2 · [[Property||Propiedad]]</div><div>3 · [[Numbers||Números]]</div><div>4 · [[Company||Empresa]]</div><div>5 · [[You||Usted]]</div><div>6 · [[Review||Revisar]]</div></div>
     <form id="apply-form">
       <fieldset>
         <legend>[[What do you need funded?||¿Qué necesita financiar?]]</legend>
@@ -761,46 +761,111 @@ def p_apply():
           <label class="choice"><input type="radio" name="loan_type" value="Transactional" data-label="[[Loan type||Tipo de préstamo]]"><span>[[Transactional||Transaccional]]<small>[[Double close||Cierre doble]]</small></span></label>
         </div>
         <div class="row">
+          <label for="ap-purpose">[[Is this a purchase or a refinance?||¿Es compra o refinanciamiento?]]<select id="ap-purpose" name="purpose" data-label="[[Purpose||Propósito]]"><option>[[Purchase||Compra]]</option><option>[[Refinance||Refinanciamiento]]</option></select></label>
           <label for="ap-state">[[Property state||Estado de la propiedad]]<select id="ap-state" name="state" data-label="[[State||Estado]]" required><option value="">[[Choose||Elija]]</option>%(states)s</select></label>
+        </div>
+        <div class="row">
           <label for="ap-stage">[[Where is the deal?||¿En qué va el proyecto?]]<select id="ap-stage" name="stage" data-label="[[Stage||Etapa]]">
             <option>[[Under contract||Bajo contrato]]</option><option>[[Making an offer||Haciendo oferta]]</option><option>[[I own it already||Ya es mía]]</option><option>[[Still looking||Todavía buscando]]</option></select></label>
+          <label for="ap-escrow">[[Is the property in escrow?||¿La propiedad está en escrow?]]<select id="ap-escrow" name="in_escrow" data-label="[[In escrow||En escrow]]"><option>[[No||No]]</option><option>[[Yes||Sí]]</option></select></label>
         </div>
         <div class="wiz-nav"><span></span><button class="btn arrow" type="button" data-next>[[Continue||Continuar]]</button></div>
       </fieldset>
       <fieldset>
-        <legend>[[The property and the numbers||La propiedad y los números]]</legend>
-        <label for="ap-addr">[[Property address||Dirección de la propiedad]]<input id="ap-addr" name="address" data-label="[[Address||Dirección]]" autocomplete="off" required></label>
+        <legend>[[The property||La propiedad]]</legend>
+        <label for="ap-addr">[[Property address||Dirección de la propiedad]]<input id="ap-addr" name="address" data-label="[[Address||Dirección]]" autocomplete="off" placeholder="[[Street, city, ZIP||Calle, ciudad, código postal]]" required></label>
+        <div class="row">
+          <label for="ap-ptype">[[Property type||Tipo de propiedad]]<select id="ap-ptype" name="property_type" data-label="[[Property type||Tipo de propiedad]]"><option>[[Detached||Independiente]]</option><option>[[Semi-detached||Adosada]]</option><option>[[Row or townhouse||Casa en hilera]]</option><option>[[Apartment||Apartamento]]</option><option>[[Condo||Condominio]]</option></select></label>
+          <label for="ap-pdesc">[[Units||Unidades]]<select id="ap-pdesc" name="property_desc" data-label="[[Description||Descripción]]"><option>[[Single family||Unifamiliar]]</option><option>[[Duplex||Dúplex]]</option><option>[[Triplex||Tríplex]]</option><option>[[Fourplex||Cuádruplex]]</option><option>[[Modular||Modular]]</option></select></label>
+        </div>
+        <div class="row">
+          <label for="ap-beds">[[Bedrooms||Recámaras]]<input id="ap-beds" name="beds" data-label="[[Bedrooms||Recámaras]]" inputmode="decimal"></label>
+          <label for="ap-baths">[[Bathrooms||Baños]]<input id="ap-baths" name="baths" data-label="[[Bathrooms||Baños]]" inputmode="decimal"></label>
+        </div>
+        <div class="row">
+          <label for="ap-sqft">[[Square footage||Pies cuadrados]]<input id="ap-sqft" name="sqft" data-label="[[Square footage||Pies cuadrados]]" inputmode="numeric"></label>
+          <label for="ap-bsmt">[[Basement (sq ft)||Sótano (pies²)]] <span class="opt">([[optional||opcional]])</span><input id="ap-bsmt" name="basement_sqft" data-label="[[Basement sq ft||Sótano pies²]]" inputmode="numeric"></label>
+        </div>
+        <div class="row">
+          <label for="ap-lot">[[Lot size||Tamaño del lote]]<input id="ap-lot" name="lot_size" data-label="[[Lot size||Lote]]" placeholder="[[e.g. 0.25 acres||ej. 0.25 acres]]"></label>
+          <label for="ap-year">[[Year built||Año de construcción]]<input id="ap-year" name="year_built" data-label="[[Year built||Año]]" inputmode="numeric" maxlength="4"></label>
+        </div>
+        <label for="ap-cond">[[Current condition of the property||Condición actual de la propiedad]]<textarea id="ap-cond" name="condition" data-label="[[Current condition||Condición actual]]" rows="2"></textarea></label>
+        <label for="ap-vadd">[[Value add||Valor agregado]] <span class="opt">([[adding a bedroom, bathroom, basement, garage?||¿agrega recámara, baño, sótano, garaje?]])</span><textarea id="ap-vadd" name="value_add" data-label="[[Value add||Valor agregado]]" rows="2"></textarea></label>
+        <div class="wiz-nav"><button class="btn ghost" type="button" data-back>[[Back||Atrás]]</button><button class="btn arrow" type="button" data-next>[[Continue||Continuar]]</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>[[The numbers and the plan||Los números y el plan]]</legend>
         <div class="row">
           <label for="ap-buy">[[Purchase price ($)||Precio de compra ($)]]<input id="ap-buy" name="purchase_price" data-label="[[Purchase price||Precio de compra]]" inputmode="numeric" required></label>
           <label for="ap-rehab">[[Rehab or build budget ($)||Presupuesto de obra ($)]]<input id="ap-rehab" name="rehab_budget" data-label="[[Rehab budget||Presupuesto de obra]]" inputmode="numeric"></label>
         </div>
         <div class="row">
           <label for="ap-arv">[[After-repair value ($)||Valor después de reparaciones ($)]]<input id="ap-arv" name="arv" data-label="ARV" inputmode="numeric"></label>
-          <label for="ap-rent">[[Monthly rent, if a rental ($)||Renta mensual, si es renta ($)]] <input id="ap-rent" name="rent" data-label="[[Monthly rent||Renta mensual]]" inputmode="numeric"></label>
+          <label for="ap-asis">[[As-is value today ($)||Valor actual, como está ($)]]<input id="ap-asis" name="as_is_value" data-label="[[As-is value||Valor actual]]" inputmode="numeric"></label>
         </div>
         <div class="row">
           <label for="ap-close">[[Target closing date||Fecha de cierre deseada]]<input id="ap-close" name="closing_date" data-label="[[Closing date||Fecha de cierre]]" type="date"></label>
           <label for="ap-exit">[[Exit plan||Plan de salida]]<select id="ap-exit" name="exit" data-label="[[Exit||Salida]]"><option>[[Sell||Vender]]</option><option>[[Refinance and hold||Refinanciar y conservar]]</option><option>[[Not sure yet||Aún no sé]]</option></select></label>
         </div>
+        <div class="row">
+          <label for="ap-rent">[[Monthly rent, if a rental ($)||Renta mensual, si es renta ($)]] <span class="opt">([[optional||opcional]])</span><input id="ap-rent" name="rent" data-label="[[Monthly rent||Renta mensual]]" inputmode="numeric"></label>
+          <label for="ap-cash">[[Cash available for this deal ($)||Efectivo disponible para este proyecto ($)]] <span class="opt">([[optional||opcional]])</span><input id="ap-cash" name="cash_available" data-label="[[Cash available||Efectivo disponible]]" inputmode="numeric"></label>
+        </div>
+        <label for="ap-scope">[[Scope of work for the rehab||Alcance de la obra]]<textarea id="ap-scope" name="scope_of_work" data-label="[[Scope of work||Alcance de obra]]" rows="3" placeholder="[[Roof, kitchen, baths, flooring, paint...||Techo, cocina, baños, pisos, pintura...]]"></textarea></label>
         <div class="wiz-nav"><button class="btn ghost" type="button" data-back>[[Back||Atrás]]</button><button class="btn arrow" type="button" data-next>[[Continue||Continuar]]</button></div>
       </fieldset>
       <fieldset>
-        <legend>[[You and your company||Usted y su empresa]]</legend>
+        <legend>[[Your company||Su empresa]]</legend>
         <div class="row">
-          <label for="ap-name">[[Full name||Nombre completo]]<input id="ap-name" name="name" autocomplete="name" data-label="[[Name||Nombre]]" required></label>
+          <label for="ap-corp">[[Are you borrowing through a company?||¿Pide el préstamo a través de una empresa?]]<select id="ap-corp" name="corporate_borrower" data-label="[[Company borrower||Empresa]]"><option>[[Yes||Sí]]</option><option>[[No, not yet||No, todavía no]]</option></select></label>
+          <label for="ap-etype">[[Company type||Tipo de empresa]]<select id="ap-etype" name="entity_type" data-label="[[Entity type||Tipo de entidad]]"><option value="">[[Choose||Elija]]</option><option>LLC - Member Managed</option><option>LLC - Manager Managed</option><option>Corporation</option><option>Inc</option><option>General Partnership</option><option>Limited Partnership</option><option>Trust</option></select></label>
+        </div>
+        <label for="ap-ent">[[Legal name of the LLC or company||Nombre legal de la LLC o empresa]]<input id="ap-ent" name="entity" data-label="[[Entity||Entidad]]" autocomplete="organization"></label>
+        <label for="ap-eaddr">[[Company address||Dirección de la empresa]]<input id="ap-eaddr" name="entity_address" data-label="[[Company address||Dirección de la empresa]]" placeholder="[[Street, city, state, ZIP||Calle, ciudad, estado, código postal]]"></label>
+        <div class="row">
+          <label for="ap-ephone">[[Company phone||Teléfono de la empresa]] <span class="opt">([[optional||opcional]])</span><input id="ap-ephone" name="entity_phone" type="tel" data-label="[[Company phone||Teléfono de la empresa]]"></label>
+          <label for="ap-eemail">[[Company email||Correo de la empresa]] <span class="opt">([[optional||opcional]])</span><input id="ap-eemail" name="entity_email" type="email" data-label="[[Company email||Correo de la empresa]]"></label>
+        </div>
+        <div class="wiz-nav"><button class="btn ghost" type="button" data-back>[[Back||Atrás]]</button><button class="btn arrow" type="button" data-next>[[Continue||Continuar]]</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>[[You, and anyone signing with you||Usted y quien firme con usted]]</legend>
+        <div class="row">
+          <label for="ap-name">[[Full legal name||Nombre legal completo]]<input id="ap-name" name="name" autocomplete="name" data-label="[[Name||Nombre]]" required></label>
+          <label for="ap-dob">[[Date of birth||Fecha de nacimiento]]<input id="ap-dob" name="dob" type="date" autocomplete="bday" data-label="[[Date of birth||Fecha de nacimiento]]"></label>
+        </div>
+        <div class="row">
           <label for="ap-phone">[[Cell phone||Celular]]<input id="ap-phone" name="phone" type="tel" autocomplete="tel" data-label="[[Phone||Teléfono]]" required></label>
+          <label for="ap-email">[[Email||Correo electrónico]]<input id="ap-email" name="email" type="email" autocomplete="email" data-label="Email" required></label>
         </div>
-        <label for="ap-email">[[Email||Correo electrónico]]<input id="ap-email" name="email" type="email" autocomplete="email" data-label="Email" required></label>
+        <label for="ap-home">[[Home address||Dirección de su casa]]<input id="ap-home" name="home_address" autocomplete="street-address" data-label="[[Home address||Dirección de casa]]" placeholder="[[Street, city, state, ZIP||Calle, ciudad, estado, código postal]]"></label>
         <div class="row">
-          <label for="ap-ent">[[LLC or entity name||Nombre de la LLC o entidad]] <span class="opt">([[optional||opcional]])</span><input id="ap-ent" name="entity" data-label="[[Entity||Entidad]]" autocomplete="organization"></label>
-          <label for="ap-exp">[[Deals completed, last 2 years||Proyectos terminados, últimos 2 años]]<select id="ap-exp" name="experience" data-label="[[Experience||Experiencia]]"><option>[[This is my first||Este es el primero]]</option><option>1–2</option><option>3–5</option><option>6–10</option><option>[[More than 10||Más de 10]]</option></select></label>
+          <label for="ap-marital">[[Marital status||Estado civil]]<select id="ap-marital" name="marital_status" data-label="[[Marital status||Estado civil]]"><option value="">[[Choose||Elija]]</option><option>[[Single||Soltero(a)]]</option><option>[[Married||Casado(a)]]</option><option>[[Widowed||Viudo(a)]]</option><option>[[Divorced||Divorciado(a)]]</option><option>[[Separated||Separado(a)]]</option></select></label>
+          <label for="ap-credit">[[Estimated credit score||Puntaje de crédito estimado]]<input id="ap-credit" name="credit_score" data-label="[[Estimated credit score||Crédito estimado]]" inputmode="numeric" maxlength="3" placeholder="[[Your best guess||Su mejor estimado]]"></label>
         </div>
         <div class="row">
-          <label for="ap-cash">[[Cash available for this deal ($)||Efectivo disponible para este proyecto ($)]] <span class="opt">([[optional||opcional]])</span><input id="ap-cash" name="cash_available" data-label="[[Cash available||Efectivo disponible]]" inputmode="numeric"></label>
+          <label for="ap-exp">[[Similar projects you have done||Proyectos similares que ha hecho]]<select id="ap-exp" name="experience" data-label="[[Track record||Experiencia]]"><option>[[0 - this is my first||0 - este es el primero]]</option><option>[[1-5 properties||1-5 propiedades]]</option><option>[[6-10 properties||6-10 propiedades]]</option><option>[[More than 10 properties||Más de 10 propiedades]]</option></select></label>
+          <label for="ap-loans">[[Loans you have closed with ASAP||Préstamos que ha cerrado con ASAP]]<select id="ap-loans" name="asap_loans" data-label="[[Loans with ASAP||Préstamos con ASAP]]"><option>[[None yet||Ninguno todavía]]</option><option>[[One||Uno]]</option><option>[[Two or more||Dos o más]]</option></select></label>
+        </div>
+        <p class="fine" style="margin:18px 0 8px"><b>[[Second person on the loan||Segunda persona en el préstamo]]</b> · [[a partner, spouse or co-owner who will also sign. Leave blank if it is only you.||socio, cónyuge o copropietario que también firmará. Déjelo en blanco si solo es usted.]]</p>
+        <div class="row">
+          <label for="ap-g2name">[[Full legal name||Nombre legal completo]]<input id="ap-g2name" name="g2_name" data-label="[[Second signer||Segundo firmante]]"></label>
+          <label for="ap-g2dob">[[Date of birth||Fecha de nacimiento]]<input id="ap-g2dob" name="g2_dob" type="date" data-label="[[Second signer date of birth||Nacimiento del segundo firmante]]"></label>
+        </div>
+        <div class="row">
+          <label for="ap-g2phone">[[Cell phone||Celular]]<input id="ap-g2phone" name="g2_phone" type="tel" data-label="[[Second signer phone||Teléfono del segundo firmante]]"></label>
+          <label for="ap-g2email">[[Email||Correo electrónico]]<input id="ap-g2email" name="g2_email" type="email" data-label="[[Second signer email||Correo del segundo firmante]]"></label>
+        </div>
+        <div class="row">
+          <label for="ap-g2marital">[[Marital status||Estado civil]]<select id="ap-g2marital" name="g2_marital_status" data-label="[[Second signer marital status||Estado civil del segundo firmante]]"><option value="">[[Choose||Elija]]</option><option>[[Single||Soltero(a)]]</option><option>[[Married||Casado(a)]]</option><option>[[Widowed||Viudo(a)]]</option><option>[[Divorced||Divorciado(a)]]</option><option>[[Separated||Separado(a)]]</option></select></label>
+          <label for="ap-g2credit">[[Estimated credit score||Puntaje de crédito estimado]]<input id="ap-g2credit" name="g2_credit_score" data-label="[[Second signer credit score||Crédito del segundo firmante]]" inputmode="numeric" maxlength="3"></label>
+        </div>
+        <label for="ap-g2home">[[Home address, if different||Dirección de casa, si es distinta]]<input id="ap-g2home" name="g2_home_address" data-label="[[Second signer home address||Dirección del segundo firmante]]"></label>
+        <div class="row">
           <label for="ap-ref">[[Who referred you?||¿Quién lo refirió?]] <span class="opt">([[optional||opcional]])</span><input id="ap-ref" name="referred_by" data-label="[[Referred by||Referido por]]"></label>
+          <label for="ap-notes">[[Anything else we should know||Algo más que debamos saber]] <span class="opt">([[optional||opcional]])</span><input id="ap-notes" name="notes" data-label="[[Notes||Notas]]"></label>
         </div>
-        <label for="ap-loans">[[Loans you have closed with ASAP||Préstamos que ha cerrado con ASAP]]<select id="ap-loans" name="asap_loans" data-label="[[Loans with ASAP||Préstamos con ASAP]]"><option>[[None yet||Ninguno todavía]]</option><option>[[One||Uno]]</option><option>[[Two or more||Dos o más]]</option></select></label>
-        <label for="ap-notes">[[Describe the property and the situation||Describa la propiedad y la situación]] <span class="opt">([[optional||opcional]])</span><textarea id="ap-notes" name="notes" data-label="[[Notes||Notas]]" rows="3"></textarea></label>
         <div class="wiz-nav"><button class="btn ghost" type="button" data-back>[[Back||Atrás]]</button><button class="btn arrow" type="button" data-next>[[Review||Revisar]]</button></div>
       </fieldset>
       <fieldset>
@@ -857,7 +922,7 @@ def p_privacy():
     return subhero("[[Privacy||Privacidad]]", "", "[[Privacy policy||Política de privacidad]]", "[[What we collect when you contact ASAP Lending and how we use it.||Qué recopilamos cuando usted contacta a ASAP Lending y cómo lo usamos.]]") + """
 <section style="padding-top:8px"><div class="wrap"><div class="prose">
   <h2>[[What we collect||Qué recopilamos]]</h2>
-  <p>[[When you send a form or an application we collect what you enter: your name, phone number, email, and the details of the property and project you describe.||Cuando usted envía un formulario o una solicitud recopilamos lo que escribe: su nombre, teléfono, correo y los datos de la propiedad y el proyecto que describe.]]</p>
+  <p>[[When you send a form or an application we collect what you enter: your name, phone number, email, the details of the property and project you describe, and, on the loan application, your date of birth, home address, marital status, estimated credit score and company details, plus the same for a second person signing with you.||Cuando usted envía un formulario o una solicitud recopilamos lo que escribe: su nombre, teléfono, correo, los datos de la propiedad y el proyecto que describe y, en la solicitud de préstamo, su fecha de nacimiento, dirección, estado civil, puntaje de crédito estimado y datos de su empresa, además de los mismos datos de una segunda persona que firme con usted.]]</p>
   <h2>[[How we use it||Cómo lo usamos]]</h2>
   <p>[[We use it to review your request, contact you about it and, if you move forward, arrange your financing. We do not sell your personal information.||Lo usamos para revisar su solicitud, contactarlo al respecto y, si usted avanza, gestionar su financiamiento. No vendemos su información personal.]]</p>
   <h2>[[Calls and text messages||Llamadas y mensajes de texto]]</h2>
@@ -1054,6 +1119,12 @@ def city_page(c):
                "Envíe la dirección, su precio de compra, un alcance de obra con costos y su ARV. Con una solicitud completa le devolvemos su ARV en 24 a 48 horas, sin costo.")),
             (T("Can I close in my LLC?", "¿Puedo cerrar con mi LLC?"),
              T("Yes. Loans are made to LLCs and other business entities.", "Sí. Los préstamos se hacen a LLC y otras entidades de negocio.")),
+            (T("Is ASAP Lending a hard money lender in %s?" % full, "¿ASAP Lending es un prestamista de dinero privado en %s?" % full),
+             T("ASAP Lending is an independent broker based in Kansas City. We arrange hard money loans in %s through the lenders we work with, and the lender makes the lending decision and funds the loan. You deal with us from the first call to closing, and our broker fee is published with the rest of the costs." % full,
+               "ASAP Lending es un bróker independiente con sede en Kansas City. Gestionamos préstamos de dinero privado en %s con los prestamistas con los que trabajamos, y el prestamista toma la decisión y fondea el préstamo. Usted trata con nosotros desde la primera llamada hasta el cierre, y nuestro honorario se publica junto con los demás costos." % full)),
+            (T("Do you offer home mortgages or personal loans?", "¿Ofrecen hipotecas para vivienda o préstamos personales?"),
+             T("No. Every loan we arrange is a business-purpose loan on investment property the borrower will not live in. If you are buying a home to live in, a mortgage lender or bank is the right place to start.",
+               "No. Todos los préstamos que gestionamos son con fines comerciales sobre propiedad de inversión en la que el prestatario no va a vivir. Si compra una casa para vivir en ella, lo indicado es un banco o prestamista hipotecario.")),
         ])
         LD.append({"@context": "https://schema.org", "@type": "Service", "serviceType": "Hard money and fix and flip loans",
                    "name": "Hard money loans in " + full, "provider": {"@type": "FinancialService", "name": "ASAP Lending", "url": BASE, "telephone": PHONE_T},
@@ -1075,9 +1146,9 @@ def city_page(c):
         table = "".join("<tr><th>%s</th><td>%s</td></tr>" % r for r in rows)
         proj = ('<figcaption>%s</figcaption>' % c["project"]) if c.get("project") else ""
         return subhero(T("Hard money loans", "Dinero privado") + " · " + full, c["key"],
-                       T("Hard money loans in %s" % full, "Préstamos de dinero privado en %s" % full),
-                       T("Fix and flip loans for investors buying in %s: up to 65%% of ARV and up to 100%% of the rehab budget, with the rates and fees published." % full,
-                         "Préstamos fix &amp; flip para inversionistas que compran en %s: hasta 65%% del ARV y hasta 100%% del presupuesto de obra, con tasas y cargos publicados." % full).replace("%%", "%"),
+                       T("Hard money loans in %s for real estate investors" % full, "Préstamos de dinero privado en %s para inversionistas" % full),
+                       T("Fix and flip financing for investors buying in %s, arranged through our hard money lending partners: up to 65%% of ARV and up to 100%% of the rehab budget, with the rates and fees published. Investment property only." % full,
+                         "Financiamiento fix &amp; flip para inversionistas que compran en %s, gestionado con nuestros prestamistas de dinero privado: hasta 65%% del ARV y hasta 100%% del presupuesto de obra, con tasas y cargos publicados. Solo propiedad de inversión." % full).replace("%%", "%"),
                        APPLY_BTN + '<a class="btn ghost" href="fix-and-flip.html#program-calculator">' + T("Run the numbers", "Haga los números") + "</a>") + """
 <section><div class="wrap split even">
   <div>
@@ -1129,9 +1200,9 @@ def city_page(c):
 for _c in CITIES:
     _full = _c.get("short", _c["name"] + ", " + _c["st"])
     PAGES.append((_c["slug"], city_page(_c),
-                  T("Hard Money Loans %s | ASAP Lending" % _full.replace(",", ""), "Dinero Privado en %s | ASAP Lending" % _full.replace(",", "")),
-                  T("Hard money fix and flip loans in %s: up to 65%% of ARV and 100%% of rehab, 18%% with 0 points or 11%% with 4. Published fees and a worked example." % _full,
-                    "Préstamos fix &amp; flip de dinero privado en %s: hasta 65%% del ARV y 100%% de la obra, 18%% con 0 puntos u 11%% con 4. Cargos publicados y un ejemplo." % _full).replace("%%", "%")))
+                  T("Hard Money Loans %s for Investors | ASAP Lending" % _full.replace(",", ""), "Dinero Privado en %s para Inversionistas | ASAP Lending" % _full.replace(",", "")),
+                  T("Looking for a hard money lender in %s? ASAP Lending arranges fix and flip loans for investors: up to 65%% of ARV, 100%% of rehab, published rates and fees." % _full,
+                    "¿Busca un prestamista de dinero privado en %s? ASAP Lending gestiona préstamos fix &amp; flip para inversionistas: hasta 65%% del ARV, 100%% de la obra, tasas y cargos publicados." % _full).replace("%%", "%")))
     CRUMB[_c["slug"]] = "Hard Money Loans " + _full
 
 

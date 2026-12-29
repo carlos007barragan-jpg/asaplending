@@ -46,12 +46,12 @@
 <section class="hero sub-hero"><div class="wrap">
   <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><span>Aplicar</span></div>
   <h1>Solicitud de préstamo</h1>
-  <p class="lead">Unos cinco minutos. Aplicar no consulta su crédito, y este formulario no pide número de Seguro Social.</p>
+  <p class="lead">Unos diez minutos. Pide todo lo que el prestamista necesita desde el inicio, para enviar su proyecto sin volver a preguntarle. Aplicar no consulta su crédito, y este formulario no pide número de Seguro Social.</p>
   
 </div></section>
 <section style="padding-top:8px"><div class="wrap split">
   <div class="fcard">
-    <div class="wiz-prog" aria-hidden="true"><div>1 · Préstamo</div><div>2 · Propiedad</div><div>3 · Usted</div><div>4 · Revisar</div></div>
+    <div class="wiz-prog wiz6" aria-hidden="true"><div>1 · Préstamo</div><div>2 · Propiedad</div><div>3 · Números</div><div>4 · Empresa</div><div>5 · Usted</div><div>6 · Revisar</div></div>
     <form id="apply-form">
       <fieldset>
         <legend>¿Qué necesita financiar?</legend>
@@ -61,46 +61,111 @@
           <label class="choice"><input type="radio" name="loan_type" value="Transactional" data-label="Tipo de préstamo"><span>Transaccional<small>Cierre doble</small></span></label>
         </div>
         <div class="row">
+          <label for="ap-purpose">¿Es compra o refinanciamiento?<select id="ap-purpose" name="purpose" data-label="Propósito"><option>Compra</option><option>Refinanciamiento</option></select></label>
           <label for="ap-state">Estado de la propiedad<select id="ap-state" name="state" data-label="Estado" required><option value="">Elija</option><option value="MO">Missouri</option><option value="KS">Kansas</option><option value="FL">Florida</option><option value="TX">Texas</option><option value="AR">Arkansas</option><option value="NE">Nebraska</option></select></label>
+        </div>
+        <div class="row">
           <label for="ap-stage">¿En qué va el proyecto?<select id="ap-stage" name="stage" data-label="Etapa">
             <option>Bajo contrato</option><option>Haciendo oferta</option><option>Ya es mía</option><option>Todavía buscando</option></select></label>
+          <label for="ap-escrow">¿La propiedad está en escrow?<select id="ap-escrow" name="in_escrow" data-label="En escrow"><option>No</option><option>Sí</option></select></label>
         </div>
         <div class="wiz-nav"><span></span><button class="btn arrow" type="button" data-next>Continuar</button></div>
       </fieldset>
       <fieldset>
-        <legend>La propiedad y los números</legend>
-        <label for="ap-addr">Dirección de la propiedad<input id="ap-addr" name="address" data-label="Dirección" autocomplete="off" required></label>
+        <legend>La propiedad</legend>
+        <label for="ap-addr">Dirección de la propiedad<input id="ap-addr" name="address" data-label="Dirección" autocomplete="off" placeholder="Calle, ciudad, código postal" required></label>
+        <div class="row">
+          <label for="ap-ptype">Tipo de propiedad<select id="ap-ptype" name="property_type" data-label="Tipo de propiedad"><option>Independiente</option><option>Adosada</option><option>Casa en hilera</option><option>Apartamento</option><option>Condominio</option></select></label>
+          <label for="ap-pdesc">Unidades<select id="ap-pdesc" name="property_desc" data-label="Descripción"><option>Unifamiliar</option><option>Dúplex</option><option>Tríplex</option><option>Cuádruplex</option><option>Modular</option></select></label>
+        </div>
+        <div class="row">
+          <label for="ap-beds">Recámaras<input id="ap-beds" name="beds" data-label="Recámaras" inputmode="decimal"></label>
+          <label for="ap-baths">Baños<input id="ap-baths" name="baths" data-label="Baños" inputmode="decimal"></label>
+        </div>
+        <div class="row">
+          <label for="ap-sqft">Pies cuadrados<input id="ap-sqft" name="sqft" data-label="Pies cuadrados" inputmode="numeric"></label>
+          <label for="ap-bsmt">Sótano (pies²) <span class="opt">(opcional)</span><input id="ap-bsmt" name="basement_sqft" data-label="Sótano pies²" inputmode="numeric"></label>
+        </div>
+        <div class="row">
+          <label for="ap-lot">Tamaño del lote<input id="ap-lot" name="lot_size" data-label="Lote" placeholder="ej. 0.25 acres"></label>
+          <label for="ap-year">Año de construcción<input id="ap-year" name="year_built" data-label="Año" inputmode="numeric" maxlength="4"></label>
+        </div>
+        <label for="ap-cond">Condición actual de la propiedad<textarea id="ap-cond" name="condition" data-label="Condición actual" rows="2"></textarea></label>
+        <label for="ap-vadd">Valor agregado <span class="opt">(¿agrega recámara, baño, sótano, garaje?)</span><textarea id="ap-vadd" name="value_add" data-label="Valor agregado" rows="2"></textarea></label>
+        <div class="wiz-nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn arrow" type="button" data-next>Continuar</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>Los números y el plan</legend>
         <div class="row">
           <label for="ap-buy">Precio de compra ($)<input id="ap-buy" name="purchase_price" data-label="Precio de compra" inputmode="numeric" required></label>
           <label for="ap-rehab">Presupuesto de obra ($)<input id="ap-rehab" name="rehab_budget" data-label="Presupuesto de obra" inputmode="numeric"></label>
         </div>
         <div class="row">
           <label for="ap-arv">Valor después de reparaciones ($)<input id="ap-arv" name="arv" data-label="ARV" inputmode="numeric"></label>
-          <label for="ap-rent">Renta mensual, si es renta ($) <input id="ap-rent" name="rent" data-label="Renta mensual" inputmode="numeric"></label>
+          <label for="ap-asis">Valor actual, como está ($)<input id="ap-asis" name="as_is_value" data-label="Valor actual" inputmode="numeric"></label>
         </div>
         <div class="row">
           <label for="ap-close">Fecha de cierre deseada<input id="ap-close" name="closing_date" data-label="Fecha de cierre" type="date"></label>
           <label for="ap-exit">Plan de salida<select id="ap-exit" name="exit" data-label="Salida"><option>Vender</option><option>Refinanciar y conservar</option><option>Aún no sé</option></select></label>
         </div>
+        <div class="row">
+          <label for="ap-rent">Renta mensual, si es renta ($) <span class="opt">(opcional)</span><input id="ap-rent" name="rent" data-label="Renta mensual" inputmode="numeric"></label>
+          <label for="ap-cash">Efectivo disponible para este proyecto ($) <span class="opt">(opcional)</span><input id="ap-cash" name="cash_available" data-label="Efectivo disponible" inputmode="numeric"></label>
+        </div>
+        <label for="ap-scope">Alcance de la obra<textarea id="ap-scope" name="scope_of_work" data-label="Alcance de obra" rows="3" placeholder="Techo, cocina, baños, pisos, pintura..."></textarea></label>
         <div class="wiz-nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn arrow" type="button" data-next>Continuar</button></div>
       </fieldset>
       <fieldset>
-        <legend>Usted y su empresa</legend>
+        <legend>Su empresa</legend>
         <div class="row">
-          <label for="ap-name">Nombre completo<input id="ap-name" name="name" autocomplete="name" data-label="Nombre" required></label>
+          <label for="ap-corp">¿Pide el préstamo a través de una empresa?<select id="ap-corp" name="corporate_borrower" data-label="Empresa"><option>Sí</option><option>No, todavía no</option></select></label>
+          <label for="ap-etype">Tipo de empresa<select id="ap-etype" name="entity_type" data-label="Tipo de entidad"><option value="">Elija</option><option>LLC - Member Managed</option><option>LLC - Manager Managed</option><option>Corporation</option><option>Inc</option><option>General Partnership</option><option>Limited Partnership</option><option>Trust</option></select></label>
+        </div>
+        <label for="ap-ent">Nombre legal de la LLC o empresa<input id="ap-ent" name="entity" data-label="Entidad" autocomplete="organization"></label>
+        <label for="ap-eaddr">Dirección de la empresa<input id="ap-eaddr" name="entity_address" data-label="Dirección de la empresa" placeholder="Calle, ciudad, estado, código postal"></label>
+        <div class="row">
+          <label for="ap-ephone">Teléfono de la empresa <span class="opt">(opcional)</span><input id="ap-ephone" name="entity_phone" type="tel" data-label="Teléfono de la empresa"></label>
+          <label for="ap-eemail">Correo de la empresa <span class="opt">(opcional)</span><input id="ap-eemail" name="entity_email" type="email" data-label="Correo de la empresa"></label>
+        </div>
+        <div class="wiz-nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn arrow" type="button" data-next>Continuar</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>Usted y quien firme con usted</legend>
+        <div class="row">
+          <label for="ap-name">Nombre legal completo<input id="ap-name" name="name" autocomplete="name" data-label="Nombre" required></label>
+          <label for="ap-dob">Fecha de nacimiento<input id="ap-dob" name="dob" type="date" autocomplete="bday" data-label="Fecha de nacimiento"></label>
+        </div>
+        <div class="row">
           <label for="ap-phone">Celular<input id="ap-phone" name="phone" type="tel" autocomplete="tel" data-label="Teléfono" required></label>
+          <label for="ap-email">Correo electrónico<input id="ap-email" name="email" type="email" autocomplete="email" data-label="Email" required></label>
         </div>
-        <label for="ap-email">Correo electrónico<input id="ap-email" name="email" type="email" autocomplete="email" data-label="Email" required></label>
+        <label for="ap-home">Dirección de su casa<input id="ap-home" name="home_address" autocomplete="street-address" data-label="Dirección de casa" placeholder="Calle, ciudad, estado, código postal"></label>
         <div class="row">
-          <label for="ap-ent">Nombre de la LLC o entidad <span class="opt">(opcional)</span><input id="ap-ent" name="entity" data-label="Entidad" autocomplete="organization"></label>
-          <label for="ap-exp">Proyectos terminados, últimos 2 años<select id="ap-exp" name="experience" data-label="Experiencia"><option>Este es el primero</option><option>1–2</option><option>3–5</option><option>6–10</option><option>Más de 10</option></select></label>
+          <label for="ap-marital">Estado civil<select id="ap-marital" name="marital_status" data-label="Estado civil"><option value="">Elija</option><option>Soltero(a)</option><option>Casado(a)</option><option>Viudo(a)</option><option>Divorciado(a)</option><option>Separado(a)</option></select></label>
+          <label for="ap-credit">Puntaje de crédito estimado<input id="ap-credit" name="credit_score" data-label="Crédito estimado" inputmode="numeric" maxlength="3" placeholder="Su mejor estimado"></label>
         </div>
         <div class="row">
-          <label for="ap-cash">Efectivo disponible para este proyecto ($) <span class="opt">(opcional)</span><input id="ap-cash" name="cash_available" data-label="Efectivo disponible" inputmode="numeric"></label>
+          <label for="ap-exp">Proyectos similares que ha hecho<select id="ap-exp" name="experience" data-label="Experiencia"><option>0 - este es el primero</option><option>1-5 propiedades</option><option>6-10 propiedades</option><option>Más de 10 propiedades</option></select></label>
+          <label for="ap-loans">Préstamos que ha cerrado con ASAP<select id="ap-loans" name="asap_loans" data-label="Préstamos con ASAP"><option>Ninguno todavía</option><option>Uno</option><option>Dos o más</option></select></label>
+        </div>
+        <p class="fine" style="margin:18px 0 8px"><b>Segunda persona en el préstamo</b> · socio, cónyuge o copropietario que también firmará. Déjelo en blanco si solo es usted.</p>
+        <div class="row">
+          <label for="ap-g2name">Nombre legal completo<input id="ap-g2name" name="g2_name" data-label="Segundo firmante"></label>
+          <label for="ap-g2dob">Fecha de nacimiento<input id="ap-g2dob" name="g2_dob" type="date" data-label="Nacimiento del segundo firmante"></label>
+        </div>
+        <div class="row">
+          <label for="ap-g2phone">Celular<input id="ap-g2phone" name="g2_phone" type="tel" data-label="Teléfono del segundo firmante"></label>
+          <label for="ap-g2email">Correo electrónico<input id="ap-g2email" name="g2_email" type="email" data-label="Correo del segundo firmante"></label>
+        </div>
+        <div class="row">
+          <label for="ap-g2marital">Estado civil<select id="ap-g2marital" name="g2_marital_status" data-label="Estado civil del segundo firmante"><option value="">Elija</option><option>Soltero(a)</option><option>Casado(a)</option><option>Viudo(a)</option><option>Divorciado(a)</option><option>Separado(a)</option></select></label>
+          <label for="ap-g2credit">Puntaje de crédito estimado<input id="ap-g2credit" name="g2_credit_score" data-label="Crédito del segundo firmante" inputmode="numeric" maxlength="3"></label>
+        </div>
+        <label for="ap-g2home">Dirección de casa, si es distinta<input id="ap-g2home" name="g2_home_address" data-label="Dirección del segundo firmante"></label>
+        <div class="row">
           <label for="ap-ref">¿Quién lo refirió? <span class="opt">(opcional)</span><input id="ap-ref" name="referred_by" data-label="Referido por"></label>
+          <label for="ap-notes">Algo más que debamos saber <span class="opt">(opcional)</span><input id="ap-notes" name="notes" data-label="Notas"></label>
         </div>
-        <label for="ap-loans">Préstamos que ha cerrado con ASAP<select id="ap-loans" name="asap_loans" data-label="Préstamos con ASAP"><option>Ninguno todavía</option><option>Uno</option><option>Dos o más</option></select></label>
-        <label for="ap-notes">Describa la propiedad y la situación <span class="opt">(opcional)</span><textarea id="ap-notes" name="notes" data-label="Notas" rows="3"></textarea></label>
         <div class="wiz-nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn arrow" type="button" data-next>Revisar</button></div>
       </fieldset>
       <fieldset>

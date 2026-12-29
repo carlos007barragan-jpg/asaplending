@@ -501,3 +501,5 @@ section.has-bgvid .wrap{position:relative;z-index:2}
 .prose.guide h2{margin:34px 0 10px}
 .prose.guide p{margin:0 0 14px;font-size:18px;line-height:1.65}
 .areas .card .num{font-size:12px}
+
+.wiz-prog.wiz6{grid-template-columns:repeat(6,minmax(0,1fr))}.wiz-prog.wiz6 div{font-size:10.5px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:520px){.wiz-prog.wiz6 div{font-size:0;padding-top:0}.wiz-prog.wiz6 div.on{font-size:11px;padding-top:8px;overflow:visible}}
